@@ -155,9 +155,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v3.3.13 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.3.13/StarCitizenJapaneseTextCreater-v3.3.13-win-x64.zip)**
+> **[StarCitizenMultiTool v3.4.0 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.4.0/StarCitizenJapaneseTextCreater-v3.4.0-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.3.13-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.4.0-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1077,6 +1077,7 @@ Ollama のデフォルトコンテキスト長 (2048 トークン) では、翻�
 
 - インデックスの構築は数分かかります
 - **ゲームパッチ適用後は必ずインデックスを再構築してください**
+- 船・資源・BP・場所（星図・店・採掘）の英語名は、作業ディレクトリのチャンネルのフォルダの `english\global.ini`（「訳の読み取り」でそのチャンネルの Data.p4k から取り出したもの）で引きます。無いときは、ゲームのフォルダの `data\Localization\english\global.ini` を使います
 - チャットで質問すると、該当するエンティティの詳細をオンデマンドで取得します
 
 ---
@@ -1148,10 +1149,17 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v3.3.13 更新内容
+### 🚀 v3.4.0 更新内容
+
+- **PTU 5.0 で船・場所の名前が出なかったのを直しました**: インデックスの構築で、船・資源・BP・場所（星図・店・採掘）の英語名を、作業ディレクトリに取り出した `english\global.ini`（そのチャンネルの Data.p4k から取り出したもの）で先に引くようにしました。ゲームのフォルダに古い `english\global.ini` が置かれていると、それを先に読んで船の名前・場所の名前・店の値段のつながり・採掘の場所が抜けていました。PTU はインデックスを作り直すと直ります
+
+<details>
+<summary>v3.3.13 更新内容</summary>
 
 - **契約名に原文（英語）を付けられます**: ［ゲームへの反映］の「日本語化」の窓で、「付けない」（初めはこちら）／「同じ行の後ろに」／「下の行に（改行）」から選びます。日本語の訳を書き出す契約名に、英語の原文を付けます。英語のまま書き出す契約名と、原文にゲームが値を差し込む印がある契約名には付けません。派閥と貢献度・設計図の印は、原文の後ろに付きます
 - **ダークモード**: 設定タブの「基本設定」の欄に「ダークモード」のチェックを付けました。既定はオフです。入れると、その場でアプリの画面を暗い見かけにします（窓の地の色は #242424）。オフのときは今までの見かけです
+
+</details>
 
 <details>
 <summary>v3.3.12 更新内容</summary>
