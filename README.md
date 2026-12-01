@@ -155,9 +155,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v3.4.0 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.4.0/StarCitizenJapaneseTextCreater-v3.4.0-win-x64.zip)**
+> **[StarCitizenMultiTool v3.4.1 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.4.1/StarCitizenJapaneseTextCreater-v3.4.1-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.4.0-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.4.1-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1149,9 +1149,16 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v3.4.0 更新内容
+### 🚀 v3.4.1 更新内容
+
+- **自動更新でディスクの空きが足りないときに、元に戻せなくなっていたのを直しました**: 取る前と入れ替える前に、ドライブごとの空き（新しいファイルの写しと元のファイルの控えの分、余裕 100 MB）を確かめ、足りなければ何も触らずにやめて、足りない量を知らせます。元に戻すときは、中身が控えと同じファイルは写し直さず、写すのに失敗したら書きかけのファイルを消します。取る前に、前の版の更新のフォルダ（取ったまま入れ替えなかったものなど）を消します。この直しが働くのは、v3.4.1 から次の版への更新からです
+
+<details>
+<summary>v3.4.0 更新内容</summary>
 
 - **PTU 5.0 で船・場所の名前が出なかったのを直しました**: インデックスの構築で、船・資源・BP・場所（星図・店・採掘）の英語名を、作業ディレクトリに取り出した `english\global.ini`（そのチャンネルの Data.p4k から取り出したもの）で先に引くようにしました。ゲームのフォルダに古い `english\global.ini` が置かれていると、それを先に読んで船の名前・場所の名前・店の値段のつながり・採掘の場所が抜けていました。PTU はインデックスを作り直すと直ります
+
+</details>
 
 <details>
 <summary>v3.3.13 更新内容</summary>
