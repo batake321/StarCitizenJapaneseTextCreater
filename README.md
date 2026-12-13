@@ -166,9 +166,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v3.5.5 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.5.5/StarCitizenJapaneseTextCreater-v3.5.5-win-x64.zip)**
+> **[StarCitizenMultiTool v3.5.6 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.5.6/StarCitizenJapaneseTextCreater-v3.5.6-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.5.5-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.5.6-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1195,10 +1195,17 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v3.5.5 更新内容
+### 🚀 v3.5.6 更新内容
+
+- **Web チャットサーバーを起動するたびに UAC の確認（PowerShell）が出ていたのを直しました**: 日本語の Windows では、ファイアウォールの規則を確かめる netsh の出力が日本語（「ローカル ポート」）になり、登録済みでも読み取れずに毎回登録し直そうとしていました。日本語の出力も読むようにしました。登録済みなら確認は出ません（初めての時と、ポートを変えた時だけ出ます）
+
+<details>
+<summary>v3.5.5 更新内容</summary>
 
 - **［ゲームログ］の「格納」が、端末から格納したときも出るようにしました**: 船が昇降台に無く、昇降台の下降の行が Game.log に出ないときです。端末で自分の船の一覧を取ってから 35 秒以内に出る、自分の船を取り除く行（UnattendedVehicleMarker を外す行）を格納として読みます。昇降台で格納したときも約 30 秒後に同じ行が出ますが、60 秒以内に同じ船の格納の行があれば重ねて出しません。「格納」の読み上げも、この行で読みます
 - **読み上げの場面に「呼び出し」を足しました**: 既定は読む設定で、文は「{船}を呼び出しました。」です。船を呼び出すたびに出る行（SetVehicleSpawningInformations）で読みます（「呼び出し完了」は、元の行が出ないときがあります）
+
+</details>
 
 <details>
 <summary>v3.5.4 更新内容</summary>
