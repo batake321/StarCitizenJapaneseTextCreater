@@ -166,9 +166,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v3.5.6 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.5.6/StarCitizenJapaneseTextCreater-v3.5.6-win-x64.zip)**
+> **[StarCitizenMultiTool v3.5.7 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v3.5.7/StarCitizenJapaneseTextCreater-v3.5.7-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.5.6-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v3.5.7-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1195,9 +1195,21 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v3.5.6 更新内容
+### 🚀 v3.5.7 更新内容
+
+- **船の 3D の Unity 版が出ない・別ウィンドウが固まる（「応答なし」）のを直しました（3D が出ることは確かめました。「応答なし」が直ったかは未確認）**:
+  - 船の Unity 版は、人形（装甲・銃）を画面を止めたまま読み込んでいて、つながってから 30 秒ほど Unity 版が止まっていました。ステーションの Unity 版と同じく、画面を止めずに裏で読み込むようにしました（同じ中身は読み直しません）
+  - アプリから Unity 版の窓への知らせ（窓が前に出た・大きさを合わせる）は、Unity 版が止まっている間は待たされる作りでした（アプリの窓まで「応答なし」になった元と見ています）。Unity 版が応えないときは待たないようにしました（ステーションの 3D の Unity 版も同じ所を使います）
+  - 船の Unity 版の窓を、つながったら HTML 版の画面より前に出すようにしました（ステーションの 3D と同じです。前は出しておらず、Unity 版の窓が下に隠れて 3D の枠が空のままになったと見ています）
+  - 船の 3D の別ウィンドウを閉じたら、Unity 版（SCJTViewer.exe）も終わるようにしました（前は残っていました）
+- **Unity 版も新しくなります**: 入れてあれば、アプリの更新を確かめるときに一緒に入れ替わります（Unity 版を開いている間は入れ替えず、次の確かめに回します）。設定タブの［UnityViewer ダウンロード］でも入れ替えられます
+
+<details>
+<summary>v3.5.6 更新内容</summary>
 
 - **Web チャットサーバーを起動するたびに UAC の確認（PowerShell）が出ていたのを直しました**: 日本語の Windows では、ファイアウォールの規則を確かめる netsh の出力が日本語（「ローカル ポート」）で、しかもアプリの中では文字化けして読めず、登録済みでも毎回登録し直そうとしていました。netsh の文字を読むのをやめ、Windows のファイアウォールの仕組み（COM）から規則のポートを直接読むようにしました。登録済みなら確認は出ません（初めての時と、ポートを変えた時だけ出ます）
+
+</details>
 
 <details>
 <summary>v3.5.5 更新内容</summary>
