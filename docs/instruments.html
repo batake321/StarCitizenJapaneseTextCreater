@@ -253,6 +253,7 @@
         <tr><td><b>場所</b></td><td>星系・星・場所・管轄区域・休戦ゾーンの中か</td><td></td></tr>
         <tr><td><b>操作</b></td><td>ゲームへ送れる操作のボタン全部（→ <a href="#buttons">6</a>）</td><td></td></tr>
         <tr><td><b>AFK (放置対策)</b></td><td>放置対策の様子と <span class="btn">始める</span>（→ <a href="#afk">7</a>）</td><td></td></tr>
+        <tr><td><b>サーバー</b></td><td>入っているサーバー（シャード）の名前とサーバー FPS。分からない物は「—」</td><td></td></tr>
       </tbody>
     </table>
     </div>
@@ -267,7 +268,7 @@
         <tr><td><b>体温</b></td><td>ゲームの値の数字</td><td>○</td></tr>
         <tr><td><b>心拍</b>・<b>重力</b>・<b>気圧</b>・<b>外の気温</b></td><td>ゲームの値の数字</td><td></td></tr>
         <tr><td><b>呼吸できる空気</b></td><td>はい（緑の灯）・いいえ</td><td></td></tr>
-        <tr><td><b>場所</b>・<b>操作</b>・<b>AFK (放置対策)</b></td><td>船の画面と同じ</td><td></td></tr>
+        <tr><td><b>場所</b>・<b>操作</b>・<b>AFK (放置対策)</b>・<b>サーバー</b></td><td>船の画面と同じ</td><td></td></tr>
       </tbody>
     </table>
     </div>
@@ -384,7 +385,7 @@
     <table>
       <thead><tr><th>欄</th><th>初めの値</th><th>意味</th></tr></thead>
       <tbody>
-        <tr><td><b>間隔 (分):</b></td><td>12</td><td>何分ごとに送るか。最初に送るのは、始めてからこの時間がたった後です</td></tr>
+        <tr><td><b>間隔 (分):</b></td><td>12</td><td>何分ごとに送るか。<span class="btn">始める</span> を押すと、すぐに 1 回送り、その後はこの間隔で送ります</td></tr>
         <tr><td><b>キー:</b></td><td><code>Space,C,Space,C</code></td><td>送るキー。「,」で区切ります。<code>1</code>・<code>Enter</code>・<code>Tab</code>・<code>Esc</code>・<code>F1</code>・<code>Left</code> なども書けます</td></tr>
         <tr><td><b>キーの間 (秒):</b></td><td>1</td><td>キーとキーの間をあける時間</td></tr>
       </tbody>
@@ -433,6 +434,17 @@
       <img src="img/instruments-themes.webp" alt="4 つの組み合わせの見本。左上が既定 (暗い)、右上が明るい、左下が高コントラスト、右下が緑の計器。" loading="lazy" width="1208" height="714">
       <figcaption>左上: 既定 (暗い)、右上: 明るい、左下: 高コントラスト、右下: 緑の計器</figcaption>
     </figure>
+    <h3 id="customize-tile">パネルを 1 つずつ色替えする</h3>
+    <ol class="steps">
+      <li>アプリの <span class="tab">計器</span> タブで、<kbd>Ctrl</kbd> を押しながら、色を変えたいパネルを左クリックします。</li>
+      <li>出た窓で、<b>針・バー・数字</b>、<b>背景</b>、<b>文字</b> の色を選びます。押すとすぐ変わります。右端の欄では、ほかの色も選べます。</li>
+    </ol>
+    <ul>
+      <li>置いたボタンも変えられます。<kbd>Ctrl</kbd> を押している間は、ボタンを押しても操作は送りません。</li>
+      <li>色は <span class="tab">計器</span> タブだけに効き、アプリを閉じても残ります。ブラウザ・スマホ・<span class="tab">マップ</span> の計器盤の色は変わりません。</li>
+      <li>警告の赤と、灯の緑・黄・赤は変わりません。</li>
+      <li>戻すときは、同じ窓の <span class="btn">元の色に戻す</span> を押します。</li>
+    </ul>
     <h3 id="customize-lang">文字を英語にする</h3>
     <p><b>計器のページの文言:</b> で <b>English</b> を選び、<span class="btn">保存</span> を押します。計器の名前・ボタン・状態の言葉が英語になります（初めは日本語）。日本語に戻すときは <b>日本語</b> を選んで保存します。</p>
     <ul>
@@ -578,7 +590,7 @@
       <li><span class="btn">ON</span> で書く物は、次の 2 つです。<span class="btn">OFF</span> で消します。<code>user.cfg</code> のほかの行は変えません。<code>user.cfg</code> が無ければ作ります。
         <ul>
           <li>Windows のユーザーの環境変数: <code>GRPC_CLIENT_SERVER_ENABLED=true</code>、<code>GRPC_CLIENT_SERVER_PORT=2942</code></li>
-          <li>LIVE・PTU など各チャンネルの <code>user.cfg</code>: <code>server.game.telemetry.enabled = 1</code>、<code>server.game.telemetry.trigger.actions.enabled = 1</code>（操作のボタンのため）</li>
+          <li>LIVE・PTU など各チャンネルの <code>user.cfg</code>: <code>server.game.telemetry.enabled = 1</code>、<code>server.game.telemetry.trigger.actions.enabled = 1</code>（操作のボタンのため）、<code>server.game.telemetry.debug.displayinfo = 1</code>（サーバー FPS のため）</li>
         </ul>
       </li>
       <li>一度も選んでいないときは、上の環境変数が <code>true</code> なら ON とみなします。</li>
@@ -586,6 +598,7 @@
       <li>つなぐには、ゲームが作る合言葉（パスフレーズ）が要ります。アプリがつなぐたびに、動いているゲームのチャンネルの <code>USER\Client\0\Profiles\default\attributes.xml</code> から自動で読みます。画面にもログにも出しません。</li>
       <li>ゲームの版は、動いている <code>StarCitizen.exe</code> の版で決めます。読めなければ、2 分以内に書かれた <code>Game.log</code> から決めます。</li>
       <li>「テレメトリの設定が合っていません」の窓は、パスフレーズが見つからないとき（ゲームの受け口が開いてから 15 秒待ちます）と、ゲームに断られたときにも出ます。このときの窓は、アプリかゲームを起動するごとに 1 回までで、ゲームが動いていないときと 5.0 より前のゲームのときは出ません。窓はいちばん前に出ますが、ゲームの操作は奪いません。</li>
+      <li>サーバー FPS の行は v5.0.5 で足しました。前から ON の人は、「テレメトリの設定が合っていません」の窓の <span class="btn">修正する</span> で足し、ゲームと RSI Launcher を起動し直します。それまでは、サーバー FPS だけが「—」です。</li>
       <li>設定の欄の下には、直前の結果、足りない所、ゲームの版、つながり、操作の一覧の数、所持金が出ます。</li>
       <li>ゲームの今後のパッチで、出る値が変わることがあります。</li>
     </ul>
