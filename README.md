@@ -208,9 +208,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v5.0.6 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.6/StarCitizenJapaneseTextCreater-v5.0.6-win-x64.zip)**
+> **[StarCitizenMultiTool v5.0.7 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.7/StarCitizenJapaneseTextCreater-v5.0.7-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.6-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.7-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1256,7 +1256,14 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v5.0.6 更新内容
+### 🚀 v5.0.7 更新内容
+
+- **船の仲間に送る物の説明を足しました**: 操縦している間は、QT の状態、ゲームログにあった時刻（死亡・復活、格納庫に入った、離陸・着陸など）、最後に居た着陸場所も送ります。撃破の記録には、船の番号と壊れ方も付きます。送る物は v5.0.6 と同じです。説明が変わったので、前に許可した人にも、もう 1 回だけ聞きます
+- **交戦ログを直しました**: 自分の船を自分でぶつけて壊した物は出しません。1 隻が中破の後に大破したときは、大破にした人の 1 行にします。グループを抜けると、仲間の撃破は消えます
+- **つながっていないときに［リーダーにする］［外す］［解散］を押すと、送れなかったと出します**
+
+<details>
+<summary>v5.0.6 更新内容</summary>
 
 - **同じ船に乗った仲間と、船の計器とマップを共有できるようにしました**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/race.html#crew)）: ［レース］タブの「船の仲間と共有する」で、1 人が［グループコードを出す］を押し、ほかの人がそのコードで入ります
   - **計器**: 仲間の船で席に座ると、自分の計器が、操縦している人の船の値に変わります。並べ方と色は自分の設定のままです。席を立つと自分の値に戻ります
@@ -1270,6 +1277,8 @@ MIT License
 - **レースのコードを出せない・入れない事があるのを直しました**: L の入ったコードを断っていました（v5.0.3〜v5.0.5。6 回に 1 回くらい）
 - 送る物が増えたので、前に許可した人にも、［送る］を押したときにもう 1 回だけ聞きます
 - ※ 砲座で来る値は、ゲームの記録で確かめました。船の仲間との共有とレースのページは、作り物の値で確かめた物で、2 人以上でゲームをつないだ形ではまだ確かめていません（未確認）
+
+</details>
 
 <details>
 <summary>v5.0.5 更新内容</summary>
