@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計器とテレメトリ — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool の計器の使い方。Star Citizen の速度・高度・燃料・体力などを、アプリの中やスマホに計器で出し、ボタンで船を操作する手順を図で解説します。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">マニュアル</div>
+      <a href="index.html">マニュアルの入口へ</a>
+
+      <div class="grp">はじめに</div>
+      <a href="#about">1. 計器でできること</a>
+      <a href="#setup">2. 使えるようにする</a>
+      <a href="#open">3. 計器を開く</a>
+      <a href="#open-phone" class="sub">スマホで開く</a>
+
+      <div class="grp">使い方</div>
+      <a href="#panel">4. パネルを作る</a>
+      <a href="#list">5. 計器の一覧</a>
+      <a href="#lamps" class="sub">警告灯</a>
+      <a href="#buttons">6. 操作のボタン</a>
+      <a href="#danger" class="sub">危険な操作</a>
+      <a href="#button-names" class="sub">ボタンの名前</a>
+      <a href="#afk">7. AFK (放置対策)</a>
+      <a href="#file">8. 配置の書き出し・読み込み</a>
+      <a href="#customize">9. 色のカスタマイズ</a>
+      <a href="#voice">10. テレメトリの読み上げ</a>
+
+      <div class="grp">困ったとき・細かい事</div>
+      <a href="#limits">11. 出せない物</a>
+      <a href="#trouble">12. 困ったとき</a>
+      <a href="#details">13. 細かい決まり</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>計器とテレメトリ</h1>
+      <p class="lead">ゲームの速度・高度・燃料・体力などを、アプリの中やスマホに計器で出します。ボタンを押して、船を操作することもできます。</p>
+      <div class="pills">
+        <span class="pill">［計器］タブ</span>
+        <span class="pill">［マップ］の計器盤</span>
+        <span class="pill">スマホ・ブラウザ</span>
+        <span class="pill">ゲーム 5.0</span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="about"><span class="num">1</span>計器でできること</h2>
+
+    <figure>
+      <img src="img/instruments-ship.webp" alt="計器のページの船の画面。左の欄に、パネルに出せる計器とボタンが並ぶ。右のパネルに、速度・レーダー高度・方位・昇降速度の丸い計器、警告灯、QT、場所、燃料、着陸脚、AFK のタイルと、ライト・飛行準備完了などのボタン。" width="1280" height="760">
+      <figcaption>船を操縦しているときの画面（見本の値で描いた絵です）</figcaption>
+    </figure>
+
+    <ul>
+      <li><b>見る</b> — 速度・高度・方位・燃料・警告灯・QT の残り時間・今いる場所などを出します。操縦席を離れると、体力・酸素・空腹・喉の渇きなどの画面に替わります。</li>
+      <li><b>押す</b> — 着陸脚・ライト・ドア・mobiGlas などを、画面のボタンで操作できます。</li>
+      <li><b>並べる</b> — 出す計器とボタン、その場所と大きさを、自由に決められます。</li>
+      <li><b>聞く</b> — 喉の渇き・体力・QT の残り時間などを、声で知らせます（→ <a href="#voice">10</a>）。</li>
+    </ul>
+    <p>値は、ゲームが自分の PC の中に出しているデータ（<b>テレメトリ</b>）から受け取ります。使う前に、次の設定を 1 回だけします。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="setup"><span class="num">2</span>使えるようにする</h2>
+
+    <ol class="steps">
+      <li>アプリの <span class="tab">設定</span> タブを開き、「ゲームのテレメトリ (127.0.0.1:2942)」の欄で、<b>テレメトリ対応:</b> の <span class="btn">ON</span> を押します。<br>「書いています…」と出たら、終わるまで待ちます（30 秒ほどかかることがあります）。横に <b>今: ON</b> と <b>対応済み</b> が出れば終わりです。<span class="btn">設定を保存</span> は要りません。</li>
+      <li>ゲームを終えます。</li>
+      <li>RSI Launcher も終えます。<b>タスクバーの右の隅（タスクトレイ）の RSI のアイコンを右クリックして、QUIT</b> を選びます。窓を閉じただけでは終わりません。</li>
+      <li>RSI Launcher を起動し直し、ゲームを始めます。</li>
+      <li>ゲームの世界に入ったら、アプリの同じ欄の <b>つながり:</b> を見ます。「<b>つながりました・データを受けています</b>」と出れば、使えます。</li>
+    </ol>
+
+    <h3 id="setup-state">「つながり:」の見分け方</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>出る文</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>つながりました・データを受けています</td><td>使えます</td></tr>
+        <tr><td>つながりました (データを待っています)</td><td>つながっています。データが来るのを待っています</td></tr>
+        <tr><td>待っています (…)</td><td>ゲームが動いていないか、設定がまだゲームに効いていません。ゲームを起動しているのに変わらなければ、手順 2 からやり直します</td></tr>
+        <tr><td>切れました: …。5 秒後につなぎ直します</td><td>ゲームを終えたときなどに出ます。自動でつなぎ直します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>船や人物の値が来るのは、人物がゲームの世界にいる間だけです。メニューや読み込みの間は出ません。</p>
+
+    <h3 id="setup-warning">「テレメトリの設定が合っていません」と出たら</h3>
+    <p>アプリかゲームを起動したときに、設定に足りない所があると出る窓です。</p>
+    <ul>
+      <li><span class="btn">修正する</span> — 足りない設定を書き直します。ボタンが「書いています…」の間は待ちます。「ランチャーから再起動してください」と出たら、上の手順 2〜4 のとおりゲームと RSI Launcher を起動し直します。</li>
+      <li><span class="btn">無視</span> — 何も変えずに閉じます。</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="open"><span class="num">3</span>計器を開く</h2>
+
+    <p>開く所は 3 つあります。どれも同じ計器が出ます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>開く所</th><th>開き方</th><th>配置</th></tr></thead>
+      <tbody>
+        <tr><td><b><span class="tab">計器</span> タブ</b></td><td>アプリのタブを押すだけ</td><td rowspan="2">この 2 つは<b>同じ配置</b>です。片方で動かすと、もう片方もすぐ同じになります</td></tr>
+        <tr><td><b>スマホ・ブラウザ</b></td><td>サーバーを起動して、アドレスを開く（下の手順）</td></tr>
+        <tr><td><b><span class="tab">マップ</span> の計器盤</b></td><td>上の帯の <b>計器盤</b> にチェックを入れる</td><td>ここだけの<b>別の配置</b>です</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="open-tab">［計器］タブ</h3>
+    <p>タブいっぱいに計器を出します。タブは <span class="tab">マップ</span> の後ろにあります。タブの並びを保存してある人は、いちばん後ろに出ます。</p>
+
+    <h3 id="open-map">［マップ］の計器盤</h3>
+    <p>地図の左下に、小さな枠で出します。地図を見ながら速度や QT を見たいときに使います。</p>
+    <figure>
+      <img src="img/instruments-map.webp" alt="マップの計器盤。小さな枠の中に、速度・方位・警告・着陸脚のタイル。" loading="lazy" width="720" height="480" style="width:360px">
+      <figcaption>［マップ］の計器盤（並べ方の例）</figcaption>
+    </figure>
+    <p>左の欄（サブパネル）はありません。出す計器は、枠の上の帯の <span class="btn">表示する物</span> で選びます。</p>
+
+    <h3 id="open-phone">スマホ・ブラウザで開く</h3>
+    <ol class="steps">
+      <li>スマホを、PC と同じ Wi-Fi につなぎます。</li>
+      <li>アプリの <span class="tab">設定</span> タブの「Web チャットサーバー」の欄で、<span class="btn">サーバー起動</span> を押します。初めてのときは Windows の確認が出るので、<b>はい</b> を押します。</li>
+      <li>スマホのブラウザで <code>http://192.168.x.x:8099/instruments</code> を開きます。<code>192.168.x.x</code> は PC のアドレスです。サーバーを起動すると、同じ欄に「LAN:」として出ます。</li>
+    </ol>
+    <p>PC のブラウザで開くときは <code>http://127.0.0.1:8099/instruments</code> です。<span class="tab">マップ</span> の地図の右上にも「計器:」のリンクがあり、押すとブラウザで開きます。<code>8099</code> は <b>HTTP ポート:</b> の番号です。サーバーの起動の詳しい手順は <a href="index.html#webchat">Web チャット</a> にあります。</p>
+    <figure>
+      <img src="img/instruments-phone.webp" alt="スマホで開いた計器。縦長の画面に、速度・レーダー高度・方位・燃料の丸い計器、警告灯、ライトなどのボタンが並ぶ。左の端に、サブパネルを出す境目の帯。" loading="lazy" width="780" height="1520" style="width:300px">
+      <figcaption>スマホで開いた所（並べ方の例）</figcaption>
+    </figure>
+    <div class="note">
+      <p><b>計器のページには合言葉がありません。</b>同じ Wi-Fi・LAN につないだ人は、誰でもページを開いて、操作のボタン（自爆などの危険な操作も）や AFK の <span class="btn">始める</span> を押せます。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="panel"><span class="num">4</span>パネルを作る</h2>
+
+    <p>初めは、出せる計器が全部パネルに並んでいます。要らない物を外し、使う物を好きな所へ置いて、自分のパネルにします。</p>
+
+    <figure>
+      <img src="img/instruments-parts.webp" alt="計器のページの部品に番号を付けた絵。1 今の画面の名前、2 文字の大きさ、3 表示する物、4 書き出す・読み込む、5 サブパネルの計器、6 サブパネルのボタン、7 境目の帯、8 タイルの上の帯、9 アナログ・デジタルのボタン、10 タイルの右下の角、11 置いたボタンの左のつまみ。" loading="lazy" width="1280" height="760">
+      <figcaption>左の欄が<b>サブパネル</b>、右の広い所が<b>パネル</b>、1 つずつの枠が<b>タイル</b>です</figcaption>
+    </figure>
+
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>番号</th><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td>⑤</td><td><b>計器を置く</b></td><td>サブパネルの「計器」の札を、パネルへドラッグします</td></tr>
+        <tr><td>⑥</td><td><b>ボタンを置く</b></td><td>サブパネルの「ボタン」の札を、パネルへドラッグします。札は、押しても操作を送りません</td></tr>
+        <tr><td>⑧ ⑪</td><td><b>動かす</b></td><td>タイルは上の帯、置いたボタンは左のつまみをドラッグします</td></tr>
+        <tr><td>⑩</td><td><b>大きさを変える</b></td><td>右下の角をドラッグします</td></tr>
+        <tr><td>⑧ ⑪</td><td><b>外す</b></td><td>上の帯（ボタンは左のつまみ）をつかみ、サブパネルの上で離します。計器は、外した場所を覚えています</td></tr>
+        <tr><td>⑨</td><td><b>針と数字を切り替える</b></td><td>「アナログ」「デジタル」のボタンを押します</td></tr>
+        <tr><td>⑦</td><td><b>サブパネルを隠す・出す</b></td><td>境目の帯を押すか、<kbd>Z</kbd> キーを押します</td></tr>
+        <tr><td>②</td><td><b>文字の大きさ</b></td><td>「文字」で 小・中・大・特大 から選びます（初めは中）</td></tr>
+        <tr><td>③</td><td><b>出す物をまとめて選ぶ</b></td><td><span class="btn">表示する物</span> を開いて、チェックを入れ外しします。<span class="btn">全部表示する</span> で全部出ます</td></tr>
+        <tr><td>③</td><td><b>初めの形に戻す</b></td><td><span class="btn">表示する物</span> の中の <span class="btn">既定に戻す</span> を押します。今の画面の置いたボタンも消えます</td></tr>
+        <tr><td>④</td><td><b>配置をファイルに残す</b></td><td>→ <a href="#file">8</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>変えた所は自動で覚えます。保存のボタンはありません。</p>
+    <figure>
+      <img src="img/instruments-picker.webp" alt="［表示する物］を開いた所。速度・方位などの計器の名前にチェックが並び、下に［全部表示する］［既定に戻す］［閉じる］のボタン。" loading="lazy" width="249" height="581">
+      <figcaption><span class="btn">表示する物</span> を開いた所</figcaption>
+    </figure>
+
+    <h3 id="panel-grid">マス目</h3>
+    <p>動かしている間は細かいマス目が出て、離すとマス目に合います。ほかの物と重なる所で離すと、いちばん近い空いた所に入ります。</p>
+    <figure>
+      <img src="img/instruments-drag.webp" alt="サブパネルから高度の計器をパネルへ運んでいる途中。パネルに細かいマス目が出ている。" loading="lazy" width="1100" height="620">
+      <figcaption>サブパネルから計器を運んでいる途中</figcaption>
+    </figure>
+
+    <h3 id="panel-mode">アナログとデジタル</h3>
+    <figure>
+      <img src="img/instruments-mode.webp" alt="上の段がアナログの速度・高度・方位（丸い計器と針）。下の段がデジタルの速度・高度・方位（大きな数字とバー、横に流れる方位の帯）。" loading="lazy" width="1100" height="506">
+      <figcaption>上がアナログ、下がデジタル</figcaption>
+    </figure>
+
+    <h3 id="panel-screen">船の画面と人物の画面</h3>
+    <p>操縦席にいる間は<b>船</b>、それ以外（データが来ないときも）は<b>人物</b>の画面に、自動で切り替わります。今の画面の名前は左上（①）に出ます。配置は、船と人物で別に作ります。</p>
+    <figure>
+      <img src="img/instruments-person.webp" alt="人物の画面。体力・酸素・空腹・喉の渇き・体温の計器と、心拍・重力・気圧・外の気温の数字、呼吸できる空気、場所などのタイル。" loading="lazy" width="1280" height="760">
+      <figcaption>人物の画面</figcaption>
+    </figure>
+
+    <h3 id="panel-phone">スマホでのドラッグ</h3>
+    <p>サブパネルの札を<b>横へ引く</b>か、札の左のつまみをつかむと取り出せます。縦に動かすと、欄が流れます。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="list"><span class="num">5</span>計器の一覧</h2>
+
+    <p>「切替」に ○ がある物は、アナログとデジタルを選べます。値が無いときは「—」が出ます。</p>
+
+    <h3 id="list-ship">船の画面</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>名前</th><th>出る物</th><th>切替</th></tr></thead>
+      <tbody>
+        <tr><td><b>速度</b></td><td>船の速度 (m/s)。QT の間は「QT 中 (目的地)」と残り時間・残り距離、ジャンプの間は「Jump 中」</td><td>○</td></tr>
+        <tr><td><b>方位</b></td><td>船の向き (度)</td><td>○</td></tr>
+        <tr><td><b>レーダー高度</b></td><td>レーダー高度 (m)</td><td>○</td></tr>
+        <tr><td><b>高度</b></td><td>高度 (m)</td><td>○</td></tr>
+        <tr><td><b>昇降速度</b></td><td>上がる・下がる速さ (m/s)</td><td>○</td></tr>
+        <tr><td><b>水素燃料</b></td><td>残り (%)</td><td>○</td></tr>
+        <tr><td><b>量子燃料</b></td><td>残り (%)</td><td>○</td></tr>
+        <tr><td><b>ブースター</b></td><td>残り (%) と出力。使っている間は「使用中」。残りわずかになると赤</td><td>○</td></tr>
+        <tr><td><b>着陸脚</b></td><td>格納・展開中・展開・格納中。<span class="btn">出し入れ</span> で動かせます</td><td>○</td></tr>
+        <tr><td><b>VTOL</b></td><td><span class="btn">VTOL 切替</span> のボタンだけ</td><td></td></tr>
+        <tr><td><b>警告</b></td><td>警告灯・電源の灯と、着陸脚・VTOL のボタン（→ <a href="#lamps">警告灯</a>）</td><td></td></tr>
+        <tr><td><b>状態</b></td><td>着陸・ブースター使用中・ジンバル固定の灯、デコイとノイズの数、G（今 / 最大）</td><td></td></tr>
+        <tr><td><b>飛行の設定</b></td><td>CPLD・ESP・G-SAFE・速度制限・近接アシストなど 19 の灯（→ <a href="#details-settings">全部の名前</a>）</td><td></td></tr>
+        <tr><td><b>QT</b></td><td>モード (NAV / SCM / STEALTH)、QT の状態、目的地、残り時間、残り距離、スプール、キャリブレーション</td><td></td></tr>
+        <tr><td><b>場所</b></td><td>星系・星・場所・管轄区域・休戦ゾーンの中か</td><td></td></tr>
+        <tr><td><b>操作</b></td><td>ゲームへ送れる操作のボタン全部（→ <a href="#buttons">6</a>）</td><td></td></tr>
+        <tr><td><b>AFK (放置対策)</b></td><td>放置対策の様子と <span class="btn">始める</span>（→ <a href="#afk">7</a>）</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="list-person">人物の画面</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>名前</th><th>出る物</th><th>切替</th></tr></thead>
+      <tbody>
+        <tr><td><b>体力</b>・<b>酸素</b>・<b>空腹</b></td><td>今の値 (%)</td><td>○</td></tr>
+        <tr><td><b>喉の渇き</b></td><td>今の値 (%)。20% 以下で赤</td><td>○</td></tr>
+        <tr><td><b>体温</b></td><td>ゲームの値の数字</td><td>○</td></tr>
+        <tr><td><b>心拍</b>・<b>重力</b>・<b>気圧</b>・<b>外の気温</b></td><td>ゲームの値の数字</td><td></td></tr>
+        <tr><td><b>呼吸できる空気</b></td><td>はい（緑の灯）・いいえ</td><td></td></tr>
+        <tr><td><b>場所</b>・<b>操作</b>・<b>AFK (放置対策)</b></td><td>船の画面と同じ</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="list-qt">QT の見かた</h3>
+    <figure>
+      <img src="img/instruments-qt.webp" alt="QT の間のタイル。速度のタイルに「QT 中 (Orison)」と残り時間・残り距離、QT のタイルにモード・QT の状態・目的地・残り時間・残り距離。" loading="lazy" width="1100" height="219">
+      <figcaption>QT の間の速度と QT のタイル</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>QT の状態</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>OFF</td><td>QT ドライブの電源が切れている</td></tr>
+        <tr><td>待機</td><td>準備済み</td></tr>
+        <tr><td>準備中 (スプール・キャリブレーション)</td><td>飛ぶ準備をしている</td></tr>
+        <tr><td>QT 中</td><td>飛んでいる</td></tr>
+        <tr><td>クールダウン</td><td>飛び終わった後の待ち時間</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="lamps">警告灯</h3>
+    <p>警告のタイルの上の段は、ゲームの警告灯と同じ略号の <b>PWR・WPN・THR・SHLD・COOL・QDRV・RADR・PROX・HIT・MISL</b> です。PROX は、駅やハンガーの近くでつきます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>灯の色</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><b>緑</b></td><td>正常</td></tr>
+        <tr><td><b>黄</b>（点滅することもあります）</td><td>軽い警告</td></tr>
+        <tr><td><b>赤</b>（点滅することもあります）</td><td>重い警告</td></tr>
+        <tr><td><b>消えている</b></td><td>OFF、または値が無い</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li><b>GEAR</b> はボタンです。押すと着陸脚を出し入れします。格納で消え、動いている間は黄の点滅、出ていると緑です。QT の間は消えます。</li>
+      <li><b>VTOL</b> もボタンです。押すと切り替えます。今の状態は出ません。</li>
+      <li><b>電源</b> の段は、動力・推進・武器・冷却・生命維持・重力・センサー・シールド発生・シールド放射です。入っていれば緑です。</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="buttons"><span class="num">6</span>操作のボタン</h2>
+
+    <p>ライト・ドア・mobiGlas・マップ・エモートなど、ゲームが受け付ける操作をボタンで送れます。</p>
+    <ol class="steps">
+      <li>サブパネルの「ボタン」の右の欄で、分類を選ぶと札が絞れます（ライト・座席・飛行・電源など）。</li>
+      <li>使いたい札を、パネルへドラッグします。</li>
+      <li>置いたボタンを押します。上の帯に「ライト: OK」「着陸脚: 送りました (テレメトリ)」のように出れば、ゲームが受け取っています。</li>
+    </ol>
+    <ul>
+      <li>1 つずつ置かずに全部を見たいときは、「操作」のタイルを使います。上の「分類」で絞れます。</li>
+      <li>「<b>(長押し)</b>」の付いたボタンは、押していた長さの分だけ長押しになります。離したときに送ります。</li>
+      <li>薄く出て押せないボタンは、今は送れない物です。ゲームにつながっていないときなどに薄くなります。</li>
+      <li>キーは送りません。ゲームの窓も前に出しません。</li>
+    </ul>
+
+    <h3 id="danger">危険な操作は 3 秒押し続ける</h3>
+    <p><b>自爆・緊急脱出・非常口・揮発性貨物の投棄</b>は、<b>3 秒押し続けたときだけ</b>送ります。押している間は計器の全体が赤くなり、「あと n 秒」と出ます。途中で離せば、送りません。</p>
+    <figure>
+      <img src="img/instruments-danger.webp" alt="緊急脱出のボタンを押している間の画面。タイルもボタンも全体が赤くなり、ボタンに残りの秒数が出ている。" loading="lazy" width="1280" height="760">
+      <figcaption>緊急脱出を押している間</figcaption>
+    </figure>
+    <p>秒数は <a href="#customize">カスタマイズ</a> で変えられます。</p>
+
+    <h3 id="button-names">ボタンの名前を変える</h3>
+    <ol class="steps">
+      <li><span class="tab">翻訳エディタ</span> タブを開き、検索に「<b>パネルのボタン</b>」と入れます。</li>
+      <li>変えたい行の <b>Japanese</b> の欄を書き換えて、<kbd>Enter</kbd> を押します。</li>
+    </ol>
+    <p>訳を消すと、初めの名前に戻ります。ここで変えた名前は、ゲームの日本語化のファイルには入りません。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="afk"><span class="num">7</span>AFK (放置対策)</h2>
+
+    <p>しばらく操作しないとメニューに戻されるのを防ぐため、決めた間隔ごとに、決めたキーをゲームへ送ります。テレメトリの設定をしていなくても使えます。</p>
+    <ol class="steps">
+      <li>アプリの <span class="tab">ゲームログ</span> タブの「放置対策」の欄で、間隔とキーを決めます。初めの値のままでも使えます。</li>
+      <li>同じ欄か、計器の「AFK (放置対策)」のタイルの <span class="btn">始める</span> を押します。</li>
+      <li>やめるときは <span class="btn">止める</span> を押します。</li>
+    </ol>
+    <figure>
+      <img src="img/instruments-afk.webp" alt="AFK のタイル 2 つ。左は停止中で［始める］のボタン。右は動作中で黄色になり、次に送るまでの時間と［止める］のボタン。" loading="lazy" width="846" height="219">
+      <figcaption>左が停止中、右が動作中（黄色）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>欄</th><th>初めの値</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><b>間隔 (分):</b></td><td>12</td><td>何分ごとに送るか。最初に送るのは、始めてからこの時間がたった後です</td></tr>
+        <tr><td><b>キー:</b></td><td><code>Space,C,Space,C</code></td><td>送るキー。「,」で区切ります。<code>1</code>・<code>Enter</code>・<code>Tab</code>・<code>Esc</code>・<code>F1</code>・<code>Left</code> なども書けます</td></tr>
+        <tr><td><b>キーの間 (秒):</b></td><td>1</td><td>キーとキーの間をあける時間</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>送るときは、<b>ゲームの窓を前に出します</b>。前に出せないときや、途中で別の窓が前に来たときは、その回はそこで送るのをやめます（ほかの窓に打ち込まないため）。</li>
+      <li>自動では始まりません。アプリを閉じると止まります。</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="file"><span class="num">8</span>配置の書き出し・読み込み</h2>
+
+    <p>作ったパネルの配置を、ファイルに残したり、ほかの人に渡したりできます。ボタンはサブパネルのいちばん上にあります。</p>
+
+    <h3 id="file-export">書き出す</h3>
+    <ol class="steps">
+      <li><span class="btn">書き出す</span> を押します。</li>
+      <li>アプリの中なら、保存する場所を選びます。ブラウザなら、ダウンロードに入ります。</li>
+    </ol>
+
+    <h3 id="file-import">読み込む</h3>
+    <ol class="steps">
+      <li><span class="btn">読み込む</span> を押して、ファイルを選びます。</li>
+      <li>確かめの窓で <span class="btn">入れ替える</span> を押します。<span class="btn">やめる</span> なら、何も変わりません。</li>
+    </ol>
+    <figure>
+      <img src="img/instruments-file.webp" alt="読み込むときの確かめの窓。「今の配置 (船・人物の両方) を、ファイルの配置に入れ替えます。今の配置は消えます。残したい時は、先に［書き出す］で残してください。」と、［入れ替える］［やめる］のボタン。" loading="lazy" width="800" height="440">
+      <figcaption>読み込むときの確かめの窓</figcaption>
+    </figure>
+    <ul>
+      <li>船と人物の両方が入れ替わります。<b>今の配置は消える</b>ので、残したいときは先に書き出します。</li>
+      <li>ファイルに入るのは、場所・大きさ・出す物・置いたボタン・アナログとデジタル・文字の大きさです。色は入りません。</li>
+      <li><span class="tab">マップ</span> の計器盤では、<span class="btn">表示する物</span> の中にあります。計器盤の配置だけを書き出し、入れ替えます。</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="customize"><span class="num">9</span>色のカスタマイズ</h2>
+
+    <ol class="steps">
+      <li>アプリの <span class="tab">設定</span> タブの「ゲームのテレメトリ (127.0.0.1:2942)」の欄で、<span class="btn">カスタマイズ</span> を押します。</li>
+      <li><b>組み合わせ:</b> から選んで <span class="btn">欄に入れる</span> を押します。1 色ずつ変えたいときは、色の欄に <code>#rrggbb</code> の形で入れます。</li>
+      <li><span class="btn">保存</span> を押します。開いている計器に、すぐ反映されます。</li>
+    </ol>
+    <figure>
+      <img src="img/instruments-themes.webp" alt="4 つの組み合わせの見本。左上が既定 (暗い)、右上が明るい、左下が高コントラスト、右下が緑の計器。" loading="lazy" width="1208" height="714">
+      <figcaption>左上: 既定 (暗い)、右上: 明るい、左下: 高コントラスト、右下: 緑の計器</figcaption>
+    </figure>
+    <p>色は、<span class="tab">計器</span> タブ・<span class="tab">マップ</span> の計器盤・スマホの全部に同じに効きます。ほかに、次の 2 つも変えられます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>欄</th><th>入れられる値</th><th>初めの値</th></tr></thead>
+      <tbody>
+        <tr><td>タイルの角の丸み (px)</td><td>0〜30</td><td>6</td></tr>
+        <tr><td>自爆・緊急脱出・非常口・揮発性貨物の投棄を送るまで押し続ける秒数</td><td>0.5〜30（小数も可）</td><td>3</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>元に戻すときは、<span class="btn">既定に戻す (色・角・秒数)</span> を押してから <span class="btn">保存</span> を押します。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="voice"><span class="num">10</span>テレメトリの読み上げ</h2>
+
+    <p>喉の渇きや QT の残り時間などを、声で知らせます。声は、無料のソフト <a href="https://voicevox.hiroshiba.jp/" rel="noreferrer">VOICEVOX</a> が出します。</p>
+    <ol class="steps">
+      <li>VOICEVOX を起動しておきます。</li>
+      <li>アプリの <span class="tab">設定</span> タブの「ゲームログの音」の欄で、<b>VOICEVOX で読み上げる（つながらないときは下の音のファイルを鳴らす）</b> にチェックを入れます。</li>
+      <li>場面の表の <b>読む</b> で、読む物にチェックを入れます。文と声も変えられます。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+    </ol>
+
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>場面</th><th>初めの文</th><th>読むとき</th></tr></thead>
+      <tbody>
+        <tr><td><b>喉の渇き 50% 以下</b></td><td>喉が渇いてきました</td><td rowspan="3">その値まで下がったとき</td></tr>
+        <tr><td><b>喉の渇き 40% 以下</b></td><td>だいぶ喉が渇いています</td></tr>
+        <tr><td><b>喉の渇き 20% 以下</b></td><td>急いで水を飲んでください</td></tr>
+        <tr><td><b>体力 50% 以下</b></td><td>体力が半分を切りました</td><td rowspan="2">その値まで下がったとき</td></tr>
+        <tr><td><b>体力 25% 以下</b></td><td>体力が危険です。治療してください</td></tr>
+        <tr><td><b>QT ドライブが有効になった</b></td><td>QT ドライブが有効になりました</td><td>操縦中に、SHLD の灯が OFF になったとき</td></tr>
+        <tr><td><b>通常航行に移行した</b></td><td>通常航行に移行しました</td><td>操縦中に、SHLD の灯が OFF から戻ったとき</td></tr>
+        <tr><td><b>QT 開始</b></td><td>QT 開始しました</td><td>操縦中に、QT が始まったとき</td></tr>
+        <tr><td><b>QT の残り時間</b></td><td>到着まで{内容}です</td><td>操縦中に、QT が始まったとき 1 回（例「到着まで1 分 20 秒です」）</td></tr>
+        <tr><td><b>QT が終わった</b></td><td>通常空間に戻りました</td><td>操縦中に、QT が終わったとき</td></tr>
+        <tr><td><b>ジャンプ空間に入った</b></td><td>ジャンプ空間に入りました</td><td>操縦中に、ジャンプに入ったとき（十数秒遅れます）</td></tr>
+        <tr><td><b>ジャンプ空間から出た</b></td><td>通常空間に戻りました</td><td>操縦中に、ジャンプから出たとき</td></tr>
+        <tr><td><b>着陸脚を格納した</b></td><td>着陸脚格納</td><td rowspan="2">操縦中に、着陸脚が動き終わったとき</td></tr>
+        <tr><td><b>着陸脚を下ろした</b></td><td>着陸脚出ました</td></tr>
+        <tr><td><b>管轄区域が変わった</b></td><td>{内容}に入りました</td><td>別の管轄区域に入ったとき（例「UEEに入りました」）</td></tr>
+        <tr><td><b>休戦ゾーンに入った</b></td><td>休戦ゾーンに入りました</td><td>休戦ゾーンの外から中に入ったとき。<b>初めは読みません</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>休戦ゾーンのほかは、初めから読む設定です。設定の表では、名前に「（テレメトリ）」が付いています。船の乗り降り・到着・買い物などの読み上げは、<a href="index.html#gamelog-voice">ゲームログの読み上げの場面</a> にあります。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="limits"><span class="num">11</span>出せない物</h2>
+
+    <p>次の物は、ゲームがデータを出していないので、計器に出せません。</p>
+    <ul>
+      <li>ピッチ・ロール（機体の傾き）</li>
+      <li>QT の間の速度（代わりに、目的地・残り時間・残り距離を出します）</li>
+      <li>今いる座標と、駅までの距離</li>
+      <li>どの方向に物が近いか（近いことは PROX の灯で分かります）</li>
+      <li>VTOL が今入っているか</li>
+      <li>船の最高速度（実際に出した速度から覚えて、デジタルの速度に出します）</li>
+      <li>持ち物と、店の在庫</li>
+    </ul>
+    <p>ボタンで送れない操作もあります。前進・スロットル、武器の発射、照準とロック、採掘レーザーの発射と出力、チャットです。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="trouble"><span class="num">12</span>困ったとき</h2>
+
+    <details open>
+      <summary>値が「—」のまま</summary>
+      <ul>
+        <li>人物がゲームの世界に入っているか見ます。メニューや読み込みの間は出ません。</li>
+        <li><span class="tab">設定</span> タブの「ゲームのテレメトリ (127.0.0.1:2942)」の欄で、<b>今: ON</b> と <b>対応済み</b> が出ているか見ます。「未対応」なら <span class="btn">ON</span> を押し、<a href="#setup">2</a> の手順でゲームを起動し直します。</li>
+        <li>一部の計器だけ「—」なら、その値をゲームが今は出していません。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>「待っています」のままつながらない</summary>
+      <ul>
+        <li>ゲームと RSI Launcher を両方終えてから、起動し直します。RSI Launcher は、タスクトレイのアイコンを右クリックして QUIT で終えます。これをしないと、設定がゲームに届きません。</li>
+        <li>5.0 より前のゲームでは使えません。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>［計器］タブが真っ黒で何も出ない</summary>
+      <ul>
+        <li>アプリを終えて、起動し直します。</li>
+        <li>計器を出すには、Windows の部品の <b>WebView2 ランタイム（Evergreen）</b> が要ります。Windows 10 / 11 には、ふつうは初めから入っています。</li>
+        <li>それでも出ないときは、<a href="#open-phone">ブラウザで開く</a> と、同じ計器を使えます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>ボタンを押しても動かない</summary>
+      <p>押した後に出る文を見ます。</p>
+      <div class="scroll-x">
+      <table>
+        <thead><tr><th>出る文</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>送れません (つながっていません)</td><td>ゲームにつながっていません。上の「待っています」の所を見ます</td></tr>
+          <tr><td>今はその操作の割り当てが効いていません</td><td>今の状態では使えない操作です。船の操作は、操縦席に座ってから押します</td></tr>
+          <tr><td>短い間に送りすぎです</td><td>少し待ってから押します</td></tr>
+          <tr><td>…より前に離したので送りませんでした</td><td>危険な操作です。決めた秒数まで押し続けます</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>ボタンが薄くて押せないときは、ゲームにつながっていないか、今のゲームにその操作がありません。</p>
+    </details>
+
+    <details>
+      <summary>スマホから開けない</summary>
+      <ul>
+        <li>スマホが、PC と同じ Wi-Fi につながっているか見ます。</li>
+        <li><span class="tab">設定</span> タブの「Web チャットサーバー」のボタンが <span class="btn">サーバー停止</span> になっているか見ます。<span class="btn">サーバー起動</span> のままなら、押して起動します。</li>
+        <li>アドレスが <code>http://</code> で始まり、後ろに <code>:8099/instruments</code> が付いているか見ます。</li>
+        <li>それでも開けないときは、マニュアルの <a href="index.html#faq">困ったときは</a> の「スマホからつながらない」を見ます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>右下に「切れました (再接続します)」と出る</summary>
+      <p>アプリのサーバーとのつながりが切れています。3 秒ごとに自動でつなぎ直します。直らないときは、アプリが動いているか、<span class="btn">サーバー起動</span> をしてあるかを見ます。</p>
+    </details>
+
+    <details>
+      <summary>置いた計器が見つからない</summary>
+      <p>船と人物では、配置が別です。左上の「画面:」を見ます。画面に空きが無いときは、いちばん下に置かれるので、下へ流して探します。</p>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="details"><span class="num">13</span>細かい決まり</h2>
+
+    <h3 id="details-setup">設定とつながり</h3>
+    <ul>
+      <li><span class="btn">ON</span> で書く物は、次の 2 つです。<span class="btn">OFF</span> で消します。<code>user.cfg</code> のほかの行は変えません。<code>user.cfg</code> が無ければ作ります。
+        <ul>
+          <li>Windows のユーザーの環境変数: <code>GRPC_CLIENT_SERVER_ENABLED=true</code>、<code>GRPC_CLIENT_SERVER_PORT=2942</code></li>
+          <li>LIVE・PTU など各チャンネルの <code>user.cfg</code>: <code>server.game.telemetry.enabled = 1</code>、<code>server.game.telemetry.trigger.actions.enabled = 1</code>（操作のボタンのため）</li>
+        </ul>
+      </li>
+      <li>一度も選んでいないときは、上の環境変数が <code>true</code> なら ON とみなします。</li>
+      <li>アプリは、ON / OFF に関係なく、起動している間いつもゲームにつなごうとします。データが 10 秒来なければ切れたとみなし、5 秒後につなぎ直します。</li>
+      <li>つなぐには、ゲームが作る合言葉（パスフレーズ）が要ります。アプリがつなぐたびに、動いているゲームのチャンネルの <code>USER\Client\0\Profiles\default\attributes.xml</code> から自動で読みます。画面にもログにも出しません。</li>
+      <li>ゲームの版は、動いている <code>StarCitizen.exe</code> の版で決めます。読めなければ、2 分以内に書かれた <code>Game.log</code> から決めます。</li>
+      <li>「テレメトリの設定が合っていません」の窓は、パスフレーズが見つからないとき（ゲームの受け口が開いてから 15 秒待ちます）と、ゲームに断られたときにも出ます。このときの窓は、アプリかゲームを起動するごとに 1 回までで、ゲームが動いていないときと 5.0 より前のゲームのときは出ません。窓はいちばん前に出ますが、ゲームの操作は奪いません。</li>
+      <li>設定の欄の下には、直前の結果、足りない所、ゲームの版、つながり、操作の一覧の数、所持金が出ます。</li>
+      <li>ゲームの今後のパッチで、出る値が変わることがあります。</li>
+    </ul>
+
+    <h3 id="details-open">開く所</h3>
+    <ul>
+      <li><span class="tab">計器</span> タブと <span class="tab">マップ</span> の計器盤は、サーバーを起動しなくても動きます。</li>
+      <li><span class="tab">マップ</span> の計器盤は、幅 360・高さ 240 の枠です（地図より大きくはなりません）。初めは切で、切り替えるとすぐ覚えます。<b>マップを使う</b> が切でも出ます。<a href="index.html#settings">メモリ制限</a> でマップが止まっている間は出ません。</li>
+      <li><span class="tab">計器</span> タブとブラウザ・スマホで同じになるのは、場所・大きさ・出す物・置いたボタン・アナログとデジタル・文字の大きさです。サブパネルの出し入れと、速度の「これまでの最高」は、ブラウザごとに覚えます。</li>
+      <li><span class="tab">マップ</span> の「計器:」のリンクは、<code>127.0.0.1</code> と、PC の LAN のアドレスごとに 1 つずつ出ます。サーバーが止まっていても出ますが、開くにはサーバーの起動が要ります。</li>
+    </ul>
+
+    <h3 id="details-panel">パネル</h3>
+    <ul>
+      <li>マス目は、パネルの幅と画面の高さを、それぞれ 48 に分けた物です。</li>
+      <li>文字の大きさは、小 0.8・中 1・大 1.25・特大 1.5 倍です。</li>
+      <li>初めは、着陸脚だけがデジタルです。</li>
+      <li>デジタルの方位は横に流れる帯、昇降速度のバーは真ん中の 0 から伸びます。ほかは数字とバーです。</li>
+      <li>外した計器をまた出したとき、覚えていた場所がふさがっていれば、空いた所に置きます。</li>
+      <li>警告灯の並び方は、タイルの形に合わせて変わります。</li>
+      <li>アプリが新しくなって計器が増えると、空いた所に足されます。空きが無ければいちばん下に置かれ、縦に流せるようになります。</li>
+      <li>アナログの目盛りの範囲は、次のとおりです。緑・黄・赤の帯は見やすくするための飾りで、ゲームの限度ではありません。</li>
+    </ul>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>計器</th><th>目盛り</th></tr></thead>
+      <tbody>
+        <tr><td>速度</td><td>0〜1500 m/s</td></tr>
+        <tr><td>レーダー高度</td><td>0〜1000 m</td></tr>
+        <tr><td>高度</td><td>0〜10000 m</td></tr>
+        <tr><td>昇降速度</td><td>-100〜+100 m/s</td></tr>
+        <tr><td>方位</td><td>0〜360 度</td></tr>
+        <tr><td>水素燃料・量子燃料・ブースター・体力・酸素・空腹・喉の渇き</td><td>0〜100%</td></tr>
+        <tr><td>体温</td><td>30〜45</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="details-speed">速度のデジタル</h3>
+    <ul>
+      <li>バーの右端は、<b>これまでの最高速度</b>です。船ごと、NAV と SCM ごとに、実際に出した速度から覚えます。まだ覚えていないときは 1500 m/s です。</li>
+      <li>ブーストを使わない最高と、使った最高を別に覚えます。バーは、ブーストの区間（通常の最高より上）の色を変え、ブースト中も色が変わります。下に「これまでの最高 (SCM): 通常 n・ブースト n m/s」と出ます。</li>
+      <li>QT の間、THR の灯が重い警告の間、警告灯の値が来ていない間は、覚えません。</li>
+    </ul>
+
+    <h3 id="details-jump">QT の目的地とジャンプ</h3>
+    <ul>
+      <li>QT の目的地は、テレメトリから出します。無ければ、ゲームログで最後に選んだ目的地を出します。分からないときは「QT 中」だけです。</li>
+      <li>「Jump 中」は、ゲームに印が無いので、アプリが決めています。ジャンプポイントの駅にいる間に、操縦中で、SHLD の灯が OFF、THR の灯が重い警告でなく、速度がほぼ 0 のまま 3 秒以上まったく変わらず、その間に G がかかったときです。そのため、入ってから十数秒遅れて出ます。場所が変わるか、速度が動き出すと終わりにします。場所が変わって終わった後は、速度が動くまで次のジャンプにしません。</li>
+      <li>「Jump 中 (…)」のかっこの中は、ジャンプポイントの駅の名前です（例 Stanton Gateway）。テレメトリに場所が無いときは、ゲームログから「A - B」の形で出します。</li>
+    </ul>
+
+    <h3 id="details-settings">飛行の設定の灯</h3>
+    <p>CPLD・ESP・G-SAFE・重力補正・速度制限・近接アシスト・着陸アシスト・安定・IFCS・風の補正・コマンド・クルーズ・SB でブースト・詳細 HUD (SCM)・詳細 HUD (NAV)・HUD ラベル・進路予測・ブーストで G-SAFE 切・光増幅の 19 です。</p>
+    <ul>
+      <li><b>緑</b>: 使えて、効いている。<b>黄</b>: 使えるが、今は効いていない。<b>消えている</b>: どちらでもない。入か切だけの物は、入で緑です。</li>
+    </ul>
+
+    <h3 id="details-buttons">操作のボタン</h3>
+    <ul>
+      <li>送れる操作の一覧は、ゲームにつながるたびにゲームから取ります。LIVE 5.0 では 191 個です。</li>
+      <li>英語の操作の名前は、ボタンにマウスを載せると出ます。日本語の名前が無い分類は、英語のまま出ます。</li>
+      <li>送った結果は、上の帯（置いたボタンがあるとき）と、操作・警告・着陸脚・VTOL のタイルに出ます。アプリの <span class="tab">ログ</span> タブにも「[テレメトリ] 操作 … を送りました: …」と残ります。</li>
+      <li>危険な操作も、決めた秒数まで押し続ければ、アプリは止めずに送ります。送った後も、離すまで赤いままです。</li>
+    </ul>
+
+    <h3 id="details-afk">AFK (放置対策)</h3>
+    <ul>
+      <li>キーは 1 つずつ押して、0.1 秒で離します。</li>
+      <li>計器のタイルには、停止中・動作中、次に送るまでの時間、間隔、キーが出ます。間隔とキーを変えるのは <span class="tab">ゲームログ</span> タブです。</li>
+      <li>送った結果は、<span class="tab">ゲームログ</span> タブの欄の上の知らせと、<code>app_log.txt</code> の「[放置対策]」の行に出ます。</li>
+    </ul>
+
+    <h3 id="details-file">配置のファイル</h3>
+    <ul>
+      <li>名前は <code>instruments-layout-日付-時刻.json</code> です。</li>
+      <li>形の違うファイルは、理由を出して、何も変えません。今の版に無い計器やボタンは飛ばして、飛ばした数を出します。</li>
+    </ul>
+
+    <h3 id="details-customize">カスタマイズの窓</h3>
+    <ul>
+      <li>変えられる色は 11 です: ページの背景、タイルの背景、タイルの枠、文字、薄い文字・目盛り、強調 (針・バー・ボタンの縁)、ボタンの背景、警告の赤 (危険な操作を押している間の背景)、灯の緑、灯の黄（AFK が動いている間の色も）、灯の赤。</li>
+      <li>空欄は初めの色です。欄の横に、色の見本と初めの色が出ます。形の違う欄があると、保存しません。</li>
+      <li><b>開いているページの並べ方・表示を既定に戻す</b> のボタンは、開いている計器の配置を、船・人物ともすぐ初めの形に戻します。開いていない計器は、開いてから <span class="btn">表示する物</span> の <span class="btn">既定に戻す</span> で戻します。</li>
+    </ul>
+
+    <h3 id="details-voice">読み上げ</h3>
+    <ul>
+      <li>喉の渇きと体力は、一度に 2 段以上下がると、いちばん下の段だけを読みます。上がったときは読みません。初めて分かった値がもう低ければ、その段を読みます。操縦中でなくても読みます。体力が 0 になったときも、25% 以下を読みます。</li>
+      <li>同じ場面が 10 秒以内に続くと、2 つ目は読みません。</li>
+      <li>管轄区域は、つないで最初に分かったときは読みません。休戦ゾーンは、操縦中でなくても読みます。</li>
+      <li>テレメトリにつなぎ直したときは、「ジャンプ空間から出た」を読まないことがあります。</li>
+      <li>データを受けている間は、「操縦」「操縦席を離れた」と管轄区域を、ゲームログの代わりにテレメトリで判断します。「操縦」は操縦士になったとき、「操縦席を離れた」は操縦席を離れたか、船が無くなったときです。操縦中は「量子ジャンプ離脱」をゲームログから読まず、「QT が終わった」を読みます。つないだときにもう操縦中なら、「操縦」は読みません。</li>
+      <li>データを受けていないときは、ゲームログから分かる場面だけを読みます。</li>
+    </ul>
+
+    <h3 id="details-other">ほかの所での使われ方</h3>
+    <ul>
+      <li><b>所持金</b>: 変わったときに、<a href="index.html#commodity">コモディティ</a> の <b>予算 (aUEC)</b> をその額にします。手で書き換えた額は、次に所持金が変わるまでそのままです。</li>
+      <li><b>ログ</b>: <span class="tab">ログ</span> タブに「[テレメトリ] …」で出します。状態（つながり・操縦・船・着陸脚・NAV と SCM・QT・ジャンプ・場所・管轄区域・休戦ゾーン・電源など）が変わったときに 1 行、操縦中は 5 秒ごとにまとめを 1 行です（例「速 123m/s 水95% 量67% G1.2 NAV QT残42s/5,100km Nyx Gateway(UEE)」）。「(推測)」の付いた行は、アプリの判定です。</li>
+      <li><b>区域のログ</b>: 管轄区域・監視区域の通知がゲームログに出ると、駅などに近づいた・離れたとみなして「[区域] …」の 1 行を出します（30 秒以内の新しい通知だけ）。</li>
+    </ul>
+
+    <h3 id="details-links">もっと詳しく知りたい人へ</h3>
+    <ul>
+      <li><a href="https://github.com/cig-oss/starcitizen-sdk">Star Citizen の公式 SDK (starcitizen-sdk)</a></li>
+      <li><a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/SC_5.0_テレメトリ_調査.md">テレメトリについて調べた事</a></li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>
