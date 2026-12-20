@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設定・更新・データの保存先 — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="設定タブの項目の一覧、自動更新、データベースの更新、日本語フォント、バックアップ、PC 間の同期、左右の反転、データの保存先。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#settings">1. 設定タブの一覧</a>
+      <a href="#auto-update">2. アプリを更新する</a>
+      <a href="#font-gfx">3. □ になる漢字を出す</a>
+      <a href="#backup">4. バックアップと復元</a>
+      <a href="#sync">5. ほかの PC と同じデータを使う</a>
+      <a href="#audio-swap">6. ヘッドセットの左右を入れ替える</a>
+      <a href="#settings-3d">7. 3D モデルの置き場所と大きさ</a>
+      <a href="#data">8. データの保存先</a>
+      <a href="#details">9. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html" class="here" aria-current="page">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>設定・更新・データの保存先</h1>
+      <p class="lead"><span class="tab">設定</span> タブで決められる事の一覧と、アプリの更新、フォントの置き換え、バックアップ、データの置き場所です。</p>
+      <div class="pills">
+        <span class="pill">［設定］タブ</span>
+        <span class="pill">自動更新</span>
+        <span class="pill">バックアップ</span>
+        <span class="pill">PC 間の同期</span>
+      </div>
+    </div>
+
+    <h2 id="settings"><span class="num">1</span>設定タブの一覧</h2>
+    <p>変えたら、いちばん下の <span class="btn">設定を保存</span> を押します。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>まとまり</th><th>決められる事</th></tr></thead>
+      <tbody>
+        <tr><td><b>基本設定</b></td><td><b>GamePath</b>（ゲームのフォルダ。LIVE・PTU の親）、<b>Working Directory</b>（データの保存先）、<b>Output Language</b>（書き出す言語のフォルダの名前。初めは <code>japanese_(japan)</code>）、<b>ダークモード</b></td></tr>
+        <tr><td><b>Star Citizen API (チャット用)</b></td><td><b>SC API Key</b>（→ <a href="chat.html#chat">AI の設定とチャット</a>）</td></tr>
+        <tr><td><b>UEX 価格送信 (Screen Capture)</b></td><td><b>UEX API Key</b>（→ <a href="trade.html#capture">価格キャプチャ</a>）</td></tr>
+        <tr><td><b>Web チャットサーバー</b></td><td>ポート、<span class="btn">サーバー起動</span>、<span class="btn">自動起動</span>、VOICEVOX の場所・話者・速度・読みの言いかえ（→ <a href="webchat.html">スマホ・ブラウザのチャット</a>）</td></tr>
+        <tr><td><b>ゲームログの音</b></td><td>読み上げる場面・文・声、音のファイル、読み上げる先（→ <a href="voice.html">音と読み上げ</a>）</td></tr>
+        <tr><td><b>AI バックエンド状態</b></td><td><span class="btn">AI 設定を開く</span>（→ <a href="chat.html#ai">AI の設定</a>）</td></tr>
+        <tr><td><b>表示設定</b></td><td><b>契約詳細フォントサイズ</b>（初めは 14 pt）</td></tr>
+        <tr><td><b>データベース</b></td><td><a href="#backup">バックアップと復元</a></td></tr>
+        <tr><td><b>PC 間の同期</b></td><td><a href="#sync">ほかの PC と同じデータを使う</a></td></tr>
+        <tr><td><b>3D モデル</b></td><td><a href="#settings-3d">3D モデル</a>の置き場所と大きさ、<b>マップのデバッグ表示</b>、<a href="#memory">メモリ制限</a></td></tr>
+        <tr><td><b>現在位置のキーとオーバーレイ</b></td><td>キー、採掘できる物のオーバーレイ（→ <a href="map.html#map-hotkey">マップ</a>）</td></tr>
+        <tr><td><b>日本語フォント (gfx)</b></td><td><a href="#font-gfx">□ になる漢字を出す</a></td></tr>
+        <tr><td><b>左右の反転 (Equalizer APO)</b></td><td><a href="#audio-swap">ヘッドセットの左右を入れ替える</a></td></tr>
+        <tr><td><b>ゲームのテレメトリ (127.0.0.1:2942)</b></td><td><span class="btn">ON</span> / <span class="btn">OFF</span> と <span class="btn">カスタマイズ</span>（→ <a href="instruments.html#setup">計器とテレメトリ</a>）</td></tr>
+        <tr><td><b>コモディティのデータの共有のコード</b></td><td>コードを入れて <span class="btn">使えるようにする</span> を押すと、上に <b>コモディティのデータの共有</b> の欄が出ます（→ <a href="trade.html#commodity-share">売買の値段を持ち寄る</a>）</td></tr>
+        <tr><td><b>開放コード</b></td><td>コードを入れて <span class="btn">設定</span> を押すと、使える機能が増えます（→ <a href="station3d.html#station-unity">Unity 版</a>）</td></tr>
+        <tr><td><b>自動更新</b></td><td><a href="#auto-update">自動更新</a>、<span class="btn">UnityViewer ダウンロード</span>、<span class="btn">FaceKit ダウンロード</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="dark">画面を暗くする</h3>
+    <p><b>基本設定</b> の <b>ダークモード</b> にチェックを入れます。すぐに変わり、保存されます。<span class="btn">設定を保存</span> は要りません。</p>
+
+    <h2 id="auto-update"><span class="num">2</span>アプリを更新する</h2>
+    <p>新しい版があると、起動して少し後か、毎日の決めた時刻に「アップデートがあります」の窓が出ます。</p>
+    <ol class="steps">
+      <li>更新内容を読んで、<span class="btn">終了して更新</span> を押します。</li>
+      <li>取り終わると、アプリが閉じて、入れ替えて、起動し直します。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">終了して更新</span></td><td>取って、入れ替えて、起動し直します</td></tr>
+        <tr><td><span class="btn">次回更新時に知らせる</span></td><td>今は何もしません。次に確かめたときに、また知らせます</td></tr>
+        <tr><td><span class="btn">今は更新しない</span></td><td>この版は見送ります。次の版が出たら知らせます</td></tr>
+        <tr><td><span class="btn">後で手動で更新する</span></td><td>自動更新を切ります。<span class="btn">更新を確認</span> で更新します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>今すぐ確かめるときは、<span class="tab">設定</span> タブの「自動更新」の <span class="btn">更新を確認</span> を押します。自動更新を切っていても使えます。</li>
+      <li><b>毎日の時刻:</b> は、初めは 08:00 です。<b>自動更新</b> のチェックを外すと、自動では確かめません。</li>
+    </ul>
+
+    <h3 id="db-update">データベースだけの更新</h3>
+    <p>翻訳などのデータだけが新しくなったときは、「データベースの更新があります」の窓が出ます。ボタンは同じです。</p>
+    <ol class="steps">
+      <li><span class="btn">終了して更新</span> を押します。</li>
+      <li>起動し直したら、<span class="tab">ゲーム内データ</span> タブの「ゲームへの反映」で <span class="btn">反映する</span> → <span class="btn">次へ</span> → <span class="btn">実行</span> を押します。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>残る物</th><th>配ったデータに替わる物</th></tr></thead>
+      <tbody>
+        <tr><td>手で直した訳、CSV で入れた訳、用語集、用語集でまとめて置き換えた訳、チャットの記憶</td><td>自分で <span class="btn">AI翻訳</span> した行、<span class="btn">全て原文</span> で原文に戻した行</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="font-gfx"><span class="num">3</span>□ になる漢字を出す</h2>
+    <p>ゲームの日本語フォントに無い漢字は □ で出ます。字がそろったフォント（Noto Sans JP）に置き換えると出ます。</p>
+    <div class="note">
+      <p><b>CIG が公式に認めているのは global.ini と user.cfg だけです。</b> フォントの置き換えは、認められたものではありません。自己責任でお使いください。</p>
+    </div>
+    <ol class="steps">
+      <li>ゲームを終了します。</li>
+      <li><span class="tab">設定</span> タブの「日本語フォント (gfx)」で <span class="btn">フォントを置く</span> を押します。</li>
+      <li>ゲームを起動します。</li>
+    </ol>
+    <p>やめるときは、ゲームを終了して <span class="btn">元に戻す</span> を押します。</p>
+    <p>「ゲームの元のフォントが、このフォントを作ったときと変わっています」と出たときは、字の形や並びが合わないことがあります。置かないときは <span class="btn">いいえ</span> を押します。</p>
+
+    <h2 id="backup"><span class="num">4</span>バックアップと復元</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン（<span class="tab">設定</span> タブの「データベース」）</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">エクスポート (バックアップ)</span></td><td>データを 1 つの zip に保存します</td></tr>
+        <tr><td><span class="btn">インポート (復元)</span></td><td>zip を選ぶと、何を戻すかを選ぶ窓が出ます</td></tr>
+        <tr><td><span class="btn">翻訳DBクリア (全翻訳データ削除)</span></td><td>翻訳を全部消します。手で直した訳も消えるので、先にバックアップを取ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note">
+      <p>人に配るときは、<b>個人データを含める</b> のチェックを外してから <span class="btn">エクスポート (バックアップ)</span> を押します。所持船・所持部品・在庫・売買の記録などが入りません。</p>
+    </div>
+
+    <h2 id="sync"><span class="num">5</span>ほかの PC と同じデータを使う</h2>
+    <p>所持船・所持部品・在庫・手で直した訳・用語集・記憶などを、PC の間でそろえます。</p>
+    <ol class="steps">
+      <li>どの PC からも開ける共有フォルダ（ネットワークドライブや NAS のフォルダ）を用意します。</li>
+      <li>それぞれの PC の <span class="tab">設定</span> タブの「PC 間の同期」で、<span class="btn">参照…</span> から <b>共有フォルダ:</b> にそのフォルダを選びます。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+    </ol>
+    <p>あとは自動で、書き出しと取り込みをします。すぐにそろえるときは、<span class="btn">今すぐ書き出す</span> と <span class="btn">今すぐ取り込む</span> を押します。</p>
+
+    <h2 id="audio-swap"><span class="num">6</span>ヘッドセットの左右を入れ替える</h2>
+    <ol class="steps">
+      <li>無料のソフト <b>Equalizer APO</b> を入れ、その <code>DeviceSelector.exe</code> で、使う機器にチェックを付けておきます。</li>
+      <li><span class="tab">設定</span> タブの「左右の反転 (Equalizer APO)」で、<b>出力機器:</b> を選びます。</li>
+      <li><b>左右を反転</b> にチェックを入れます。すぐに効きます。</li>
+    </ol>
+    <p>選んだ機器だけが入れ替わります。チェックを外すと戻ります。</p>
+
+    <h2 id="settings-3d"><span class="num">7</span>3D モデルの置き場所と大きさ</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>欄（<span class="tab">設定</span> タブの「3D モデル」）</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>置き場所:</b></td><td>取り出した 3D を置くフォルダ。初めは Windows の一時フォルダの中です</td></tr>
+        <tr><td><b>最大容量 (MB):</b></td><td>置いておく大きさの上限。初めは、残りの容量の 1/3（2 GB まで）。超えると古い物から消します</td></tr>
+        <tr><td><b>3D モデルを保存しない</b></td><td>保存せずに、毎回ゲームのデータから読みます</td></tr>
+        <tr><td><b>船・装備・武器の 3D の色付け</b></td><td>初めは入っています。切ると、材質の色だけで出し、塗装の一覧も出ません</td></tr>
+        <tr><td><b>ステーション (GB):</b></td><td>ステーションの 3D の保存の上限。0 なら保存しません</td></tr>
+        <tr><td><b>ステーションのテクスチャ (px):</b></td><td>貼る画像の細かさ。初めは 512。0 なら単色です</td></tr>
+        <tr><td><b>マップのデバッグ表示</b></td><td>ステーションの 3D で押した部品の細かい情報を、画面の下に出します。初めは切ってあります</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="memory">メモリの使いすぎを抑える</h3>
+    <p>「3D モデル」のいちばん下の <b>メモリ制限 (MB):</b> に数を入れて <span class="btn">設定を保存</span> を押すと、値に合わせて機能を絞ります。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>値</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td>0（初め）</td><td>制限しません</td></tr>
+        <tr><td>1〜1199</td><td>入れられません</td></tr>
+        <tr><td>1200〜1599</td><td>マップと、ステーションの 3D を使いません</td></tr>
+        <tr><td>1600〜3499</td><td>ステーションの 3D を使いません</td></tr>
+        <tr><td>3500 以上</td><td>全部使えます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>船の 3D とキャラクターは、絞りません。</p>
+
+    <h2 id="data"><span class="num">8</span>データの保存先</h2>
+    <p>アプリのデータは、<b>Working Directory</b>（<span class="tab">設定</span> タブの「基本設定」。初めは <code>C:\temp</code>）にまとまっています。バックアップするときは、このフォルダごとコピーします。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>場所</th><th>中身</th></tr></thead>
+      <tbody>
+        <tr><td><code>LIVE\</code>・<code>PTU\</code> など、チャンネルの名前のフォルダ</td><td>翻訳・ゲームのデータ・装備の購入先のデータベース、書き出した <code>output\global.ini</code> など</td></tr>
+        <tr><td><code>trade_cache.db</code></td><td>所持船・在庫・売買の記録などの個人データ</td></tr>
+        <tr><td><code>saves\characters\</code> / <code>saves\controls\</code></td><td><a href="keybind.html#profile">プロファイル</a>で保存した、キャラクターとキーバインド</td></tr>
+        <tr><td><code>app_log.txt</code></td><td>アプリの記録</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>3D のデータは、<a href="#settings-3d">3D モデルの置き場所</a>のフォルダに入ります。</p>
+
+    <h2 id="details"><span class="num">9</span>細かい決まり</h2>
+
+    <h3 id="details-update">更新</h3>
+    <ul>
+      <li>確かめるのは、起動して 20 秒後と、毎日の時刻を過ぎたときです。窓は画面の右下に、いちばん前に出ます。</li>
+      <li>窓には、今の版・新しい版・大きさ・更新内容が出ます。取るのは、変わったファイルだけです。</li>
+      <li>空きが足りないときは、何も変えずに「C:\ の空きが ◯ MB 足りません」のように知らせます。</li>
+      <li><span class="btn">更新を確認</span> から開いた窓のボタンは、<span class="btn">終了して更新</span> と <span class="btn">中止</span> だけです。</li>
+      <li>入れ替えに失敗したときは、元の版に戻して起動します。記録は <code>%LOCALAPPDATA%\StarCitizenJapaneseTextCreater\update\update_log.txt</code> です。</li>
+      <li>入れ替えの途中で PC が止まっても、次に起動したとき（または Windows にサインインしたとき）に続きをします。そのために、入れ替えている間だけ、Windows のサインインで 1 回動く登録をします。</li>
+      <li>入れ替えの途中で起動すると「更新を入れています」の窓が出て、終わってから起動します。</li>
+      <li>アプリのフォルダに書き込めないとき（Program Files など）は、「新しい版があります」の窓で知らせます。<span class="btn">リリースのページを開く</span> から取って、手で入れます。</li>
+    </ul>
+
+    <h3 id="details-db">データベースの更新</h3>
+    <ul>
+      <li>対象は、翻訳・ゲームデータ・装備の購入場所・ステーションの 3D です。窓の「更新するデータベース」に、どれをどれだけ取るかが出ます。</li>
+      <li>替わる前のデータベースは、<code>.bak</code> の付いた名前で 1 つ残ります。</li>
+      <li>ステーションの 3D のデータは、起動して約 1 分後に入ります。</li>
+      <li><b>Working Directory</b> がアプリのフォルダと同じときは、データベースを自動では替えません。<span class="btn">インポート (復元)</span> で、公開している zip を取り込みます（→ <a href="translate.html#newdb-manual">新しい翻訳のデータを手で入れる</a>）。</li>
+    </ul>
+
+    <h3 id="details-font">フォント</h3>
+    <ul>
+      <li>置く所は、チャンネルのフォルダの <code>data\Localization\japanese_(japan)\UI\fonts\Shared\fonts_en.gfx</code> です。<b>Output Language</b> が <code>japanese_(japan)</code> でないときは置きません。</li>
+      <li>ゲームの起動中は、置くことも戻すこともできません。</li>
+      <li>前からあったファイルは <code>fonts_en.gfx.bak</code> に残し、<span class="btn">元に戻す</span> で戻します。</li>
+    </ul>
+
+    <h3 id="details-sync">PC 間の同期</h3>
+    <ul>
+      <li>共有フォルダに、PC の名前の小さな zip を置き、ほかの PC の新しい zip を取り込みます。</li>
+      <li>動くのは、アプリの起動のとき（取り込み → 書き出し）、ゲームの起動のとき（取り込み）、ゲーム中は 10 分ごと、ゲームとアプリの終了のとき（書き出し）です。</li>
+      <li><b>共有フォルダ:</b> が空なら、同期しません。</li>
+    </ul>
+
+    <h3 id="details-3d">3D モデル</h3>
+    <ul>
+      <li>使用量は、全部のチャンネルの合計で数えます。欄に、今の使用量と、ドライブの残りが出ます。</li>
+      <li>アプリが作ったファイルだけを扱います。置き場所にあるほかのファイルは、消しません。</li>
+      <li><span class="btn">取り込む</span>（<span class="tab">ゲーム内データ</span> タブの「船舶・車両の 3D」）が押せないのは、全部取り込み済みのとき（「取得済み」）と、最大容量に達したとき（「最大容量に達したため取り込めません」）です。</li>
+      <li><span class="tab">ゲーム内データ</span> タブの「マップ (区画の一覧)」の <span class="btn">取り込む</span> は、ステーションの 3D の場所の一覧を作り直します。ふだんは裏で作るので、押さなくても使えます。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

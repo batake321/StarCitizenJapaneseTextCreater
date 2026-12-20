@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マップ — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="Stanton・Pyro・Nyx の星系図で、今いる場所・近くの場所・QT の線を見る使い方。現在位置のキー、自動の取得、採掘できる物のオーバーレイ、自転の補正。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#map">1. 星系図を見る</a>
+      <a href="#current">2. 今いる場所を出す</a>
+      <a href="#map-overlay">3. 採掘できる物をゲームの画面に重ねて出す</a>
+      <a href="#map-qt">4. QT の線を見る</a>
+      <a href="#details">5. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html" class="here" aria-current="page">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>マップ</h1>
+      <p class="lead">Stanton・Pyro・Nyx の星系図で、今いる場所と、そのまわりの場所までの距離を見ます。場所の上で拡大しきると、ステーションの 3D に入ります。</p>
+      <div class="pills">
+        <span class="pill">［マップ］タブ</span>
+        <span class="pill">今いる場所</span>
+        <span class="pill">キーでも取れる</span>
+        <span class="pill">採掘できる物を重ねて出す</span>
+      </div>
+    </div>
+
+    <h2 id="map"><span class="num">1</span>星系図を見る</h2>
+    <figure>
+      <img src="img/map-tab.png" alt="マップタブ。上に 3 星系・Stanton・Pyro・Nyx・現在位置 のボタン、「QT・着陸・ゲーム開始のときに自動で現在位置を取る」のチェック、場所 の欄、施設: すべて の選択。左に Stanton の星系図（右上に 全体・＋・－、赤い照準と「現在位置: Seraphim Station 内 …」のラベル、左下に凡例）。右に【現在位置の近く】と、場所・種類・距離 の表。" loading="lazy" width="1275" height="1144">
+      <figcaption><span class="tab">マップ</span> タブ（<span class="btn">現在位置</span> で取った後）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>操作</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">3 星系</span></td><td>3 つの星系図を並べます</td></tr>
+        <tr><td><span class="btn">Stanton</span> <span class="btn">Pyro</span> <span class="btn">Nyx</span></td><td>その星系図だけを、大きく出します</td></tr>
+        <tr><td>ホイール</td><td>拡大・縮小。場所の上で拡大しきると、その場所の <a href="station3d.html">3D</a> に入ります</td></tr>
+        <tr><td>左ドラッグ</td><td>図を動かします</td></tr>
+        <tr><td>図の右上の <span class="btn">全体</span> <span class="btn">＋</span> <span class="btn">－</span></td><td>全体を出す・拡大・縮小</td></tr>
+        <tr><td>点や名前を押す</td><td>その場所の<a href="detail.html">詳細</a>を開きます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>図のデータは、<a href="translate.html#when">ゲームを日本語にする</a>の手順でゲームのデータを取り込んだ後に出ます。</p>
+
+    <h3 id="map-search">場所を探す</h3>
+    <ol class="steps">
+      <li>上の <b>場所</b> の欄に、名前の一部を入れます。</li>
+      <li>候補から選ぶと、その場所が出ます。3D のある場所は 3D が、ほかは星系図のその位置が出ます。</li>
+    </ol>
+    <p>横の <b>施設</b> で、精製所・乗り物サービス・積載ドックなどを選ぶと、その施設のある場所だけが候補に出ます。図の場所の名前の横にも、施設のアイコンが出ます。</p>
+
+    <h3>計器を一緒に出す</h3>
+    <p>帯の <b>計器盤</b> のチェックで、図の左下に小さな計器が出ます（→ <a href="instruments.html#open-map"><span class="tab">マップ</span> の計器盤</a>）。図の右上の「計器: 」のリンクを押すと、計器をブラウザで開けます。</p>
+
+    <h2 id="current"><span class="num">2</span>今いる場所を出す</h2>
+    <ol class="steps">
+      <li>ゲームのチャット欄と mobiGlas を閉じておきます。</li>
+      <li><span class="btn">現在位置</span> を押します。アプリがゲームのチャットに <code>/showlocation</code> を打ち込んで、座標を読みます。</li>
+      <li>図に赤い照準が出て、右に <b>【現在位置の近く】</b> が出ます。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>出る物</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>赤い照準</td><td>今いる位置。「現在位置: Orbituary 内 (22:34:42)」のような名前と時刻が付きます</td></tr>
+        <tr><td>ほかの場所の名前</td><td>今いる位置からの距離が付きます</td></tr>
+        <tr><td><b>【現在位置の近く】</b></td><td>今いる場所と、まわりの場所の表です。上に、今いる星系のハンガーのある場所を全部、近い順に出します。その下に、ほかの場所を近い順に 10 か所出します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure class="scroll-x">
+      <img class="diagram" src="img/v263-map-near.svg" alt="【現在位置の近く】の図。現在地: Seraphim Station 内・ハンガー（S）（中心から 420 m、いちばん近い場所）。表の 場所・種類・距離 に、▼ Seraphim Station（1 件）と、開いた子の └ Seraphim Clinic、Crusader、Vision Center ×2、Orison の行。" loading="lazy" width="900" height="400">
+      <figcaption>【現在位置の近く】（説明の図です）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>番号</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>① 「・ハンガー（S）」</td><td>ハンガーの所にいるときに付きます。「現在地: …」の文を押すと、その場所の 3D が出ます</td></tr>
+        <tr><td>② ▼ の行（N 件）</td><td>同じ所にある場所をまとめた行です。押すと開きます</td></tr>
+        <tr><td>③ └ の行</td><td>まとめた中の場所です</td></tr>
+        <tr><td>④ ×2</td><td>同じ名前の近い場所を、1 行にまとめた数です</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>建物の中にいるときは、その場所の <a href="station3d.html#station-here">3D</a> に切り替わって、今いる所が出ます。3D のあるステーションから 50 km 以内なら、外から見た形で出ます。</p>
+    <div class="note">
+      <p>取れなかったときは、ボタンの右に理由が出ます。ゲームのチャット欄に打ちかけの文字が残っていたら、消してください。</p>
+    </div>
+
+    <h3 id="map-hotkey">キーで取る</h3>
+    <p>ゲームの画面のまま、キーで取れます。初めは <b>右 Shift ＋ 左 Alt ＋ Insert</b> です。</p>
+    <ul>
+      <li>左右のキーは区別します。ほかの修飾キーを一緒に押していると動きません。</li>
+      <li>押したキーは、ゲームにもそのまま届きます。</li>
+      <li>キーを変える・使わないときは、<span class="tab">設定</span> タブの「現在位置のキーとオーバーレイ」で決めます。<b>キー:</b> の欄を選んでキーを押し、<span class="btn">設定を保存</span> を押します。</li>
+    </ul>
+
+    <h3 id="map-auto">自動で取る</h3>
+    <p><b>QT・着陸・ゲーム開始のときに自動で現在位置を取る</b> にチェックを入れると、次のときに自動で取ります。初めは切ってあります。</p>
+    <ul>
+      <li>QT の目的地を選んだとき、QT の途中、着いたとき</li>
+      <li>着陸場に着いたとき</li>
+      <li>ゲームの世界に出たとき（ゲームを始めたとき・復活したとき）</li>
+    </ul>
+    <p>ゲームの窓が前にあり、mobiGlas が閉じているときだけ取ります。<span class="tab">マップ</span> タブを開いていなくても動きます。</p>
+
+    <h3 id="map-paste">座標を貼る</h3>
+    <p>上の <b>場所</b> の欄に、<code>/showlocation</code> の座標の文（「Coordinates: x:… y:… z:…」）を貼り付けると、そこを現在位置にします。</p>
+
+    <h3 id="map-spin">惑星の近くで押すと、図が正確になる</h3>
+    <p>ステーションや都市は、惑星の自転といっしょに回っています。<b>ステーション・都市・惑星の近くで <span class="btn">現在位置</span> を押すと、自転の向きが直り、図の位置と距離が正確になります。</b> 直した向きは覚えておき、次からも使います。</p>
+
+    <h2 id="map-overlay"><span class="num">3</span>採掘できる物をゲームの画面に重ねて出す</h2>
+    <p><span class="btn">現在位置</span> かキーで座標を取ったときに、今いる場所で採掘できる物を、ゲームの画面の上に出せます。</p>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「現在位置のキーとオーバーレイ」で、<b>現在位置を取ったら、その場所で採掘できる物をゲームの画面に重ねて出す</b> にチェックを入れます。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+      <li>ゲームは、ボーダーレス（枠なしのウィンドウ）で遊びます。</li>
+    </ol>
+    <figure>
+      <img src="img/v264-overlay-content.png" alt="オーバーレイの中身の絵。見出し「Yela（Stanton）」。列は 岩・格・出やすさ・シグネチャー・岩の中の資源と割合。「船で採掘」「ROC で採掘」「手で採掘」の組ごとの行と、下に「品質」の範囲。" loading="lazy" width="760" height="520">
+      <figcaption>オーバーレイの中身（Yela の例。ゲームの画面に重ねた所ではありません）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>所</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>見出し</td><td>場所の名前（星系）と、［地表］か［宇宙］の印</td></tr>
+        <tr><td><b>船で採掘</b>・<b>ROC で採掘</b>・<b>手で採掘</b></td><td>岩 1 つが 1 行です。<b>岩</b>・<b>格</b>・<b>出やすさ</b>・<b>シグネチャー</b>・<b>岩の中の資源と割合</b> が出ます（見方は<a href="ore.html">鉱石</a>）</td></tr>
+        <tr><td><b>品質</b></td><td>資源ごとの、品質の範囲とばらつき</td></tr>
+        <tr><td>近くの採掘の場所</td><td>今いる所で掘れないときに、近い順に 3 か所まで出ます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>表示する秒数:</b> で、消えるまでの秒数を決めます（初めは 10 秒。0 なら出したまま）。自動で取ったときは出ません。</p>
+
+    <h3 id="overlay-adjust">位置と大きさを変える</h3>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「現在位置のキーとオーバーレイ」で <span class="btn">オーバーレイを表示して調整</span> を押します。</li>
+      <li>出たオーバーレイをマウスで動かすか、欄の <b>位置</b>・<b>大きさ</b>・<b>文字の大きさ</b>・<b>透明度</b> を変えます。すぐに変わり、保存されます。</li>
+      <li>もう一度 <span class="btn">オーバーレイを表示して調整</span> を押して閉じます。</li>
+    </ol>
+    <p><span class="btn">既定に戻す</span> で、初めの位置と大きさに戻ります。</p>
+    <p>ゲームの中でも、オーバーレイの上で <b>左 Ctrl ＋ 左 Shift ＋ クリック</b> をすると変えられます。</p>
+    <figure>
+      <img src="img/v264-overlay-edit.png" alt="変更中のオーバーレイの絵。見出し「PYR3 L1（Pyro）」。まわりに黄色の枠、四隅と各辺の真ん中に黄色のつまみ、右上に赤い ✕。" loading="lazy" width="760" height="520">
+      <figcaption>変更中のオーバーレイ（ゲームの画面に重ねた所ではありません）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>操作</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td>ドラッグ</td><td>動かします</td></tr>
+        <tr><td>端・角をドラッグ</td><td>大きさを変えます</td></tr>
+        <tr><td>動かさずにクリック</td><td>決めて、保存します</td></tr>
+        <tr><td><span class="btn">✕</span></td><td>変えずに閉じます</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="map-qt"><span class="num">4</span>QT の線を見る</h2>
+    <p>QT の目的地を選ぶと、出発地から目的地へ破線と矢印が出ます。【現在位置の近く】に、次のような行が出ます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>行</th><th>とき</th></tr></thead>
+      <tbody>
+        <tr><td><code>QT 目的地 Orbituary: 設定</code></td><td>目的地を選んで、まだ跳んでいない</td></tr>
+        <tr><td><code>QT 目的地 Orbituary: 移動中</code></td><td>QT の途中</td></tr>
+        <tr><td><code>QT 目的地 Orbituary: 途中で停止（もう一度 QT が必要）</code></td><td>途中で止まった</td></tr>
+        <tr><td><code>QT 目的地 Orison: 区間 1 の終わり（もう一度 QT が必要）</code></td><td>地表の場所へ 2 回に分けて跳ぶときの、1 回目が終わった</td></tr>
+        <tr><td><code>QT 目的地 不明（地表の地点）: 設定</code> など</td><td>目的地の場所が分からない（線は出ません）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>目的地を選んでから着くまでに現在位置を取ると、「（到着予定 18:06:00 頃・推定）」が付きます。</li>
+      <li>契約のビーコンへ跳ぶときは、分かる物だけ、契約の目標へ線を引きます。最近の契約の目標は、橙の旗で出ます。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">5</span>細かい決まり</h2>
+
+    <h3 id="details-map">星系図</h3>
+    <ul>
+      <li>3 星系か 1 つか、図の中心と拡大は覚えています。</li>
+      <li>惑星・衛星は円、ステーションは六角形、ジャンプポイントはひし形、都市は家の形です。図の左下に凡例があります。今いる場所は赤く塗ります。</li>
+      <li>名前が重なるときは、惑星 → 衛星・都市 → ステーションの順に残します。点は残ります。</li>
+      <li>行き先の無い場所（HUR L5 などのラグランジュ点）の 3D を開くと、近くのステーション（HUR-L5 High Course Station など）を開きます。クリニックなど、ステーションの中の場所は、そのステーションの 3D で出します。</li>
+      <li>帯のいちばん左の <b>マップを使う</b> を切ると、図と 3D が使っていたメモリを空けます。切っている間も、現在位置のキー・オーバーレイ・自動の取得は動き、場所の 3D は別ウィンドウで開きます。</li>
+      <li><span class="tab">設定</span> タブの<a href="settings.html#memory">メモリ制限</a>が 1600 より小さい間は、マップを使えません。</li>
+    </ul>
+
+    <h3 id="details-current">現在位置</h3>
+    <ul>
+      <li>アプリは、ゲームの窓を前に出し、mobiGlas が閉じているかを確かめてから、<kbd>Enter</kbd> → <code>/showlocation</code> → <kbd>Enter</kbd> を送ります。チャット欄が開かなかったときは、文字を送りません。座標が返らなくても、送り直しません。</li>
+      <li>クリップボードの中身は、読んだ後で元に戻します。</li>
+      <li>キーで取るときは、押したキーを離してから送ります。3 秒たっても押されたままなら送りません。<kbd>F1</kbd>〜<kbd>F24</kbd> や <kbd>Insert</kbd> などは、1 つだけでも割り当てられます。字を打つキーは、Ctrl・Shift・Alt と一緒に押す形だけです。</li>
+      <li>距離が「不明」の場所は、ゲームのデータに座標が無い場所です。</li>
+      <li><span class="btn">現在位置</span> を押さなくても、ゲームログから今いる場所を推定して、赤い白抜きの丸で「推定位置（Orbituary）」のように出します。分からないときは「現在地: 不明（［現在位置］を押すと座標を取ります）」と出ます。</li>
+      <li>着陸場に着いたときは、座標を取らなくても、そのステーションの 3D を外から見た形で出します。</li>
+    </ul>
+
+    <h3 id="details-auto">自動で取るとき</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>とき</th><th>取る時刻</th></tr></thead>
+      <tbody>
+        <tr><td>QT の目的地を選んだ</td><td>すぐ。送れなければ、3 秒おきにあと 2 回まで</td></tr>
+        <tr><td>移動中になった・離陸して着陸場の区域を出た</td><td>15 秒後と 45 秒後</td></tr>
+        <tr><td>着いた・1 回目の QT が終わった・着陸場に着いた・ゲームの世界に出た</td><td>2 秒後に 1 回</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>前に自動で取り始めてから 10 秒以内は、取りません（15 秒後と 45 秒後の分は別です）。</li>
+      <li>ゲームの窓を前に出すことはしません。図の表示の位置も変えません。</li>
+    </ul>
+
+    <h3 id="details-spin">自転の補正</h3>
+    <p>【現在位置の近く】に「Bloom の自転の向き: 223.27°（データ 223.56°、補正 -0.29°、…）」のように出ます。近くに合う場所が無いときは直しません。惑星ごとに、いちばん新しい 1 つを使います。</p>
+
+    <h3 id="details-overlay">オーバーレイ</h3>
+    <ul>
+      <li>品質・ばらつき・倍率は、ゲームのデータの値そのままです。個々の岩の値ではありません。</li>
+      <li>Aaron Halo、Nyx の Glaciem Ring・Keeger Belt でも出ます。Akiro Cluster は出ません。</li>
+      <li>ふだんのクリックは、下のゲームへ通ります。文字は決めた大きさで出て、窓に収まらないときだけ縮みます。</li>
+      <li><a href="trade.html#capture">価格キャプチャ</a>の絵には写りません（Windows 10 バージョン 2004 以降）。</li>
+      <li>位置のボタンは 10 ずつ動きます（Shift を押しながらで 1）。幅は 200 以上、高さは 120 以上、文字は 8〜72、透明度は 20〜100 % です。</li>
+    </ul>
+
+    <h3 id="details-qt">QT の線</h3>
+    <ul>
+      <li>到着予定は、乗っている船の初めの量子ドライブの性能と、進んだ距離からの推定です。2 回に分けて跳ぶときは「途中で 1 回止まります」と出ます。</li>
+      <li>出発地が分からないときは、線を引きません。着いたとき・ハンガーに入ったときに、線と行を消します。</li>
+      <li>QT の間は、QT の星系の図に切り替わります。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

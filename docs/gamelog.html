@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲームログ — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="遊んだ記録を一覧にするゲームログの使い方。出る行の種類、在庫や所持品への反映、表の絞り込み。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#gamelog">1. 記録を見る</a>
+      <a href="#gamelog-own">2. 在庫・所持品に入れる</a>
+      <a href="#gamelog-kinds">3. 行の種類</a>
+      <a href="#details">4. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html" class="here" aria-current="page">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>ゲームログ</h1>
+      <p class="lead">到着・乗船・量子ジャンプ・契約・売買・採掘・死亡など、遊んだ記録を新しい順の表にします。買った物や掘った物を、在庫と所持品に入れることもできます。</p>
+      <div class="pills">
+        <span class="pill">［ゲームログ］タブ</span>
+        <span class="pill">過去の記録も読みます</span>
+      </div>
+    </div>
+
+    <h2 id="gamelog"><span class="num">1</span>記録を見る</h2>
+    <p><span class="tab">ゲームログ</span> タブを開くだけです。ゲームの今の記録と、残っている過去の記録を読みます。遊んでいる間は、新しい行が自動で足されます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td><b>探す</b></td><td>表の上の検索欄に文字を入れます。どれかの列にその文字がある行だけになります</td></tr>
+        <tr><td><b>絞り込む</b></td><td>列の見出しの <b>Select</b> で、出す値を選びます</td></tr>
+        <tr><td><b>並べ替える</b></td><td>列の見出しを押します。<kbd>Shift</kbd> を押しながら別の見出しを押すと、2 つ目の並べ替えを足せます</td></tr>
+        <tr><td><b>品を詳しく見る</b></td><td><b>内容</b> の欄の品の名前をダブルクリックします。<span class="tab">詳細</span> タブに出ます</td></tr>
+        <tr><td><b>在庫や所持品に入れる</b></td><td><b>所持</b> の欄のボタンを押します（→ <a href="#gamelog-own">下の表</a>）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>列は <b>日時 / 種類 / 内容 / 金額 / ログ / 所持</b> です。<b>ログ</b> は、どの記録の行かです。今のゲームの行は <b>現在</b> です。</li>
+      <li>「Game.log が見つかりません」と出たら、上の <b>GamePath:</b> を見ます。</li>
+    </ul>
+    <p>同じタブの上に、<a href="voice.html#refinery">精錬の通知</a>と<a href="instruments.html#afk">放置対策（AFK）</a>の欄があります。行に合わせて声を出すには、<a href="voice.html">音と読み上げ</a>を見ます。</p>
+
+    <h2 id="gamelog-own"><span class="num">2</span>在庫・所持品に入れる</h2>
+    <p>購入・採掘・貨物エレベーターで降ろした品・呼び出した船・納品の行には、<b>所持</b> の欄にボタンが出ます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">入れる</span></td><td>品を、所持コンポーネント・所持個人装備・<span class="tab">鉱石</span> タブの在庫に入れます。船は所持船に入れます</td></tr>
+        <tr><td><span class="btn">減らす</span></td><td>納品の行です。届けた品を在庫から引きます</td></tr>
+        <tr><td><span class="btn">取り消す</span></td><td>入れた分・引いた分を元に戻します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>次の物は、押さなくても自動で入ります。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>行</th><th>入る所</th></tr></thead>
+      <tbody>
+        <tr><td>売買と採掘</td><td><span class="tab">鉱石</span> タブの記録</td></tr>
+        <tr><td>納品</td><td><span class="tab">鉱石</span> タブの在庫から引きます</td></tr>
+        <tr><td>買った船・呼び出した船</td><td>所持船。もう持っている船は、呼び出しても入れません</td></tr>
+        <tr><td>BP受信</td><td><span class="tab">BP</span> タブの所持</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="gamelog-kinds"><span class="num">3</span>行の種類</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>種類</th><th>出るとき</th></tr></thead>
+      <tbody>
+        <tr><td><b>ログイン</b></td><td>ゲームに入ったとき。場所が出ます</td></tr>
+        <tr><td><b>到着</b> / <b>出発</b></td><td>着陸場（ステーション・都市など）に入った・出た。場所と、直前に操縦していた船が出ます</td></tr>
+        <tr><td><b>区域</b></td><td>休戦ゾーン・管轄区域・監視区域・私有地・制限区域などの通知</td></tr>
+        <tr><td><b>乗船</b> / <b>同乗</b> / <b>下船</b></td><td>自分の船に乗った・ほかの人の船に乗った（持ち主も出ます）・降りた</td></tr>
+        <tr><td><b>操縦</b> / <b>降りた</b></td><td>操縦席に座った・操縦席を立った</td></tr>
+        <tr><td><b>呼び出し</b> / <b>呼び出し完了</b> / <b>格納</b></td><td>ハンガーで船を呼び出した・呼び出しが終わった・しまった</td></tr>
+        <tr><td><b>ハンガー要求</b></td><td>「ハンガーリクエスト完了」の通知。離陸と着陸の両方</td></tr>
+        <tr><td><b>ハンガー進入</b> / <b>ハンガー退出</b></td><td>ハンガーに入った・出た</td></tr>
+        <tr><td><b>量子ジャンプ開始</b> / <b>量子ジャンプ</b></td><td>行き先を選んだ・行き先に着いた。<code>船 → 行き先</code> の形です</td></tr>
+        <tr><td><b>燃料低下</b></td><td>燃料低下の通知</td></tr>
+        <tr><td><b>衝突</b></td><td>船がぶつかった。相手と場所が出ます</td></tr>
+        <tr><td><b>契約受注</b> / <b>契約完了</b> / <b>契約失敗</b> / <b>契約放棄</b> / <b>契約終了</b></td><td>契約を受けた・終わった</td></tr>
+        <tr><td><b>目標達成</b> / <b>目標失敗</b> / <b>目標撤回</b></td><td>契約の目標の通知</td></tr>
+        <tr><td><b>納品</b></td><td>品を届ける目標を達成した</td></tr>
+        <tr><td><b>購入</b> / <b>購入失敗</b></td><td>店で品や船を買った・買えなかった</td></tr>
+        <tr><td><b>購入完了</b></td><td>店で買えた。「CRUZ Lux を 6 個購入し、バックパックに収納しました」のように、入った先まで出ます</td></tr>
+        <tr><td><b>商品購入</b> / <b>商品売却</b> / <b>取引失敗</b></td><td>取引の端末での売買。売却の行には、<span class="tab">鉱石</span> タブの記録で計算した利益が付きます</td></tr>
+        <tr><td><b>貨物エレベーター</b></td><td>貨物エレベーターで品を出した・降ろした・断られた</td></tr>
+        <tr><td><b>採掘</b> / <b>移動</b></td><td>掘った鉱物を拾った・回収した／コンテナの間で移した</td></tr>
+        <tr><td><b>BP受信</b></td><td>設計図をもらった。直前に終わった契約の名前も出ます</td></tr>
+        <tr><td><b>死亡</b> / <b>復活</b></td><td>死亡した・生き返った場所。船に乗っていれば船も出ます</td></tr>
+        <tr><td><b>保険請求</b> / <b>保険請求失敗</b></td><td>船の保険を請求した</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+
+    <h3 id="details-read">記録の読み方</h3>
+    <ul>
+      <li>読むのは、表示しているチャンネルのゲームのフォルダの <code>Game.log</code> と、<code>logbackups</code> の中の過去の記録です。アプリを起動したときに読み始め、タブを開いていなくても続けます。</li>
+      <li>表の上の 1 行に、読んでいる様子が出ます。</li>
+      <li>ゲームを起動し直すと、それまでの「現在」の行は、過去の記録として読み直します。</li>
+      <li>決まった行は、アプリを閉じても残ります。<a href="settings.html#sync">PC 間の同期</a>やバックアップで来た、ほかの PC の行も一緒に出ます。</li>
+    </ul>
+
+    <h3 id="details-own">在庫・所持品</h3>
+    <ul>
+      <li>日本時間 2026/10/15 23:01 より前の行では、在庫は変わりません。ボタンも、船の行のほかは出ません。</li>
+      <li>自動で入るのは、行ごとに 1 回だけです。<span class="tab">BP</span> タブで外した設計図を、もう一度入れることはありません。</li>
+      <li><span class="btn">取り消す</span> でも、在庫は 0 より下にはなりません。</li>
+    </ul>
+
+    <h3 id="details-kinds">行の決まり</h3>
+    <ul>
+      <li><b>到着</b> / <b>出発</b>: 同じ場所を出てすぐ戻ったときは、どちらも出しません。</li>
+      <li><b>下船</b>: 席を立つとそのまま外に出る乗り物（バイク・戦闘機・小さな車両など）は、席を立ったときに出します。中を歩ける船は、船から出た記録で出します。記録が出ないことがあるので、推定でも出します。そのときは内容に「（推定）」が付きます。操縦席を立った後、戻らないまま、ハンガーのエレベーターを使った・歩いて船の外の休戦ゾーンに入った・着陸場所の中で別の区域に移ったときです。その前に、操縦・ハンガーリクエスト完了・行き先の選択・離陸・着陸場所の外への移動・死亡・乗り降りの記録があれば、推定しません。</li>
+      <li><b>格納</b>: 自分の船の一覧を開いてから 35 秒以内に、昇降台が下がったか、船が取り除かれたときに出します。下がる前後 3 秒以内に呼び出しがあれば、呼び出しとみなします。60 秒以内に同じ船の行があれば、重ねて出しません。</li>
+      <li><b>ハンガー進入</b> / <b>ハンガー退出</b>: 船に乗っているときは、ハンガーリクエスト完了の後の管轄区域の通知で決めます。歩いているときは、その通知の後 10 秒、場所が変わらなければ出します。</li>
+      <li><b>量子ジャンプ</b>: 燃料の見積りが分かれば、到着の行に付きます。</li>
+      <li><b>燃料低下</b>: 続けて出る通知は、初めの 1 つだけにします。</li>
+      <li><b>死亡</b>: 直前に同じ船の衝突があれば「（衝突）」が付きます。</li>
+      <li>船や契約の名前がまだ分からない行は、仮の名前で出し、分かったら書き換えます。</li>
+      <li>内容のダブルクリック: 品の名前が無い行は、その行の船を出します。BP受信の行は、その設計図でできる品を出します。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

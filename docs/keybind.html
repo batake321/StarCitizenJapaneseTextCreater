@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロファイルとキーバインド — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="キャラクターとキーバインドの設定を保存して戻す方法と、キーバインドエディタでキー・マウス・ゲームパッド・HOTAS の割り当てを変える使い方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#profile">1. 設定を保存して、戻す</a>
+      <a href="#keybind">2. キーバインドを変える</a>
+      <a href="#hotas">3. HOTAS の左右を決める</a>
+      <a href="#details">4. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html" class="here" aria-current="page">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>プロファイルとキーバインド</h1>
+      <p class="lead">パッチのたびに消えやすい、キャラクターとキーバインドの設定を、名前を付けて保存しておけます。キーバインドは、絵と日本語の一覧で見ながら変えられます。</p>
+      <div class="pills">
+        <span class="pill">［プロファイル］タブ</span>
+        <span class="pill">保存と復元</span>
+        <span class="pill">HOTAS は押して割り当て</span>
+      </div>
+    </div>
+
+    <h2 id="profile"><span class="num">1</span>設定を保存して、戻す</h2>
+    <figure>
+      <img src="img/profile-tab.png" alt="プロファイルタブの画面。左に「キャラクターデザイン」、右に「キーバインド/コントロール設定」の枠。それぞれ保存したプロファイルの一覧と、ゲームから保存・外部から取込・コピー・ゲームに反映・削除・更新 のボタン（右の枠には 詳細設定 も）。下に記録の欄。" loading="lazy" width="1367" height="847">
+      <figcaption><span class="tab">プロファイル</span> タブ</figcaption>
+    </figure>
+
+    <h3 id="profile-save">保存する</h3>
+    <ol class="steps">
+      <li><span class="tab">プロファイル</span> タブの上で <b>読み込むチャンネル</b> を選びます（LIVE・PTU など）。</li>
+      <li>左の「キャラクターデザイン」か、右の「キーバインド/コントロール設定」で <span class="btn">ゲームから保存</span> を押します。</li>
+    </ol>
+
+    <h3 id="profile-restore">ゲームに戻す</h3>
+    <ol class="steps">
+      <li>上で <b>書き込むチャンネル</b> を選びます。</li>
+      <li>一覧から、戻す物を選びます。</li>
+      <li><span class="btn">ゲームに反映</span> を押します。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">ゲームから保存</span></td><td>今ゲームに入っている設定を、保存します</td></tr>
+        <tr><td><span class="btn">外部から取込</span></td><td>ほかの場所にあるファイルを、フォルダを選んで取り込みます</td></tr>
+        <tr><td><span class="btn">コピー</span></td><td>選んだ物を複製します。試す前の控えに使えます</td></tr>
+        <tr><td><span class="btn">ゲームに反映</span></td><td>選んだ物を、ゲームに書き戻します</td></tr>
+        <tr><td><span class="btn">詳細設定</span></td><td>キーバインドエディタを開きます（右の枠だけ）</td></tr>
+        <tr><td><span class="btn">削除</span> / <span class="btn">更新</span></td><td>選んだ物を消す / 一覧を読み直す</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="keybind"><span class="num">2</span>キーバインドを変える</h2>
+    <ol class="steps">
+      <li><span class="tab">プロファイル</span> タブの「キーバインド/コントロール設定」で、<span class="btn">ゲームから保存</span> を押して、今の設定を保存します。</li>
+      <li>保存した物を選んで <span class="btn">詳細設定</span> を押すと、キーバインドエディタが開きます。</li>
+      <li><span class="tab">機能別</span> タブで、変えたい機能の行をダブルクリックします。</li>
+      <li>「バインディング編集」の窓で、割り当てるボタンを押します（→ <a href="#keybind-press">押して割り当てる</a>）。</li>
+      <li><span class="btn">保存</span> を押します。</li>
+      <li>エディタを閉じて、<span class="tab">プロファイル</span> タブの <span class="btn">ゲームに反映</span> を押します。</li>
+    </ol>
+    <div class="note">
+      <p>保存しただけでは、ゲームに入りません。最後に <span class="btn">ゲームに反映</span> を押してください。</p>
+    </div>
+    <figure>
+      <img src="img/keybind-function.png" alt="キーバインドエディタの機能別タブ。上に 機能別・キーボード・マウス・コントローラー・HOTAS の 5 タブ。検索欄、絞り込み、印刷・エクスポート・インポート。左にカテゴリの一覧、右に 機能・キーボード・マウス・ゲームパッド・HOTAS・カテゴリ の表。下に件数と 保存・閉じる。" loading="lazy" width="1186" height="773">
+      <figcaption><span class="tab">機能別</span> タブ</figcaption>
+    </figure>
+    <ul>
+      <li>検索の欄と左のカテゴリで、機能を探せます。<b>全入力</b> の所で <b>キーボード</b>・<b>マウス</b>・<b>ゲームパッド</b>・<b>HOTAS</b>・<b>未割当のみ</b>・<b>変更済みのみ</b> に絞れます。</li>
+      <li><span class="btn">印刷</span> で、紙の一覧にできます。<span class="btn">エクスポート</span> / <span class="btn">インポート</span> で、設定をファイルに出し入れできます。</li>
+    </ul>
+
+    <h3 id="keybind-press">押して割り当てる</h3>
+    <p>「バインディング編集」の窓を開いたまま、ゲームパッドか HOTAS のボタンを押します。</p>
+    <ol class="steps">
+      <li>黄色の欄に、<b>押された入力</b> と、今の割り当て、<b>この入力を使っている他の機能</b> が出ます。</li>
+      <li>よければ <span class="btn">反映</span> を押します。やめるときは <span class="btn">キャンセル</span> です。</li>
+      <li>窓の <span class="btn">OK</span> で決めます。</li>
+    </ol>
+    <ul>
+      <li>押さずに選ぶときは、<b>現在のバインド</b> の機器の欄を押して（赤い枠が付きます）、下の一覧から選びます。</li>
+      <li>消すときは、機器の欄を選んで <span class="btn">クリア</span> を押します。</li>
+      <li>同じボタンを使っているほかの機能は、その行の <span class="btn">変更</span> か <span class="btn">削除</span> で、一緒に直せます。<span class="btn">OK</span> を押すまでは予定で、<span class="btn">取消</span> で取り消せます。</li>
+    </ul>
+
+    <h3 id="keybind-picture">絵の上で見る・変える</h3>
+    <p><span class="tab">キーボード</span>・<span class="tab">マウス</span>・<span class="tab">コントローラー</span>・<span class="tab">HOTAS</span> のタブでは、キーやボタンの上に、今の割り当てが出ます。押すと、その場で変えられます。</p>
+    <figure>
+      <img src="img/keybind-keyboard.png" alt="キーバインドエディタのキーボードタブ。上に修飾キーのチェックと、色分け: タップ/押下・長押し・二度押し・修飾キー(選択中)・未割当。キーボードの図のキーが色分けされ、L キーに「ヘッドライト（切り替え） [押下中]」の説明が出ている。" loading="lazy" width="1186" height="773">
+      <figcaption><span class="tab">キーボード</span> タブ。押し方（タップ・長押し・二度押し）で色が変わります</figcaption>
+    </figure>
+    <figure>
+      <img src="img/keybind-mouse.png" alt="キーバインドエディタのマウスタブ。左にマウスの図、右に「マウスバインド一覧」。" loading="lazy" width="1186" height="773">
+      <figcaption><span class="tab">マウス</span> タブ</figcaption>
+    </figure>
+    <figure>
+      <img src="img/keybind-gamepad.png" alt="キーバインドエディタのコントローラータブ。左に Xbox Controller の図、右に「ゲームパッドバインド一覧」。" loading="lazy" width="1186" height="773">
+      <figcaption><span class="tab">コントローラー</span> タブ</figcaption>
+    </figure>
+    <figure>
+      <img src="img/keybind-hotas.png" alt="キーバインドエディタの HOTAS タブ。上に修飾キーのチェック、表示の入れ替え・左右を設定…・js1/js2 の入れ替え。左に HOTAS L、右に HOTAS R のスティックの絵と、軸・トリガー / メインボタン などの表。" loading="lazy" width="1186" height="773">
+      <figcaption><span class="tab">HOTAS</span> タブ。スティックの絵を押すと、大きな絵の編集の窓が開きます</figcaption>
+    </figure>
+    <figure>
+      <img src="img/keybind-hotas-edit.png" alt="HOTAS のスティックの「バインド編集」の窓。左にスティックの大きな絵、右に「ボタン割り当て (クリックで編集)」の表。" loading="lazy" width="1286" height="793">
+      <figcaption>スティックの「バインド編集」の窓。Ctrl＋ホイールか ＋・− で拡大・縮小、<span class="btn">リセット</span> で初めの大きさ</figcaption>
+    </figure>
+
+    <h3 id="keybind-find">押して探す</h3>
+    <p>エディタを開いているときに、ゲームパッドや HOTAS のボタンを押すと、割り当てが分かります。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>タブ</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tab">機能別</span></td><td>そのボタンを使っている機能の行へ移り、オレンジの枠で光ります。続けて押すと次の行へ移ります</td></tr>
+        <tr><td><span class="tab">HOTAS</span></td><td>そのボタンの行が、オレンジの枠で光ります</td></tr>
+        <tr><td><span class="tab">コントローラー</span></td><td>図の上のボタンが、赤い枠で光ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="hotas"><span class="num">3</span>HOTAS の左右を決める</h2>
+    <p>スティックが 2 本あると、初めに「HOTAS の左右」の窓が出ます。</p>
+    <ol class="steps">
+      <li>「左スティックのボタンをどれか押してください。」と出たら、左手のスティックのボタンを押します。</li>
+      <li>左右のスティックのボタンを押して、押した側の枠がオレンジに光るのを確かめます。</li>
+      <li>逆なら <span class="btn">入れ替え</span>、よければ <span class="btn">OK</span> を押します。</li>
+    </ol>
+    <p>スティックをつないでいないときは <span class="btn">中止</span> を押します。後から <span class="tab">HOTAS</span> タブの <span class="btn">左右を設定…</span> で決められます。</p>
+
+    <h3 id="hotas-swap">左右が入れ替わってしまったとき</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン（<span class="tab">HOTAS</span> タブの上）</th><th>使うとき</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">表示の入れ替え</span></td><td>画面の左右だけが逆のとき。ファイルは変わりません</td></tr>
+        <tr><td><span class="btn">js1/js2 の入れ替え</span></td><td>ゲームで、左右の操作が入れ替わってしまったとき。全部の機能の js1 と js2 の割り当てを入れ替えます。<span class="btn">保存</span> して <span class="btn">ゲームに反映</span> を押します。2 回押すと元に戻ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+
+    <h3 id="details-save">保存</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">上書き保存</span></td><td>開いている保存データの割り当てだけを書き換えます</td></tr>
+        <tr><td><span class="btn">新規作成</span></td><td>複製した新しい保存データに書きます。名前には空白と、フォルダの名前に使えない文字は使えません。同じ名前があれば作りません</td></tr>
+        <tr><td><span class="btn">キャンセル</span></td><td>保存しません</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>解除した割り当ては、画面では空になります。<b>未割当のみ</b> では、解除した機能も出ます。</p>
+
+    <h3 id="details-edit">割り当て</h3>
+    <ul>
+      <li>一覧から選べる HOTAS のボタンは <b>Btn 1〜Btn 128</b> です。ほかに、軸・スライダー・ハットを選べます。</li>
+      <li>ほかの機能の <span class="btn">変更</span> では、同じ機器（HOTAS は同じスティック）のボタンだけを受け付けます。修飾キーは引き継ぎます。</li>
+      <li><b>修飾キー:</b> にチェックを入れてボタンを押すと、その修飾キー付きの割り当てとして扱います。</li>
+    </ul>
+
+    <h3 id="details-find">押して探すとき</h3>
+    <ul>
+      <li>絞り込みで見えない行が当たったときは、絞り込みを外してから移ります。下に「3 件中 1 件目」のように出ます。</li>
+      <li><span class="tab">HOTAS</span> タブの表に無いボタン（33 以降）とハット（3 以降）は、押すと <b>表に無い入力 (押したもの)</b> の組に足されます。エディタを開き直すと消えます。</li>
+      <li>「バインディング編集」などの窓を開いている間は、エディタの表は光りません。</li>
+    </ul>
+
+    <h3 id="details-js">js1 か js2 か分からないとき</h3>
+    <p>「どの js 番号か判別できません」と出たら、<b>この機器は:</b> の <span class="btn">js1 (HOTAS L)</span> か <span class="btn">js2 (HOTAS R)</span> を押します。選んだ番号は覚えます。その機器を押すと、選び直すボタンも出ます。</p>
+
+    <h3 id="details-swap">js1/js2 の入れ替え</h3>
+    <ul>
+      <li>押し方（長押しなど）と、ゲームの初めの割り当ても、一緒に入れ替わります。</li>
+      <li>保存すると、入れ替える前の js1 の機器を覚えます。次に開いたとき、js1 と js2 の機器を見て、入れ替えた後の設定かどうかを見分けます。<span class="tab">HOTAS</span> タブに「元の js1 の機器: …」と出ます。</li>
+      <li><span class="btn">記録を消す</span> を押すと、どの保存データも、入れ替えていない物として扱います。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

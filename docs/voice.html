@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音と読み上げ — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool の読み上げの使い方。到着・買い物・契約・QT・体力などを VOICEVOX の声で知らせる設定、場面の一覧、精錬の通知、外のアプリへの渡し方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#voice">1. 声を出す</a>
+      <a href="#gamelog-voice">2. 場面の一覧</a>
+      <a href="#refinery">3. 精錬の通知</a>
+      <a href="#voice-external">4. 読み上げる文をほかのアプリに渡す</a>
+      <a href="#trouble">5. 困ったとき</a>
+      <a href="#details">6. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html" class="here" aria-current="page">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>音と読み上げ</h1>
+      <p class="lead">到着・船の乗り降り・買い物・契約・QT・体力などを、声で知らせます。声は、無料のソフト VOICEVOX が出します。</p>
+      <div class="pills">
+        <span class="pill">［設定］タブの「ゲームログの音」</span>
+        <span class="pill">VOICEVOX</span>
+        <span class="pill">精錬の通知</span>
+      </div>
+    </div>
+
+    <h2 id="voice"><span class="num">1</span>声を出す</h2>
+    <ol class="steps">
+      <li><a href="https://voicevox.hiroshiba.jp/" rel="noreferrer">VOICEVOX</a> を入れて、起動しておきます。</li>
+      <li>アプリの <span class="tab">設定</span> タブの「ゲームログの音」の欄で、<b>VOICEVOX で読み上げる（つながらないときは下の音のファイルを鳴らす）</b> にチェックを入れます。</li>
+      <li><b>既定の声</b> の横の <span class="btn">一覧を取得</span> を押して、声を選びます。</li>
+      <li>場面の表の <b>読む</b> で、読む物にチェックを入れます（→ <a href="#gamelog-voice">場面の一覧</a>）。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+    </ol>
+    <p>ゲームを遊んでいる間に起きた事だけを読みます。アプリを閉じていると読みません。</p>
+
+    <h3 id="voice-change">文と声を変える</h3>
+    <ul>
+      <li>場面の表の <b>読み上げる文</b> を書き換えると、読む文が変わります。下の言葉は、その時の名前や数に置き換わります。</li>
+      <li><b>声</b> で、場面ごとに別の声を選べます。</li>
+      <li><span class="btn">試聴</span> で、保存する前の文と声を聞けます。</li>
+    </ul>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>書く言葉</th><th>置き換わる物</th></tr></thead>
+      <tbody>
+        <tr><td><code>{場所}</code></td><td>着いた場所や、ハンガーのある場所の名前</td></tr>
+        <tr><td><code>{船}</code></td><td>船の名前（会社の名前を省きます。例 Cutlass Black）</td></tr>
+        <tr><td><code>{内容}</code></td><td>ゲームログの表の「内容」</td></tr>
+        <tr><td><code>{金額}</code></td><td>金額</td></tr>
+        <tr><td><code>{品名}</code>・<code>{個数}</code></td><td>買った物と数</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="voice-speed">速さと、読みを直す</h3>
+    <p>「Web チャットサーバー」の欄の、次の 2 つで決めます。ブラウザのチャットの読み上げにも効きます。変えたら <span class="btn">設定を保存</span> を押します。</p>
+    <ul>
+      <li><b>VoiceVox 速度</b> — 0.5〜2.0 倍です。初めは 1.0 倍です。</li>
+      <li><b>VoiceVox 読みの言いかえ</b> — 読みがおかしい語を、<code>言葉=読み</code> の形で 1 行に 1 つずつ書きます。初めは <code>MOLE=モール</code> が入っています。大文字と小文字は区別しません。Dragonfly・Pisces・Starfarer など、読み違えやすい船の名前 11 個は、書かなくても正しく読みます。</li>
+    </ul>
+
+    <h3 id="voice-sound">声の代わりに音を鳴らす</h3>
+    <p>VOICEVOX を使わなくても、<b>休戦ゾーンに進入</b>したときと<b>着陸場に到着</b>したときは、音が鳴ります。ハンガーを頼める所まで来た合図です。「ゲームログの音」の欄で、鳴らす・鳴らさないと音のファイルを変えられます。</p>
+
+    <h2 id="gamelog-voice"><span class="num">2</span>場面の一覧</h2>
+    <p>「初め」が ○ の物は、初めから読みます。</p>
+
+    <h3 id="scenes-ship">船と移動</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>場面</th><th>初めの文</th><th>初め</th><th>読むとき</th></tr></thead>
+      <tbody>
+        <tr><td><b>休戦ゾーン進入（操縦中）</b></td><td>休戦ゾーンに侵入しました。ハンガーリクエスト可能です。</td><td>○</td><td>操縦中か、船に乗っているとき（ほかの人の船も）に休戦ゾーンに入ったとき。歩いて入ったときは読みません</td></tr>
+        <tr><td><b>到着</b></td><td>{場所}に到着しました。ハンガーリクエスト可能です。</td><td>○</td><td>着陸場に着いたとき</td></tr>
+        <tr><td><b>出発</b></td><td>{内容}</td><td></td><td>着陸場を出たとき</td></tr>
+        <tr><td><b>乗船（自分の船）</b></td><td>{船}に乗船しました。</td><td></td><td>自分の船に乗ったとき</td></tr>
+        <tr><td><b>下船</b></td><td>{船}から降りました。</td><td></td><td>船から降りたとき</td></tr>
+        <tr><td><b>操縦（操縦席に座った）</b></td><td>{船}を操縦します。</td><td></td><td>操縦席に座ったとき</td></tr>
+        <tr><td><b>操縦席を離れた</b></td><td>{船}の操縦席を離れました。</td><td></td><td>操縦席を立ったとき</td></tr>
+        <tr><td><b>呼び出し</b></td><td>{船}を呼び出しました。</td><td>○</td><td>船を呼び出したとき。船の名前が分かるまで待ってから読みます（分からないときは「呼び出しました」だけ）</td></tr>
+        <tr><td><b>呼び出し完了</b></td><td>{船}の準備ができました。</td><td></td><td>呼び出しが終わったとき（ゲームの記録に出ないときがあります）</td></tr>
+        <tr><td><b>格納</b></td><td>{船}を格納しました。</td><td></td><td>ハンガーで自分の船をしまったとき</td></tr>
+        <tr><td><b>ハンガーリクエスト完了</b></td><td>ハンガーが許可されました。</td><td></td><td>「ハンガーリクエスト完了」の通知が出たとき。離陸と着陸の両方</td></tr>
+        <tr><td><b>ハンガーに入った</b> / <b>ハンガーを出た</b></td><td>ハンガーに入りました。／ハンガーを出ました。</td><td></td><td>ハンガーに入った・出たとき</td></tr>
+        <tr><td><b>量子ジャンプの目的地を設定</b></td><td>量子ジャンプの目的地を設定しました。</td><td></td><td>行き先を選んだとき</td></tr>
+        <tr><td><b>量子ジャンプ離脱</b></td><td>量子ジャンプから離脱します。</td><td></td><td>行き先に着いたとき</td></tr>
+        <tr><td><b>燃料低下</b></td><td>燃料が少なくなっています。</td><td></td><td>燃料低下の通知が出たとき</td></tr>
+        <tr><td><b>衝突</b></td><td>{内容}</td><td></td><td>船がぶつかったとき</td></tr>
+        <tr><td><b>管轄区域に進入</b></td><td>{内容}</td><td></td><td>管轄区域に入った通知が出たとき</td></tr>
+        <tr><td><b>監視区域に進入</b> / <b>監視区域を離脱</b></td><td>{内容}</td><td></td><td>監視区域に入った・出た通知が出たとき</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="voice-bought">買い物・契約・そのほか</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>場面</th><th>初めの文</th><th>初め</th><th>読むとき</th></tr></thead>
+      <tbody>
+        <tr><td><b>買った物がバックパックに入った</b></td><td>{品名}を{個数}個購入し、バックパックに収納しました</td><td>○</td><td>店で買えて、バックパックに入ったとき</td></tr>
+        <tr><td><b>買った物がストレージに入った</b></td><td>{品名}を{個数}個購入し、{場所}のストレージに収納しました</td><td>○</td><td>店で買えて、ストレージに入ったとき。買ってから約 2 秒後に読みます</td></tr>
+        <tr><td><b>買った物の入った先が分からない</b></td><td>{品名}を{個数}個購入しました</td><td>○</td><td>棚・自販機・船などを買ったとき</td></tr>
+        <tr><td><b>購入</b></td><td>{内容}</td><td></td><td>店で品や船を買ったとき</td></tr>
+        <tr><td><b>商品購入</b> / <b>商品売却</b></td><td>{内容}</td><td></td><td>取引の端末で売買したとき</td></tr>
+        <tr><td><b>契約受注</b> / <b>契約完了</b> / <b>契約失敗</b></td><td>{内容}</td><td></td><td>契約を受けた・終わったとき</td></tr>
+        <tr><td><b>目標達成</b> / <b>納品</b></td><td>{内容}</td><td></td><td>契約の目標を達成した・品を届けたとき</td></tr>
+        <tr><td><b>BP受信</b></td><td>設計図を受信しました。{内容}</td><td></td><td>設計図をもらったとき</td></tr>
+        <tr><td><b>採掘</b></td><td>{内容}</td><td></td><td>手で掘った鉱物を拾った・回収したとき</td></tr>
+        <tr><td><b>貨物エレベーター</b></td><td>{内容}</td><td></td><td>貨物エレベーターで品を出し入れしたとき</td></tr>
+        <tr><td><b>保険請求</b> / <b>保険請求失敗</b></td><td>{内容}</td><td></td><td>船の保険を請求したとき</td></tr>
+        <tr><td><b>死亡</b> / <b>復活</b></td><td>死亡しました。／{場所}で復活しました。</td><td></td><td>死亡した・生き返ったとき</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>喉の渇き・体力・QT の残り時間・ランディングギアなど、名前に「（テレメトリ）」の付いた場面は、<a href="instruments.html#voice">計器とテレメトリの「テレメトリの読み上げ」</a> にあります。</p>
+
+    <h2 id="refinery"><span class="num">3</span>精錬の通知</h2>
+    <p>精錬が終わる少し前に、声で知らせます。VOICEVOX を起動しておきます。</p>
+    <ol class="steps">
+      <li><span class="tab">ゲームログ</span> タブの「精錬の通知」の欄で、<b>残り時間:</b> を入れます。<code>43</code>（分）・<code>1h 20m</code>・<code>43m 10s</code>・<code>1:20</code>（時:分）のように書けます。</li>
+      <li><b>場所:</b> を入れます。空なら、今いる着陸場所が入ります。</li>
+      <li><span class="btn">始める</span> を押します。一覧に入り、10 分前・5 分前・3 分前・1 分前に「○○で10分後に精錬が終わります」と読みます。</li>
+    </ol>
+    <p><b>画面から入れる</b>: ゲームの精錬機のターミナルの前で <kbd>右 Shift</kbd> + <kbd>左 Alt</kbd> + <kbd>End</kbd> を押すと、画面の残り時間を読んで、一覧に入れます。</p>
+    <ul>
+      <li>知らせる時は <b>通知 (分前):</b> で変えられます。<code>0</code> を入れると、終わったときに「○○の精錬が終わりました」と読みます。</li>
+      <li>一覧は、アプリを閉じても残ります。<span class="btn">✕</span> で消せます。</li>
+    </ul>
+
+    <h2 id="voice-external"><span class="num">4</span>読み上げる文をほかのアプリに渡す</h2>
+    <p>読み上げる文を、自分の使う別のアプリに渡せます。「ゲームログの音」の欄で決めます。<b>VOICEVOX で読み上げる</b> のチェックも入れておきます。</p>
+    <ol class="steps">
+      <li><b>読み上げる先</b> で、<b>外のアプリだけ</b> か <b>両方</b> を選びます。</li>
+      <li><b>外のアプリの呼び方</b> で、<b>exe</b> か <b>API</b> を選びます。</li>
+      <li>下の表の欄を入れます。</li>
+      <li><span class="btn">試す</span> で 1 回呼んで、結果を見ます。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>欄</th><th>入れる物</th></tr></thead>
+      <tbody>
+        <tr><td><b>exe のパス</b> / <b>exe の引数</b></td><td>呼ぶ exe と、渡す文。例 <code>/say "{talk}"</code></td></tr>
+        <tr><td><b>API の URL</b></td><td>例 <code>http://localhost:50080/talk?text={talk}</code></td></tr>
+        <tr><td><b>API の方法</b> / <b>POST の本文</b></td><td>GET か POST。POST の本文の例 <code>{"text":"{talk}","scene":"{scene}"}</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>書く言葉</th><th>置き換わる物</th></tr></thead>
+      <tbody>
+        <tr><td><code>{talk}</code></td><td>読み上げる文</td></tr>
+        <tr><td><code>{scene}</code></td><td>場面の名前</td></tr>
+        <tr><td><code>{speaker}</code></td><td>その場面の VOICEVOX の声の番号</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="trouble"><span class="num">5</span>困ったとき</h2>
+
+    <details>
+      <summary>何も読まない</summary>
+      <ul>
+        <li>VOICEVOX が起動しているか見ます。</li>
+        <li>場面の表の <b>読む</b> にチェックが入っているか、<span class="btn">設定を保存</span> を押したか見ます。</li>
+        <li><span class="tab">ログ</span> タブの「[読み上げ]」の行を見ます。読まなかったときは「[読み上げ] 読まない（場面）: 理由」と出ます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>読む場面と読まない場面がある</summary>
+      <p>同じ場面が 10 秒以内に続くと、2 つ目は読みません。買った物は、続けて買っても全部読みます。ゲームが記録を出さない事は読めません（倒した相手など）。</p>
+    </details>
+
+    <details>
+      <summary>精錬の残り時間を画面から読めない</summary>
+      <p>Windows の日本語の OCR（日本語の言語パックに入っています）が要ります。読めなかった訳は、欄の上の知らせに出ます。</p>
+    </details>
+
+    <h2 id="details"><span class="num">6</span>細かい決まり</h2>
+
+    <h3 id="details-scenes">場面</h3>
+    <ul>
+      <li><b>下船</b>は、席を立つとそのまま外に出る乗り物（バイク・戦闘機・小さな車両など）なら、席を立って外に出たときに読みます。中を歩ける船は、船から出た記録が出たときに読みます。</li>
+      <li>中を歩ける船では、ゲームが記録を出さないことがあるので、推定でも読みます。操縦席を立った後、戻らないままハンガーのエレベーターを使った・歩いて船の外の休戦ゾーンに入った・着陸場所の中で別の区域に移ったときです。後から記録が出ても、2 回は読みません。</li>
+      <li><b>操縦</b>は、操縦席を立った後（またはログの初めから）、自分の船の航法の記録が最初に出たときに読みます。</li>
+      <li><b>操縦席を離れた</b>は、船が分からなければ「船の操縦席を離れました。」と読みます。</li>
+      <li><b>量子ジャンプの目的地を設定</b>は、着く前に同じ行き先を 5 秒以内に選び直すと、まとめて 1 回だけ読みます。ゲームが行き先や到着の記録を出さない量子ジャンプもあり、そのときは読みません。</li>
+      <li><b>到着</b>は、場所の名前が分からなければ、名前を省いて読みます。</li>
+      <li><b>買った物</b>は、買えなかったときは読みません。品名と場所は、ゲームと同じ英語です。品名が分からなければ「品物」と読みます。ストレージに入った事はゲームの記録に直接は出ないので、バックパックに入った記録が無い事から決めています。</li>
+      <li><b>格納</b>は、昇降台が下がったときか、端末でしまったときに読みます。下がる前後に船の呼び出しがあれば読みません。しまった船から出た事は、<b>下船</b>として読みません。</li>
+      <li>計器のデータ（テレメトリ）を受けている間は、<b>操縦</b>・<b>操縦席を離れた</b>・管轄区域を、ゲームログの代わりにテレメトリで決めます（→ <a href="instruments.html#details-voice">計器の細かい決まり</a>）。</li>
+    </ul>
+
+    <h3 id="details-sound">音のファイル</h3>
+    <ul>
+      <li>音が鳴るのは、操縦中か船に乗っているときに休戦ゾーンに入ったときと、着陸場に着いたときです。歩いて入ったときと、ジャンプポイントの休憩所では鳴りません。</li>
+      <li>休戦ゾーンの音の直後の到着では鳴りません。同じ音は、60 秒以内には 2 回鳴りません。</li>
+      <li>読み上げがオンで VOICEVOX につながらないときは、この 2 つの場面だけ、音のファイルを鳴らします。</li>
+    </ul>
+
+    <h3 id="details-refinery">精錬の通知</h3>
+    <ul>
+      <li>画面から読むキーは、ゲームの窓を撮って「残り時間」の文字を探します。</li>
+      <li>場所が空のときは、押したときの着陸場所、無ければ最後に取った現在位置のいちばん近い場所を使います。</li>
+      <li>読む声は <b>既定の声</b> です。終わって 1 分たつと、一覧から外れます。</li>
+    </ul>
+
+    <h3 id="details-external">ほかのアプリに渡すとき</h3>
+    <ul>
+      <li><b>外のアプリだけ</b> では、VOICEVOX も音のファイルも鳴りません。<b>両方</b> では、外のアプリを呼んでから VOICEVOX で読みます。外のアプリが失敗しても、VOICEVOX で読みます。</li>
+      <li>exe は、終わるのを待ちません。API は 5 秒まで返事を待ち、返事の番号が 2xx のほかなら失敗とします。返事の中身は使いません。</li>
+      <li>exe の引数では、値の中の <code>"</code> を <code>\"</code> にして渡します。空白の入る値は <code>"{talk}"</code> のように囲みます。</li>
+      <li>URL では、値を URL に使える形に直して入れます。POST の本文では JSON の文字として入れるので、<code>"{talk}"</code> のように囲みます。Content-Type は <code>application/json; charset=utf-8</code> です。</li>
+      <li>呼ぶのは、読み上げの順番が来たときです。順番待ちは 3 件までで、古い物から捨てます。</li>
+      <li>失敗は <span class="tab">ログ</span> タブに「[読み上げ] 外のアプリを呼べませんでした（場面）: 理由」などと出ます。欄が空のときは「[読み上げ] 外のアプリの設定が空です」と出ます。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鉱石と BP（ブループリント） — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="スキャナーの数字から鉱石を調べる、鉱石の在庫と売買・採掘の記録、ブループリントの材料と入手の調べ方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#signature">1. スキャナーの数字から鉱石を調べる</a>
+      <a href="#ore">2. 在庫と記録を見る</a>
+      <a href="#blueprint">3. BP — ブループリントを調べる</a>
+      <a href="#details">4. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html" class="here" aria-current="page">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>鉱石と BP（ブループリント）</h1>
+      <p class="lead">スキャナーの数字から鉱石を調べ、掘った物・買った物の在庫と利益を記録します。ブループリント (BP) の材料と、今の在庫で作れるかも分かります。</p>
+      <div class="pills">
+        <span class="pill">［鉱石］タブ</span>
+        <span class="pill">［BP］タブ</span>
+      </div>
+    </div>
+
+    <h2 id="signature"><span class="num">1</span>スキャナーの数字から鉱石を調べる</h2>
+    <ol class="steps">
+      <li><span class="tab">鉱石</span> タブの「シグネチャー (スキャナーの数字から鉱石を調べる)」の欄で、<b>シグネチャー:</b> にゲームのスキャナーの数字を入れます（例 <code>9510</code>）。</li>
+      <li><b>場所:</b> で、今いる惑星や衛星などを選びます。<a href="map.html#current">マップ</a>で現在位置を取ってあれば、近くの天体が自動で選ばれます。</li>
+      <li>下の表に、当てはまる鉱石・岩の数・格・その場所で出る割合が出ます。</li>
+    </ol>
+    <p>数字は「1 個の値 × 岩の数」とみなした推定です。</p>
+
+    <h2 id="ore"><span class="num">2</span>在庫と記録を見る</h2>
+    <p><span class="tab">鉱石</span> タブには、資源の<b>在庫</b>、<b>売買の記録</b>、<b>採掘の記録</b>が並びます。売買と採掘は、<a href="gamelog.html">ゲームログ</a>から自動で入り、在庫も変わります。</p>
+
+    <h3 id="ore-stock">在庫を直す・足す</h3>
+    <ul>
+      <li><b>直す</b>: 表の <b>品質</b>・<b>量</b>・<b>メモ</b> は、そのまま書き換えられます。量を 0 にすると、消すか聞きます。</li>
+      <li><b>消す</b>: 行を選んで <span class="btn">選択を削除</span> を押します。</li>
+      <li><b>足す</b>: 次の手順です。</li>
+    </ul>
+    <ol class="steps">
+      <li>表の下の <b>グループ:</b> と <b>検索:</b> で絞り、<b>資源:</b> を選びます。</li>
+      <li><b>品質:</b>（0〜1000。分からなければ空）・<b>量:</b>・<b>単位:</b>（<b>SCU</b> か <b>個</b>）・<b>メモ:</b> を入れます。</li>
+      <li><span class="btn">追加</span> を押します。</li>
+    </ol>
+
+    <h3 id="ore-profit">利益を見る</h3>
+    <p><b>売買の記録</b> の <b>仕入れ</b>・<b>利益</b>・<b>利益率</b> に出ます。先に買った分から、売った分に当てて計算します。計算し直すときは <span class="btn">利益を再計算</span> を押します。</p>
+
+    <h3 id="ore-place">どこで採れるか見る</h3>
+    <p><b>資源</b> の列をダブルクリックすると、<span class="tab">詳細</span> タブに、採掘できる場所の表が出ます（→ <a href="detail.html#detail-ore">鉱石の詳細</a>）。</p>
+
+    <h2 id="blueprint"><span class="num">3</span>BP — ブループリントを調べる</h2>
+    <p><span class="tab">BP</span> タブに、作れる品・材料・時間・入手のしかたが並びます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th><th>ダブルクリックすると</th></tr></thead>
+      <tbody>
+        <tr><td><b>できる品</b></td><td>作れる品の名前</td><td>その品を <span class="tab">詳細</span> タブに出します</td></tr>
+        <tr><td><b>分類</b></td><td>個人武器・船舶装備 S2 など</td><td></td></tr>
+        <tr><td><b>材料</b></td><td>材料の名前と量。<code>品質 n 以上</code> は品質の下限、<code>n 枠選択:</code> はその中から n 個を選ぶ BP です</td><td>材料を全部 <span class="tab">詳細</span> タブに並べます</td></tr>
+        <tr><td><b>時間</b></td><td>作るのにかかる時間</td><td></td></tr>
+        <tr><td><b>入手</b></td><td><b>初期</b>（初めから持っている）/ <b>契約 n 件</b>（契約の報酬）/ <b>不明</b></td><td>その契約を <span class="tab">契約</span> タブで開きます</td></tr>
+        <tr><td><b>在庫</b></td><td><span class="tab">鉱石</span> タブの在庫で、材料が <b>足りる</b> / <b>一部</b> / <b>不足</b></td><td></td></tr>
+        <tr><td><b>所持</b></td><td><span class="btn">所持</span> / <span class="btn">未所持</span>。押すと切り替わります。設計図をもらうと自動で「所持」になります</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="blueprint-filter">絞り込む</h3>
+    <ul>
+      <li><b>資源:</b> — 材料を選びます。いくつも選ぶと、<b>選んだ材料を全部使う BP</b> だけになります。<span class="btn">(すべて)</span> で外します。</li>
+      <li><b>分類:</b> — 品の種類で絞ります。</li>
+      <li><b>今の在庫で作れるものだけ</b> — 在庫で材料が足りる BP だけにします。</li>
+      <li><b>所持している BP だけ</b> — 持っている BP だけにします。</li>
+    </ul>
+    <p>BP の情報は、<span class="tab">詳細</span> タブの品の <b>【ブループリント】</b> と、<span class="tab">契約</span> タブの <b>■ 報酬の BP</b> にも出ます。表の並べ替えなどは <a href="gear.html#tablecommon">表の使い方</a> と同じです。</p>
+    <p>「インデックスが未構築です」「BP がまだありません」と出たら、<span class="tab">ゲーム内データ</span> タブの「インデックス」の <span class="btn">構築する</span> を押します。</p>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+
+    <h3 id="details-signature">シグネチャー</h3>
+    <ul>
+      <li>場所の一覧の［地表］は惑星と衛星、［宇宙］は小惑星・小惑星の輪・ガス雲・ラグランジュ点です。</li>
+      <li>現在位置の近くの天体が一覧に無いときは、場所は選ばれません。自分で選びます。</li>
+    </ul>
+
+    <h3 id="details-ore">鉱石の在庫と記録</h3>
+    <ul>
+      <li>在庫は、資源・品質・単位が同じなら 1 行にまとまります。品質を直して別の行と同じになると、量を足して 1 行にします。</li>
+      <li>在庫が変わるのは、日本時間 2026/10/15 23:01 より後の売買と採掘だけです。それより前の記録は、表に残るだけです。</li>
+      <li>売買は、成功した買いで足し、売りで引きます（品質は不明、単位は SCU）。採掘は、その行の量・単位・品質で足します。在庫は 0 より下にはなりません。資源の分からない行は、在庫を変えません。</li>
+      <li>採掘の記録の <b>方法</b> は、<b>手掘り</b> / <b>船</b> / <b>GEO</b> / <b>手入力</b> です。時刻は、この PC の時刻です。</li>
+    </ul>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>計算</th></tr></thead>
+      <tbody>
+        <tr><td><b>仕入れ</b></td><td>売った分に当てた買いの合計。売りより後の買いは当てません。買いが足りない分は 0 です</td></tr>
+        <tr><td><b>利益</b></td><td>売りの合計 − 仕入れ</td></tr>
+        <tr><td><b>利益率</b></td><td>利益 ÷ 仕入れ。仕入れが 0 なら空です</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>失敗した売買は、計算に入れません。</p>
+
+    <h3 id="details-bp">BP</h3>
+    <ul>
+      <li>品質の下限より低い在庫は数えません。原石は、精錬した後の資源として同じ量で数えます。</li>
+      <li><b>資源:</b> の一覧の原石は、<code>原石 → 精錬後</code> の形で出ます。</li>
+      <li><b>材料</b> と <b>入手</b> にマウスを載せると、枠の名前と契約の名前が出ます。契約が 2 つ以上あるときは、ダブルクリックで選ぶ一覧が出ます。</li>
+      <li>検索欄と Select の検索は、英語の分類の名前（<code>FPSWeapons</code> など）でも当たります。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>詳細（名前で調べる） — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="船・武器・装備・鉱石・店・ステーション・星系を名前で調べる詳細タブの使い方。売っている店、採掘できる場所、性能、距離。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#detail">1. 名前で探す</a>
+      <a href="#detail-item">2. 船・武器・装備の詳細</a>
+      <a href="#detail-ore">3. 鉱石（資源）の詳細</a>
+      <a href="#detail-shop">4. 店・ステーション・星系の詳細</a>
+      <a href="#details">5. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html" class="here" aria-current="page">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>詳細（名前で調べる）</h1>
+      <p class="lead">船・武器・装備・鉱石・店・ステーション・星系を名前で探して、性能・売っている店と値段・採掘できる場所などを見ます。ほかのタブで名前をダブルクリックしても、ここに出ます。</p>
+      <div class="pills">
+        <span class="pill">［詳細］タブ</span>
+        <span class="pill">日本語でも英語でも探せます</span>
+        <span class="pill">3D も見られます</span>
+      </div>
+    </div>
+
+    <h2 id="detail"><span class="num">1</span>名前で探す</h2>
+    <ol class="steps">
+      <li><span class="tab">詳細</span> タブの <b>分類</b> を <b>(すべて)</b> にします。</li>
+      <li><b>名前</b> の欄に、名前の一部を入れます。日本語でも英語でも探せます。</li>
+      <li>下の一覧から選びます。下に詳細が出ます。</li>
+    </ol>
+    <ul>
+      <li>名前の欄で <kbd>↓</kbd> を押すと一覧へ移り、<kbd>Enter</kbd> を押すと一覧のいちばん上を開きます。</li>
+      <li>詳細の中の青い字はリンクです。<span class="btn">戻る</span> で、前の詳細に戻ります。</li>
+      <li>文字は選んでコピーできます。</li>
+    </ul>
+
+    <h3 id="detail-filter">種類で絞って探す</h3>
+    <p>名前を知らないときは、<b>分類</b>・<b>種類</b>・<b>サイズ</b> で絞ります。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>分類</th><th>出る物</th></tr></thead>
+      <tbody>
+        <tr><td><b>(すべて)</b></td><td>全部から名前で探します。日本語で探せるのは、この分類だけです</td></tr>
+        <tr><td><b>船舶</b></td><td>船と車両</td></tr>
+        <tr><td><b>船舶武器</b> / <b>船舶装備</b> / <b>個人武器</b> / <b>個人装備</b></td><td><a href="gear.html">武器・装備を比べる</a>の表と同じ品</td></tr>
+        <tr><td><b>鉱石</b></td><td>採掘で取れる資源と、精錬した後の資源</td></tr>
+        <tr><td><b>お店</b> / <b>ステーション</b> / <b>星系</b></td><td>店、ステーションと都市、Stanton・Pyro・Nyx</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>(すべて) のほかは、英語の名前の一部で絞ります。</p>
+
+    <h2 id="detail-item"><span class="num">2</span>船・武器・装備の詳細</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>見出し</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>【基本】</b> / <b>【説明文】</b></td><td>名前・種類・メーカー・サイズと、ゲームの説明</td></tr>
+        <tr><td><b>【船・車両】</b></td><td>船の情報と、初めから付いている装備の表</td></tr>
+        <tr><td><b>【武器の性能 (ゲームデータ)】</b> / <b>【性能 (ゲームデータ)】</b></td><td>ダメージ・DPS・弾速・射程・容量など</td></tr>
+        <tr><td><b>【何発で倒せるか (ゲームデータから計算)】</b></td><td>個人の銃だけ。アーマーと当たる所ごとに、ダウンと死亡までの発数</td></tr>
+        <tr><td><b>【距離による減衰 …】</b> / <b>【射程】</b></td><td>武器だけ</td></tr>
+        <tr><td><b>【装着できるアタッチメント】</b></td><td>個人の銃に付けられる物</td></tr>
+        <tr><td><b>【販売場所】</b></td><td>買える店と値段（安い順）、借りられる店</td></tr>
+        <tr><td><b>【ブループリント】</b></td><td>その品を作れる BP</td></tr>
+        <tr><td><b>【色違い】</b></td><td>色違いの品の名前。性能は同じです</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li><b>【販売場所】</b> の <span class="btn">更新</span> で、値段を取り直します。店の名前を押すと、その店の詳細に進みます。</li>
+      <li>船・武器・装備は 3D でも見られます（→ <a href="ship3d.html">船の 3D</a>）。</li>
+      <li>自分の船に今付いている装備は、<a href="ships.html#loadout">船舶管理の装備</a>で見ます。</li>
+    </ul>
+
+    <h2 id="detail-ore"><span class="num">3</span>鉱石（資源）の詳細</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>見出し</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>【基本】</b></td><td>名前と種類</td></tr>
+        <tr><td><b>【採掘できる場所】</b></td><td>場所・星系・掘り方・岩の種類・出やすさ</td></tr>
+        <tr><td><b>【この資源を使う BP (n 件)】</b></td><td>その資源を材料に使う BP</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>採掘できる場所の列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>掘り方</b></td><td><b>船で採掘</b> / <b>ROC で採掘</b> / <b>手で採掘</b></td></tr>
+        <tr><td><b>出やすさ</b></td><td>その場所の岩の中で、この岩が出る割合</td></tr>
+        <tr><td><b>岩の中の割合</b></td><td>岩の中の、この資源の割合（例 <code>10〜30%</code>）</td></tr>
+        <tr><td><b>出やすさ×割合</b></td><td>2 つを掛けた値。大きいほど、たくさん採れます</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="detail-shop"><span class="num">4</span>店・ステーション・星系の詳細</h2>
+    <p><b>星系 → 惑星 → ステーション → 店</b> と、リンクでたどれます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>詳細</th><th>出る物</th></tr></thead>
+      <tbody>
+        <tr><td><b>星系</b></td><td>中の場所、店、上から見た図</td></tr>
+        <tr><td><b>場所</b>（惑星・ステーション・都市など）</td><td>施設のアイコン、精製所・乗り物サービス・積載ドックの「あり／なし」、中の場所、店、ほかの場所までの距離、図</td></tr>
+        <tr><td><b>お店</b></td><td>売っている物と値段（コモディティは買値と売値）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>店の名前の右の <b>MAP</b> か、店の詳細の <span class="btn">マップに表示</span> を押すと、<a href="station3d.html">ステーションの 3D</a>でその店の場所が出ます。</li>
+      <li>場所の詳細の <span class="btn">3D 表示</span> で、その場所の 3D が出ます。</li>
+      <li><b>【星系図】</b> と <b>【近くの図】</b> は、ホイールで大きさ、ドラッグで位置を変えます。点や名前を押すと、その場所の詳細に移ります。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">5</span>細かい決まり</h2>
+
+    <h3 id="details-search">探す</h3>
+    <ul>
+      <li><b>(すべて)</b> では、ゲームのデータの中の名前でも探せます。一覧は、星系 → 場所 → お店 → 資源 → 品の順です。名前の欄が空なら、一覧も空です。<b>種類</b> と <b>サイズ</b> は使いません。</li>
+      <li>採掘レーザー・採掘モジュール・サルベージの部品・トラクタービーム・燃料ノズル・鉱石ポッドや、BP の材料、契約に出てくる品も、<b>(すべて)</b> で探せます。</li>
+      <li><span class="btn">戻る</span> で戻れるのは 10 件までです。</li>
+      <li>「表の表示 (WebView2) を使えません」と出たときは、文字だけで出ます。WebView2 ランタイム（Evergreen）を入れます。</li>
+    </ul>
+
+    <h3 id="details-item">船・武器・装備</h3>
+    <ul>
+      <li>初めから付いている装備の表では、中に付いている物の頭に <code>└</code> が付きます。同じ物が続くときは <code>×数</code> にまとめます。名前の分からない装備と空の枠は出しません。</li>
+      <li>値段は、船と車両は UEX、武器と装備は cstone から取ります。船と車両の値段は、前に取ってから 1 日たっていれば、アプリの起動のときに取り直します。売っている所が無ければ「店の販売データ無し」と出ます。</li>
+    </ul>
+
+    <h3 id="details-ore">鉱石</h3>
+    <ul>
+      <li>番号の付いた小さな場所は、<code>Mining Claim (157 か所)</code> のように種類ごとの数で出します。並びは、掘り方（船 → ROC → 手）、出やすさの大きい順です。</li>
+      <li>精錬した後の資源（例 Copper）を開くと、元の原石が採れる場所も出ます。原石を開くと、精錬した後の資源を使う BP も出ます。</li>
+      <li>採掘できない資源は、種類が <b>コモディティ</b> と出て、【採掘できる場所】は出ません。</li>
+      <li>出やすさは、ゲームのデータから計算した値です。</li>
+    </ul>
+
+    <h3 id="details-place">店・場所・距離</h3>
+    <ul>
+      <li>値段のデータが無い店は「販売データが紐づいていません。」と出ます。</li>
+      <li>施設の「あり（推測）」は、ゲームの施設の一覧には無く、取り込んだ地図に精錬の端末や外の貨物エレベーターがある所です。</li>
+      <li>距離は、1 Km 未満は <code>67 m</code>、1 万 Km 未満は <code>2,630 Km</code>、10 億 m 未満は <code>42.3 Mm</code>、それより遠いと <code>12.6 Gm</code> の形です。近い順に並び、同じ所にある場所は「▼」や「×2」でまとめます。</li>
+      <li>惑星と衛星は回っているので、距離と図は、開いた時刻の向きで計算します。<a href="map.html#map-spin">マップの現在位置</a>で直した向きがあれば、それを使います。</li>
+    </ul>
+
+    <h3 id="details-open">ほかのタブから詳細を開く</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>タブ</th><th>ダブルクリックする所</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tab">船舶戦闘</span>・<span class="tab">個人戦闘</span> の <span class="tab">表</span>・<span class="tab">船舶装備</span>・<span class="tab">個人装備</span></td><td><b>名前</b></td></tr>
+        <tr><td><span class="tab">個人装備</span> の所持個人装備</td><td><b>名称</b></td></tr>
+        <tr><td><span class="tab">所持船</span></td><td><b>船名</b></td></tr>
+        <tr><td><span class="tab">アップグレード管理</span> の販売中の船</td><td><b>船/商品</b></td></tr>
+        <tr><td><span class="tab">装備</span></td><td>所持コンポーネントの <b>名称</b>、現在の装備の <b>デフォルト</b> / <b>現在</b></td></tr>
+        <tr><td><span class="tab">ゲームログ</span></td><td><b>内容</b> の品の名前</td></tr>
+        <tr><td><span class="tab">鉱石</span></td><td><b>資源</b></td></tr>
+        <tr><td><span class="tab">BP</span></td><td><b>できる品</b>・<b>材料</b></td></tr>
+        <tr><td><span class="tab">マップ</span></td><td>星系図の点や名前（1 回押す）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>船の名前などで品が 1 つに決まらないときは、その名前で検索した一覧だけが出ます。</p>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

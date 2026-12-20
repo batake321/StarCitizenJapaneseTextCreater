@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャラクター — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="キャラクターを 3D で見て、色・髪型・ひげを変えて書き出す使い方。写真から顔を作る手順。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#character">1. キャラクターを変えて書き出す</a>
+      <a href="#photo">2. 写真から作る</a>
+      <a href="#details">3. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html" class="here" aria-current="page">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>キャラクター</h1>
+      <p class="lead">ゲームのキャラクターを 3D で見ながら、色・髪型・ひげなどを変えて、ゲームで使えるファイルに書き出します。写真から顔を作ることもできます。</p>
+      <div class="pills">
+        <span class="pill">［キャラクター］タブ</span>
+        <span class="pill">.chf を見る・変える</span>
+        <span class="pill">写真から作る</span>
+      </div>
+    </div>
+
+    <h2 id="character"><span class="num">1</span>キャラクターを変えて書き出す</h2>
+    <ol class="steps">
+      <li><span class="tab">キャラクター</span> タブを開きます。左が一覧、真ん中が 3D、右が変える欄です。</li>
+      <li>左の一覧から選びます。</li>
+      <li>右の <b>色</b> と <b>髪型・眉・ひげ・肌</b> で変えます。すぐ 3D に出ます。</li>
+      <li><b>書き出す</b> の「名前:」を決めて <span class="btn">customcharacters に書き出す</span> を押します。</li>
+    </ol>
+    <p>元のファイルは書き換えません。同じ名前があれば、名前の後ろに <code>_2</code> などが付きます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>一覧</th><th>中身</th></tr></thead>
+      <tbody>
+        <tr><td><b>自分のキャラクター (customcharacters)</b></td><td>ゲームで保存したキャラクターと、ここで書き出したキャラクター</td></tr>
+        <tr><td><b>ゲームの中のキャラクター</b></td><td>ゲームのデータの中のキャラクター</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>ほかの所にある .chf は <span class="btn">ファイルから開く</span> で開きます。<span class="btn">一覧を読み直す</span> で一覧を新しくします。</li>
+      <li>髪型などの一覧は、上下の矢印キーで前・次に変えられます。</li>
+    </ul>
+
+    <h2 id="photo"><span class="num">2</span>写真から作る</h2>
+
+    <h3 id="photo-facekit">FaceKit を入れる</h3>
+    <p>写真から作るには、<b>FaceKit</b>（追加の部品）が要ります。「写真から作る」の <span class="btn">FaceKit ダウンロード</span> を押して入れます。<span class="tab">設定</span> タブの「自動更新」の行からも入れられます。</p>
+
+    <h3 id="photo-make">作る</h3>
+    <ol class="steps">
+      <li><b>性別 (新しく作るとき):</b> を選んで <span class="btn">写真から新しく作る</span> を押します。</li>
+      <li>写真を選びます。何枚でも、まとめて選べます。顔の向きの違う写真も使えます。</li>
+      <li>作っている間は、経過時間と今の手順が出ます。「完成」と出たら終わりです。</li>
+      <li>右の欄に入った色・髪型などを、好きなように直します。</li>
+      <li><span class="btn">customcharacters に書き出す</span> を押します。</li>
+    </ol>
+    <p>左の一覧で選んだキャラクターの顔を写真に合わせるときは、<span class="btn">写真を足す</span> から始めます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>選ぶ所</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><b>作り方:</b> の <b>簡易 (1 分ほど)</b></td><td>顔の形・色・髪型・眉・ひげを、写真に合わせます</td></tr>
+        <tr><td><b>作り方:</b> の <b>精密 (顔の中の位置とバランスで合わせる。7-20min)</b></td><td>簡易の後に、目・鼻・口・あご・耳などの位置と大きさも合わせます</td></tr>
+        <tr><td><b>左右をそろえる</b></td><td>左右が同じ形の顔にします。初めは入っています</td></tr>
+        <tr><td><b>小鼻の幅の補正 (精密):</b></td><td>写真で測った小鼻の幅に掛ける値です（0.75〜1.25。初めは 1.0）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="photo-fix">写真の切り出しを直す</h3>
+    <ol class="steps">
+      <li>写真の一覧で、直す写真を選びます。</li>
+      <li>切り出しの枠を直します。ドラッグで動き、ホイールで大きさが変わります。<b>明るさ</b> と <b>コントラスト</b> も直せます（<span class="btn">自動</span> で整え直します）。</li>
+      <li><span class="btn">合わせ直す</span> を押します。</li>
+    </ol>
+    <p>使わない写真は <span class="btn">外す</span> で外します。</p>
+
+    <h3 id="photo-compare">写真の 3D と比べる</h3>
+    <p><b>写真の 3D (見積もり) を重ねる</b> か <b>写真の 3D (写真の間で測る) を重ねる</b> を入れると、写真から作った顔の 3D を重ねて出します。重ねている間は、頭が薄くなり、髪とひげは出ません。</p>
+
+    <h2 id="details"><span class="num">3</span>細かい決まり</h2>
+    <ul>
+      <li>写真は、その PC の中で読むだけです。どこにも送りません。</li>
+      <li>顔が見つからない写真は飛ばします。</li>
+      <li>女性の頭では、ひげを選びません。</li>
+      <li>髪の色は、写真の髪の地の色です。毛先の染めは使いません。</li>
+      <li>髪型・眉・ひげは、いちばん正面に近い写真から選びます。</li>
+      <li>FaceKit は、入れてあれば、アプリの更新を確かめるときに一緒に新しくなります。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契約 — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool で契約を調べる使い方。報酬・評判・必要な評価・Wikelo の納品物と入手場所・行き先の地図。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#mission">1. 契約を調べる</a>
+      <a href="#mission-wikelo">2. Wikelo の契約の納品物</a>
+      <a href="#mission-map">3. 行き先の地図</a>
+      <a href="#details">4. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html" class="here" aria-current="page">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>契約</h1>
+      <p class="lead">ゲームにある契約を一覧にして、報酬・もらえる評判・受けるのに要る評価・設計図・行き先を調べます。</p>
+      <div class="pills">
+        <span class="pill">［契約］タブ</span>
+        <span class="pill">Wikelo の納品物</span>
+        <span class="pill">行き先の地図</span>
+      </div>
+    </div>
+
+    <h2 id="mission"><span class="num">1</span>契約を調べる</h2>
+    <ol class="steps">
+      <li><span class="tab">契約</span> タブを開きます。初めてのときは <span class="btn">契約読み込み</span> を押します。</li>
+      <li>左の <b>カテゴリ</b> から種類を選びます。</li>
+      <li><b>組合:</b> と <b>ランク:</b> で絞るか、検索欄に語を入れて <span class="btn">検索</span> を押します。名前・依頼者・説明などから探します。</li>
+      <li>行を押すと、右に詳細が出ます。報酬、評判、受けるのに要る評価、前に要る契約、敵、制限時間などが読めます。</li>
+    </ol>
+    <p>検索の語に <code>*</code> を付けると、<code>Orison*</code> で「Orison で始まる」、<code>*Orison</code> で「Orison で終わる」物だけになります。<span class="btn">クリア</span> で検索をやめます。</p>
+    <p>一覧が空のときは、<span class="tab">ゲーム内データ</span> タブの「インデックス」の <span class="btn">構築する</span> を押します。Wiki のデータも足すときは、「Wiki 契約」の <span class="btn">取得する</span> を押します。</p>
+
+    <h3 id="mission-columns">表の見かた</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>名前</b></td><td>同じ名前の契約は 1 行にまとめ、後ろに <code>×3</code> のように数を付けます</td></tr>
+        <tr><td><b>カテゴリ</b></td><td>左の一覧と同じ種類です</td></tr>
+        <tr><td><b>星系</b></td><td>受けられる星系。分からなければ空です</td></tr>
+        <tr><td><b>評判</b></td><td>成功したときに上がる評判。勢力の名前と量です</td></tr>
+        <tr><td><b>難易度</b></td><td><b>入門 / とても易しい / 易しい / 普通 / 難しい / とても難しい / 超高難度</b></td></tr>
+        <tr><td><b>ランク</b></td><td><b>見習い / ジュニア・コントラクター / コントラクター / シニア・コントラクター / ベテラン・コントラクター / チーフ・コントラクター / エリート・コントラクター</b>。分からなければ <b>不明</b> です</td></tr>
+        <tr><td><b>報酬 (aUEC)</b> / <b>場所</b></td><td>報酬と場所です</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>成功すると評判が上がる契約の行は、薄い緑です。</p>
+
+    <h2 id="mission-wikelo"><span class="num">2</span>Wikelo の契約の納品物</h2>
+    <p>Wikelo の契約を選ぶと、詳細の右に<b>納品物の表</b>が出ます。</p>
+    <ol class="steps">
+      <li>納品物の行を押します。</li>
+      <li>下に<b>入手場所</b>が出ます。店と値段、BP で作るときの材料、その品をもらえるほかの契約、採れる場所などです。</li>
+    </ol>
+    <p><b>（推定）</b> の付いた場所は、ゲームのデータからアプリが探した物です。どこにも無い品は「入手場所のデータなし」と出ます。</p>
+
+    <h2 id="mission-map"><span class="num">3</span>行き先の地図</h2>
+    <p>詳細の下に <b>■ 地図</b> が出ます。場所の名前を押すと、その場所の <a href="station3d.html">ステーションの 3D</a> が開きます。</p>
+    <div class="note">
+      <p><b>行き先の場所は、契約の条件からアプリが探した物です。</b> 実際の行き先と違うことがあります。</p>
+    </div>
+    <p>地図をまだ取り込んでいない場所では、出た窓の知らせに従って <span class="btn">読み込み</span> を押します。</p>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+
+    <h3 id="details-list">一覧</h3>
+    <ul>
+      <li>まとめた行で、契約ごとに値が違う列は <code> / </code> でつなぎます（評判は <code>, </code>）。詳細には、まとめた中の 1 件目を出し、最後に <b>■ 違い（n 件）</b> として、契約ごとの違いを出します。</li>
+      <li>一覧で契約を選ぶと、左のカテゴリの一覧で、その契約のカテゴリが水色になります。</li>
+      <li>検索欄を空にして <span class="btn">検索</span> か <span class="btn">クリア</span> を押すと、選んでいるカテゴリの一覧に戻ります。カテゴリを選んでいなければ、全部の契約を組合とランクで絞って出します。</li>
+      <li>検索では当たるのに、組合とランクで 0 件になったときは、「0 件 (検索では ◯ 件。組合・ランクの絞り込みで 0 件)」と出ます。</li>
+    </ul>
+
+    <h3 id="details-rank">ランクと評判</h3>
+    <ul>
+      <li>ランクは、ゲームのデータにある必要ランク → データの名前に入っている段階 → 難易度からの推測、の順で決めます。決まらない契約は、どのランクで絞っても残ります。</li>
+      <li>評判の種類が「評判」のほか（<b>好感度</b>・<b>肉体労働者</b>・<b>暗殺</b> など）なら、後ろに種類が付きます（例 <code>Headhunters +S (暗殺)</code>）。ゲームの評判の画面で、勢力ごとに分かれている項目の名前です。</li>
+      <li>量がゲームの計算で決まる契約は <code>+ (量は計算で決まる)</code>、勢力の決まりが無い物は <b>(勢力指定なし)</b> と出ます。<b>組合:</b> の <b>勢力指定なし</b> で、その契約だけに絞れます。</li>
+      <li><b>■ レピュテーション要件</b> の <code>勢力 [範囲]: 段階 以上</code> は、その段階から受けられることです。<code>段階 以上のときは受けられない</code> は、その段階になると受けられないことです。</li>
+    </ul>
+
+    <h3 id="details-map">地図と入手場所</h3>
+    <ul>
+      <li>場所が 10 か所以下なら名前が並びます。11 か所以上なら「候補 N か所」と数だけ出ます。</li>
+      <li>洞窟・残骸・墜落現場などと、名前の無い場所は出ません。出す場所が無い契約には、■ 地図 は出ません。</li>
+      <li>入手場所は、出る確率や、必ず出るかまでは分かりません。場所と品の名前は、ゲームと同じ英語です。</li>
+      <li>詳細と納品物の間の仕切りは、左右に動かせます。</li>
+      <li>文字の大きさは、<span class="tab">設定</span> タブの「表示設定」の <b>契約詳細フォントサイズ</b> で変えられます。初めは 14pt です。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

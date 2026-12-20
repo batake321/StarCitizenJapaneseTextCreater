@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武器・装備を比べる — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="船の武器、個人武器、船の部品、アーマーや道具を 1 つの表で比べる使い方。アタッチメントを付けたときのダメージ、店の最安値、持っている個人装備の登録。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#compare">1. どのタブを見るか</a>
+      <a href="#tablecommon">2. 表の使い方</a>
+      <a href="#shipcombat">3. 船舶戦闘 — 船の武器</a>
+      <a href="#personalcombat">4. 個人戦闘 — 個人の銃</a>
+      <a href="#shipgear">5. 船舶装備 — 船の部品</a>
+      <a href="#personalgear">6. 個人装備</a>
+      <a href="#details">7. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html" class="here" aria-current="page">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>武器・装備を比べる</h1>
+      <p class="lead">船の武器・個人武器・船の部品・アーマーや道具を、それぞれ 1 つの表に並べて比べます。店の最安値と売っている場所も分かります。</p>
+      <div class="pills">
+        <span class="pill">［船舶戦闘］</span>
+        <span class="pill">［個人戦闘］</span>
+        <span class="pill">［船舶装備］</span>
+        <span class="pill">［個人装備］</span>
+      </div>
+    </div>
+
+    <h2 id="compare"><span class="num">1</span>どのタブを見るか</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>比べたい物</th><th>タブ</th></tr></thead>
+      <tbody>
+        <tr><td>船の武器・ミサイル・魚雷・ロケット</td><td><span class="tab">船舶戦闘</span></td></tr>
+        <tr><td>個人の銃</td><td><span class="tab">個人戦闘</span> の <span class="tab">表</span></td></tr>
+        <tr><td>銃にスコープなどを付けたときの強さ</td><td><span class="tab">個人戦闘</span> の <span class="tab">ダメージ判定</span></td></tr>
+        <tr><td>シールド・パワープラント・クーラー・量子ドライブ・レーダー</td><td><span class="tab">船舶装備</span></td></tr>
+        <tr><td>アーマー・服・道具・医療用具・武器の付属品・ナイフ・手榴弾・爆発物</td><td><span class="tab">個人装備</span> の上の表</td></tr>
+        <tr><td>持っている個人装備を登録したい</td><td><span class="tab">個人装備</span> の下の <b>所持個人装備</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>「インデックスが未構築です」と出たら、<span class="tab">ゲーム内データ</span> タブの「インデックス」の <span class="btn">構築する</span> を押します。</p>
+
+    <h2 id="tablecommon"><span class="num">2</span>表の使い方</h2>
+    <p>どの表も同じです。<span class="tab">鉱石</span>・<span class="tab">BP</span>・<span class="tab">ゲームログ</span> の表でも使えます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td><b>並べ替える</b></td><td>見出しを押します。もう一度押すと逆になります。<kbd>Shift</kbd> を押しながら別の見出しを押すと、2 つ目の並べ替えを足せます</td></tr>
+        <tr><td><b>絞り込む</b></td><td>見出しの <b>Select</b> を押し、出す値にチェックを入れます。絞っている列の Select は金色になります</td></tr>
+        <tr><td><b>探す</b></td><td><b>検索</b> の欄に文字を入れます</td></tr>
+        <tr><td><b>詳しく見る</b></td><td><b>名前</b> をダブルクリックします。<span class="tab">詳細</span> タブに出ます</td></tr>
+        <tr><td><b>売っている場所を見る</b></td><td><b>店の最安値 (aUEC)</b> にマウスを載せます。安い順に出ます</td></tr>
+        <tr><td><b>写す</b></td><td>セルを選んで <kbd>Ctrl</kbd>+<kbd>C</kbd> を押します</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="shipcombat"><span class="num">3</span>船舶戦闘 — 船の武器</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>名前</b> / <b>サイズ</b> / <b>メーカー</b></td><td>名前は「日本語 (英語)」。サイズは <code>S1</code>・<code>S2</code> …</td></tr>
+        <tr><td><b>種類</b></td><td><b>レーザーキャノン</b>・<b>バリスティックリピーター</b>・<b>マスドライバー</b> など。ミサイル類は <b>ミサイル</b> / <b>魚雷</b> / <b>ロケット</b> / <b>地上車両用ミサイル</b> / <b>ロケットポッド</b></td></tr>
+        <tr><td><b>ダメージの種類</b></td><td><b>物理</b>・<b>エネルギー</b>・<b>ディストーション</b> など</td></tr>
+        <tr><td><b>弾</b></td><td>弾を <b>使う</b> / <b>使わない</b></td></tr>
+        <tr><td><b>追尾</b></td><td>ミサイルが追う信号。<b>赤外線 (IR)</b> / <b>電磁 (EM)</b> / <b>断面積 (CS)</b></td></tr>
+        <tr><td><b>1発のダメージ</b> / <b>Damage/Alpha</b></td><td>弾 1 発のダメージ / 1 回撃ったときの合計</td></tr>
+        <tr><td><b>バーストDPS</b> / <b>平均DPS</b></td><td>撃ち続けている間の毎秒のダメージ / 待ちも入れてならした値。いちばん高い撃ち方の値です</td></tr>
+        <tr><td><b>弾速 (m/s)</b></td><td>弾の速さ</td></tr>
+        <tr><td><b>店の最安値 (aUEC)</b></td><td>店でいちばん安い値段</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>名前の後ろに <code>(注1)</code>・<code>(注2)</code> が付いた武器があると、表の下に説明が出ます。</p>
+
+    <h2 id="personalcombat"><span class="num">4</span>個人戦闘 — 個人の銃</h2>
+    <p><span class="tab">表</span> は、個人の銃を全部並べます。船舶戦闘と違う列は、次のとおりです。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>種類</b></td><td><b>スナイパーライフル</b>・<b>サブマシンガン (SMG)</b>・<b>ピストル</b>・<b>アサルトライフル</b> など</td></tr>
+        <tr><td><b>1回の弾数</b></td><td>1 回撃ったときに出る弾の数。散弾は 2 以上です</td></tr>
+        <tr><td><b>装弾数</b></td><td>マガジンの弾の数</td></tr>
+        <tr><td><b>ダウン(H/body)</b> / <b>ダウン(H/head)</b></td><td>相手の胴 / 頭に当てて、何発でダウンするか。表の上の <b>胴:</b>・<b>頭:</b> で、相手のアーマーを <b>H</b>（ヘビー）/ <b>M</b>（ミディアム）/ <b>L</b>（ライト）から選びます</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="personalcombat-attach">ダメージ判定 — スコープなどを付けたとき</h3>
+    <ol class="steps">
+      <li><span class="tab">ダメージ判定</span> タブで <b>銃の分類</b> と <b>銃の名前</b> を選びます。</li>
+      <li><b>スコープ</b>・<b>マズル</b>・<b>アンダーバレル</b>・<b>マガジン</b> から、付ける物を選びます。</li>
+      <li>下の表の <b>オプションなし（既定）</b> と <b>選択したオプション</b> の 2 行を比べます。</li>
+    </ol>
+    <p>付けたときの値は推定です。付ける物の効き方の重ね方が、ゲームのデータから分からないためです。</p>
+
+    <h2 id="shipgear"><span class="num">5</span>船舶装備 — 船の部品</h2>
+    <p>シールド・パワープラント・クーラー・量子ドライブ・レーダーを並べます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>名前</b> / <b>種類</b> / <b>サイズ</b> / <b>グレード</b> / <b>クラス</b> / <b>メーカー</b></td><td>部品の名前と分類</td></tr>
+        <tr><td><b>出力</b> / <b>冷却</b> / <b>シールド HP</b> / <b>シールド回復 (毎秒)</b> / <b>量子速度 (km/秒)</b> / <b>スプール (秒)</b> / <b>感度</b></td><td>種類ごとの性能。その種類に無い値は空です</td></tr>
+        <tr><td><b>店の最安値 (aUEC)</b></td><td>店でいちばん安い値段</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>自分の船に付けた形で比べるには、<a href="ships.html#loadout">船舶管理の装備</a>と<a href="ships.html#power">電力管理</a>を使います。</p>
+
+    <h2 id="personalgear"><span class="num">6</span>個人装備</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>名前</b> / <b>種類</b> / <b>部位</b> / <b>重さ</b> / <b>メーカー</b></td><td>名前と分類。重さはアーマーだけです</td></tr>
+        <tr><td><b>ダメージ軽減 (%)</b> / <b>耐えられる温度</b> / <b>放射線防護</b> / <b>所持容量</b></td><td>アーマーと服の性能</td></tr>
+        <tr><td><b>耐 G (%)</b></td><td>アンダースーツの値</td></tr>
+        <tr><td><b>対応 (バックパック/コア)</b></td><td>付けられるバックパックのサイズなど</td></tr>
+        <tr><td><b>性能 (説明文)</b></td><td>アーマーと服のほかの品の性能</td></tr>
+        <tr><td><b>店の最安値 (aUEC)</b></td><td>店でいちばん安い値段</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="personalgear-own">持っている個人装備を登録する</h3>
+    <ol class="steps">
+      <li><span class="tab">個人装備</span> タブの下の <b>所持個人装備</b> で、<b>種別:</b> を選びます。</li>
+      <li><b>検索:</b> に名前やメーカーの一部を入れて、<b>候補:</b> から選びます。</li>
+      <li><b>数量:</b> と <b>メモ:</b> を入れて <span class="btn">追加</span> を押します。</li>
+    </ol>
+    <ul>
+      <li>表の <b>数量</b> と <b>使用可</b> は、そのまま書き換えられます。数量を 0 にすると、消すか聞きます。</li>
+      <li>行を選んで <span class="btn">選択を削除</span> を押すと消せます。</li>
+      <li><a href="gamelog.html#gamelog-own">ゲームログ</a>の購入の行の <span class="btn">入れる</span> からも入ります。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">7</span>細かい決まり</h2>
+    <ul>
+      <li>同じ名前の複製（AI 用・砲塔用・試験用など）は 1 行にまとめます。色違いは、個人の銃と個人装備では 1 行にまとめ、船の武器と部品では 1 行ずつ出します。</li>
+      <li>店の最安値は、初めに保存してある値を出し、後から <a href="https://uexcorp.space/" rel="noreferrer">UEX</a> の値で入れ替えます。</li>
+      <li>Select は、数の列（ダメージ・DPS・弾速・性能・値段など）と時刻の列には出ません。サイズと品質の列には出ます。<span class="tab">船舶装備</span> と <span class="tab">個人装備</span> では、名前の列にも出ません。</li>
+      <li>Select の値の後ろの数は、全体の行の数です。空の値は <b>(空欄)</b> です。検索は、大文字と小文字を区別しません。</li>
+      <li>並べ替えでは、空の値はいつも最後です。<b>耐えられる温度</b> は、温度の幅で並べます。</li>
+      <li>見出しの <code>▲1</code>・<code>▼2</code> は、向きと順番です。欄の右の数は、出ている行と全体の行の数です。</li>
+      <li>注1 = チャージ式です。バースト DPS にはチャージの倍率が入っていません。平均 DPS には入っているので、バーストより大きくなることがあります。</li>
+      <li>注2 = 段ごとに連射の速さが変わる武器です。バースト DPS は初めの段の値、平均 DPS は全部の段の値です。</li>
+      <li>個人の銃の <b>1発のダメージ</b> は、散弾では弾 1 個分です。医療ガンは出しません。ダウンまでの発数は、いちばん少ない撃ち方の数です。<b>胴:</b>・<b>頭:</b> を選び直すと、その列の絞り込みは外れます。</li>
+      <li>ダメージ判定の <b>マガジン</b> は、初めは銃の元のマガジン（後ろに <code>（既定）</code>）です。替えると、弾と装弾数もそのマガジンの値になります。銃にその枠が無ければ選べません。色違いは名前の後ろに <code>（色違い: …）</code> と出します。</li>
+      <li>ダメージ判定の表は、ダブルクリックしても <span class="tab">詳細</span> タブを開きません。枠のデータが無い銃では、付ける物を選べません。</li>
+      <li><b>所持個人装備</b> の <b>使用可</b> を外した行は、灰色の字になります。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

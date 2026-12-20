@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交易（コモディティと価格キャプチャ） — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool で交易ルートを探す手順と、ゲームの画面の価格を読み取って UEX に送る価格キャプチャの使い方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#commodity">1. 交易ルートを探す</a>
+      <a href="#capture">2. 価格キャプチャ — ゲームの価格を UEX に送る</a>
+      <a href="#commodity-share">3. 売買の値段を持ち寄る</a>
+      <a href="#details">4. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html" class="here" aria-current="page">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>交易（コモディティと価格キャプチャ）</h1>
+      <p class="lead">どこで何を買い、どこで売れば儲かるかを計算します。ゲームの画面の価格を読み取って、UEX に送ることもできます。</p>
+      <div class="pills">
+        <span class="pill">［コモディティ］タブ</span>
+        <span class="pill">［価格キャプチャ］タブ</span>
+        <span class="pill">価格は UEX と自分の売買の記録</span>
+      </div>
+    </div>
+
+    <h2 id="commodity"><span class="num">1</span>交易ルートを探す</h2>
+    <ol class="steps">
+      <li><span class="tab">コモディティ</span> タブの <b>船:</b> で、使う船を選びます。<b>積載 (SCU):</b> が自動で入ります。船は <a href="ships.html#owned">所持船</a> に登録した物が並びます。</li>
+      <li><b>予算 (aUEC):</b> を入れます。<code>3M</code>・<code>500k</code>・<code>1.5m</code> のようにも書けます。</li>
+      <li><b>買い星系:</b> と <b>売り星系:</b> を選びます。</li>
+      <li><span class="btn">ルート検索</span> を押します。儲かるルートが表に出ます。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>絞り込み</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">コモディティ選択 (全て)</span></td><td>扱う商品を選びます</td></tr>
+        <tr><td><span class="btn">地上小規模拠点を除く</span></td><td>地上の小さな拠点を外します（初めは入）</td></tr>
+        <tr><td><span class="btn">外部積込対応のみ (Hull C等)</span></td><td>船の外に積む船で使える所だけにします</td></tr>
+        <tr><td><span class="btn">在庫不足ルートを除く</span></td><td>在庫が足りない所を外します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>価格を新しくするときは <span class="btn">価格更新</span> を押します。</li>
+      <li>ゲームのテレメトリを使っているときは、所持金が変わると <b>予算 (aUEC):</b> に自動で入ります（→ <a href="instruments.html#setup">計器とテレメトリ</a>）。</li>
+    </ul>
+
+    <h3 id="commodity-detail">商品や場所を詳しく見る</h3>
+    <p>表の行を選ぶと、下に <b>購入場所 (安い順)</b> と <b>売却場所 (高い順)</b> が出ます。差益と、いちばん良い相手先が分かります。<span class="btn">✕</span> で閉じます。</p>
+
+    <h2 id="capture"><span class="num">2</span>価格キャプチャ — ゲームの価格を UEX に送る</h2>
+    <p>取引の端末の画面を読み取って、<a href="https://uexcorp.space/" rel="noreferrer">UEX</a> に価格を送ります。送るには、先に <span class="tab">設定</span> タブの「UEX 価格送信 (Screen Capture)」に <b>UEX API Key</b> を入れておきます。読み取りだけなら要りません。</p>
+    <ol class="steps">
+      <li>ゲームで、端末の画面を開きます。</li>
+      <li><kbd>PrintScreen</kbd> を押します。<span class="tab">価格キャプチャ</span> タブの <span class="btn">手動キャプチャ (画面全体)</span> でも同じです。</li>
+      <li><span class="tab">価格キャプチャ</span> タブで、<b>ターミナル:</b>（場所）・<b>モード:</b>（<b>BUY</b> / <b>SELL</b>）と、表の商品・価格・在庫を確かめます。</li>
+      <li>合っていれば <span class="btn">UEXに送信</span> を押します。画像も送るときは <span class="btn">スクリーンショットも送信</span> にチェックを入れます。</li>
+    </ol>
+    <div class="note warn">
+      <p><b>送る前に、必ず目で確かめます。</b> 文字の読み取りは間違えることがあります。間違った価格を送ると、ほかの人の計算も狂います。</p>
+    </div>
+    <ul>
+      <li>撮ってある画像を使うときは、<span class="btn">クリップボードから読取</span> か <span class="btn">ファイルから読取</span> を押します。</li>
+      <li><kbd>PrintScreen</kbd> で読み取らないようにするには、<span class="btn">PrintScreenホットキー有効</span> のチェックを外します。</li>
+    </ul>
+
+    <h2 id="commodity-share"><span class="num">3</span>売買の値段を持ち寄る — コモディティのデータの共有</h2>
+    <p>コードをもらった人どうしで、ゲームの売買の値段を持ち寄る機能です。集まった値段が UEX より新しければ、<span class="tab">コモディティ</span> タブの値段に使います。<b>コードを入れなければ、何も送りません。</b></p>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「コモディティのデータの共有のコード」に、もらったコードを入れて <span class="btn">使えるようにする</span> を押します。</li>
+      <li>ゲームで売買するか店の品目を開くと、初めてのときだけ「コモディティのデータを送ってもよいですか？」と出ます。<span class="btn">許可する</span> を押します。</li>
+      <li>その後に新しく出た記録が、自動で送られます。</li>
+    </ol>
+    <p>やめるときは、<span class="tab">設定</span> タブの「コモディティのデータの共有」のチェックを外します。コードの横の <span class="btn">解除</span> を押すと、機能ごと使わなくなります。</p>
+    <div class="scroll-x">
+    <table>
+      <tbody>
+        <tr><td><b>送る物</b></td><td>コモディティの売買と、店の品目の記録（時刻、ゲームの版、場所と店の名前、品目、売買の数量と合計、箱の大きさ）</td></tr>
+        <tr><td><b>送らない物</b></td><td>プレイヤーの ID・名前、所持金、船・端末・店・場所の番号、PC の情報、テレメトリの値</td></tr>
+        <tr><td><b>サーバーに残る物</b></td><td>送った記録は、届いてから 180 日で消えます。送った人が分かる情報を付けないので、個別には消せません。通信の記録に、IP アドレス・日時・URL・アプリの名前が残り、最長で約 6 週間で消えます</td></tr>
+        <tr><td><b>問い合わせ</b></td><td>コードを出した人に聞いてください</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+
+    <h3 id="commodity-source">どこの値段を使うか</h3>
+    <ul>
+      <li><b>UEX の値</b>と<b>自分の売買の値</b>の、日時の新しい方を使います。<a href="#commodity-share">データの共有</a>を使っているときは、サーバーに集まった値も比べます。買値と売値は別々に比べます。</li>
+      <li>自分の値は、<a href="gamelog.html">ゲームログ</a>の売買の記録の単価です。失敗した売買は使いません。店と商品が UEX の店と商品に 1 つに決まるときだけ使い、UEX に無い組は足しません。</li>
+      <li>置き換えるのは値段だけです。在庫は UEX の値です。</li>
+      <li>どこの値かと日時は、表の <b>買値の元</b> / <b>売値の元</b> / <b>値の元</b> に出ます（例「自分 12/20 16:08」）。相手先の値の元は、<b>差益/SCU</b> にマウスを載せると出ます。</li>
+      <li>UEX の価格は、遊んでいる人たちの報告です。ゲームの価格と違うことがあります。前に取ってから 24 時間たっていれば、読み込むときに取り直します。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

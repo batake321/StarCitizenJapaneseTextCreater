@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レースの共有 — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool のレースの共有の使い方。6 桁のコードで、参加者の乗り物の速度・方位・高度・船体の % を主催者の Web ページに並べ、配信に出す。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#host">1. 主催する</a>
+      <a href="#join">2. 参加する</a>
+      <a href="#page">3. 主催者のページ</a>
+      <a href="#obs">4. 配信に出す (OBS)</a>
+      <a href="#data">5. 送る物と残る物</a>
+      <a href="#trouble">6. 困ったとき</a>
+      <a href="#details">7. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html" class="here" aria-current="page">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>レースの共有</h1>
+      <p class="lead">バイクレースなどで、参加者の乗り物の速度・方位・高度・船体の % を、主催者の Web ページに並べます。配信の画面にも出せます。</p>
+      <div class="pills">
+        <span class="pill">［レース］タブ</span>
+        <span class="pill">6 桁のコード</span>
+        <span class="pill">OBS</span>
+      </div>
+    </div>
+
+    <p>誰でも主催できます。参加する人に要るのは、主催者が出した 6 桁のコードだけです。主催者も参加者も、このアプリの v5.0.3 以降を使います。参加する人は、<a href="instruments.html#setup">テレメトリ対応</a>を ON にしておきます。</p>
+
+    <h2 id="host"><span class="num">1</span>主催する</h2>
+    <ol class="steps">
+      <li><span class="tab">レース</span> タブの左の <span class="btn">レースのコードを出す</span> を押します。</li>
+      <li>6 桁のコードが出たら、<span class="btn">コピー</span> を押して、Discord のチャットなどに貼ります。</li>
+      <li><span class="btn">ページを開く</span> を押すと、ブラウザに参加者の値が並びます。</li>
+      <li>終わったら <span class="btn">終わる</span> を押します。コードは使えなくなります。</li>
+    </ol>
+    <figure>
+      <img src="img/race-tab.webp" alt="レースのタブ。左の「主催する」に 6 桁のコードとコピーのボタン、参加者の表。右の「参加する」にコードと名前の欄、送る・止めるのボタン。" loading="lazy" width="1180" height="560">
+      <figcaption>［レース］タブ。左が主催、右が参加（値は例です）</figcaption>
+    </figure>
+    <ul>
+      <li>1 つのレースに入れるのは 30 人までです。コードは最長 6 時間使えます。</li>
+      <li>表の <span class="btn">外す</span> で、参加者を外せます。外した人は、そのレースが終わるまで入れません。<b>同じ家の回線を使っている別の人も入れなくなります。</b></li>
+      <li>アプリを閉じると、レースも終わります。</li>
+    </ul>
+
+    <h2 id="join"><span class="num">2</span>参加する</h2>
+    <ol class="steps">
+      <li><span class="tab">レース</span> タブの右に、主催者の 6 桁のコードを入れます。</li>
+      <li>名前を入れます。ゲームか Discord のハンドル名など、主催者に見せたい名前を自分で決めます。</li>
+      <li><span class="btn">送る</span> を押します。初めてのときは、送る物の説明が出るので、<span class="btn">許可して送る</span> を押します。</li>
+      <li>やめるときは <span class="btn">止める</span> を押します。</li>
+    </ol>
+    <ul>
+      <li>送っている間は、タブの見出しが「レース ● 送信中」になります。</li>
+      <li><span class="btn">送る</span> を押すまでは、何も送りません。アプリを閉じると止まり、次に開いても自動では始まりません。</li>
+      <li>ほかの参加者の値は見えません。見られるのは主催者だけです。</li>
+    </ul>
+
+    <h2 id="page"><span class="num">3</span>主催者のページ</h2>
+    <p>左上の <b>全員</b> と <b>1 人</b> で切り替えます。1 人のときは、◀ ▶ か名前の欄で、見る人を選びます。</p>
+    <figure>
+      <img src="img/race-list.webp" alt="全員の一覧。1 人 1 行で、名前・乗り物・速度・方位・高度・船体の %。" loading="lazy" width="1280" height="720">
+      <figcaption>全員の一覧（値は例です）</figcaption>
+    </figure>
+    <figure>
+      <img src="img/race-one.webp" alt="1 人の画面。大きな速度と、方位・高度・地面からの高さ・昇降速度・G・被弾・ブースター・水素燃料・シールド・船体。" loading="lazy" width="1280" height="720">
+      <figcaption>1 人の画面（値は例です）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>表示</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><b>降車</b></td><td>乗り物に乗っていない</td></tr>
+        <tr><td><b>値なし</b></td><td>その人のアプリに、ゲームの値が来ていない</td></tr>
+        <tr><td><b>途切れ ○ 秒</b></td><td>3 秒以上、新しい値が届いていない</td></tr>
+        <tr><td><b>切れた</b></td><td>つながりが切れた。つなぎ直すと、同じ行に戻ります</td></tr>
+        <tr><td><b>—</b></td><td>ゲームがその値を送ってきていない（シールドの無いバイクなど）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>順位・周回・コース上の位置は出せません。ゲームが座標を出していないためです。</p>
+
+    <h2 id="obs"><span class="num">4</span>配信に出す (OBS)</h2>
+    <ol class="steps">
+      <li><span class="tab">レース</span> タブの「OBS のブラウザ ソースの URL」をコピーします。</li>
+      <li>OBS のソースに「ブラウザ」を足して、URL に貼ります。</li>
+    </ol>
+    <ul>
+      <li>この URL は、背景が透明の一覧です。ゲームの画面に重ねられます。</li>
+      <li>ページは、主催者の PC のブラウザと OBS だけで開けます。スマホやほかの PC からは開けません。</li>
+      <li>OBS の実物では、まだ確かめていません（未確認）。</li>
+    </ul>
+
+    <h2 id="data"><span class="num">5</span>送る物と残る物</h2>
+    <div class="scroll-x">
+    <table>
+      <tbody>
+        <tr><td><b>送る物</b></td><td>入れた名前、乗り物の名前、速度、方位、高度、地面からの高さ、昇降速度、G、ブースターの残り、水素燃料、シールドと船体の %、被弾の灯、乗っているか降りているか</td></tr>
+        <tr><td><b>送らない物</b></td><td>所持金、場所、体力などの人物の値、ゲームの中の本名、シャード、操作</td></tr>
+        <tr><td><b>届く先</b></td><td>サーバーを通して、コードを出した主催者に届きます。主催者は、配信の画面に出すことがあります</td></tr>
+        <tr><td><b>サーバーに残る物</b></td><td>値・名前・コードは残しません。主催者へ流すだけです。通信の記録に、IP アドレス・日時・URL・アプリの名前が残り、最長で約 6 週間で消えます</td></tr>
+        <tr><td><b>問い合わせ</b></td><td>そのレースの主催者に聞いてください</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="trouble"><span class="num">6</span>困ったとき</h2>
+    <ul>
+      <li><b>「ゲームから値が来ていません」と出る</b>: テレメトリ対応が ON か、ゲームを起動し直したかを見ます（→ <a href="instruments.html#trouble">計器の「困ったとき」</a>）。</li>
+      <li><b>コードが違うと出る</b>: コードに 0・O・1・I は使っていません。終わったレースのコードは使えません。何回も間違えると、10 分ほど入れなくなります。</li>
+      <li><b>ページが開かない</b>: <span class="btn">ページを開く</span> は、Web チャットサーバーが止まっていれば起動します。初めての PC では、Windows の確認の窓が出ることがあります。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">7</span>細かい決まり</h2>
+    <ul>
+      <li>値は 1 秒に 4 回送ります。切れたときは、自動でつなぎ直します。</li>
+      <li>並びは、入った順です。同じ名前の人が 2 人以上いるときは、番号が付きます。</li>
+      <li>船体は、40% を切ると黄、20% を切ると赤になります。ぶつけて減るかは、まだ確かめていません（未確認）。</li>
+      <li>ページの URL の後ろに <code>?view=list</code>（全員）、<code>&amp;transparent=1</code>（背景を透明に）を付けられます。</li>
+      <li>名前とレースのコードは覚えません。毎回入れます。</li>
+    </ul>
+
+<footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+    </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

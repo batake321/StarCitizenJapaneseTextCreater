@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI の設定とチャット — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="StarCitizenMultiTool の AI の使い方。Claude・Gemini・OpenAI・Ollama の登録、AI チャット、AI に覚えさせる記憶の使い方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#ai">1. AI を登録する</a>
+      <a href="#ollama">2. Ollama（無料）を使う</a>
+      <a href="#chat">3. AI に質問する</a>
+      <a href="#knowledge">4. AI に覚えさせる（記憶）</a>
+      <a href="#details">5. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html" class="here" aria-current="page">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>AI の設定とチャット</h1>
+      <p class="lead">AI を登録すると、Star Citizen の事を日本語で質問できます。AI 翻訳にも同じ登録を使います。日本語化だけなら、このページは要りません。</p>
+      <div class="pills">
+        <span class="pill">［AI 設定］</span>
+        <span class="pill">［チャット］タブ</span>
+        <span class="pill">無料の Ollama も使えます</span>
+      </div>
+    </div>
+
+    <h2 id="ai"><span class="num">1</span>AI を登録する</h2>
+    <ol class="steps">
+      <li>上の帯の <span class="btn">AI 設定</span> を押します。</li>
+      <li><span class="btn">バックエンド追加</span> を押します。</li>
+      <li><b>Type</b> で AI を選び、<b>API Key</b> と <b>Model</b> を入れます。Ollama は API Key の代わりに <b>Base URL</b> を入れます。</li>
+      <li>AI 翻訳に使う物だけ、左のチェックを入れます。</li>
+      <li><span class="btn">保存</span> を押します。</li>
+    </ol>
+    <figure>
+      <img src="img/ai-settings.png" alt="AI 設定の窓。Claude・Gemini・LocalLLM・GPU0・GPU1・e2b・e4b の行が並ぶ。行ごとに、チェックボックス・名前・Type・削除、API Key（Ollama は Base URL）・Model・Batch の欄。左下に「E2B / E4B を翻訳に使う」のチェック、右下に バックエンド追加・保存・キャンセル。" loading="lazy" width="767" height="786">
+      <figcaption>AI 設定の窓</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>AI</th><th>向いている事</th><th>要る物</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b> (Anthropic)</td><td>質の高い訳</td><td>API キー（<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_Claude.md">取り方</a>）</td></tr>
+        <tr><td><b>Gemini</b> (Google)</td><td>速い。たくさん訳すとき</td><td>API キー（<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_Gemini.md">取り方</a>）</td></tr>
+        <tr><td><b>OpenAI</b> (ChatGPT)</td><td>質と速さのつり合い</td><td>API キー（<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_OpenAI.md">取り方</a>）</td></tr>
+        <tr><td><b>Ollama</b></td><td>無料。自分の PC で動く</td><td><a href="#ollama">Ollama と Gemma4</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note">
+      <p>左のチェックは「<b>AI 翻訳に使うか</b>」です。いくつも入れると、同時に訳します。チャットで使う AI は、<span class="tab">チャット</span> タブで別に選びます。</p>
+    </div>
+
+    <h2 id="ollama"><span class="num">2</span>Ollama（無料）を使う</h2>
+    <ol class="steps">
+      <li><a href="https://ollama.com/download" rel="noreferrer">Ollama のページ</a>からインストーラーをダウンロードして、実行します（<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/Ollama_Install.md">詳しい手順</a>）。</li>
+      <li>下の表からモデルを 1 つ選び、コマンドプロンプトか PowerShell で、どちらかを実行します。
+        <pre><code>ollama pull gemma4:e2b</code></pre>
+        <pre><code>ollama pull gemma4:e4b</code></pre>
+      </li>
+      <li><span class="btn">AI 設定</span> の <span class="btn">バックエンド追加</span> で、次のように入れます。
+        <div class="scroll-x">
+        <table>
+          <thead><tr><th>欄</th><th>入れる物</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td><b>Ollama</b></td></tr>
+            <tr><td>Model</td><td><code>gemma4:e2b</code> か <code>gemma4:e4b</code>（ダウンロードした方）</td></tr>
+            <tr><td>Base URL</td><td><code>http://127.0.0.1:11434</code>（同じ PC で動かすとき）</td></tr>
+            <tr><td>Batch</td><td>初めのまま</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </li>
+      <li>AI 翻訳にも使うなら、左のチェックと、窓の下の <b>E2B / E4B を翻訳に使う</b> の両方にチェックを入れます。</li>
+      <li><span class="btn">保存</span> を押します。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>モデル</th><th>性格</th><th>大きさ</th><th>VRAM</th><th>メモリ</th><th>手順</th></tr></thead>
+      <tbody>
+        <tr><td><code>gemma4:e2b</code></td><td>軽くて速い。まずはこちら</td><td>7.2 GB</td><td>8 GB 以上</td><td>12 GB 以上</td><td><a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/Gemma4_e2b_Install.md">e2b の手順</a></td></tr>
+        <tr><td><code>gemma4:e4b</code></td><td>質が高い。VRAM に余裕があれば</td><td>9.6 GB</td><td>12 GB 以上</td><td>16 GB 以上</td><td><a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/Gemma4_e4b_Install.md">e4b の手順</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note warn">
+      <p><b>ゲームをしながら使うと、ゲームが重くなることがあります。</b> Ollama もゲームも VRAM をたくさん使うためです。ゲーム中は使わないか、軽い <code>gemma4:e2b</code> にするか、別の PC の Ollama につなぎます（Base URL を <code>http://192.168.x.x:11434</code> にします）。Claude・Gemini・OpenAI は VRAM を使いません。</p>
+    </div>
+
+    <h2 id="chat"><span class="num">3</span>AI に質問する</h2>
+    <ol class="steps">
+      <li><span class="tab">チャット</span> タブを開きます。</li>
+      <li><b>AI バックエンド:</b> で、答えさせる AI を選びます。</li>
+      <li>下の欄に質問を書いて <span class="btn">送信</span> を押します。</li>
+    </ol>
+    <p>「Area18 の精錬所はどこ？」のように、ふつうの文で聞けます。AI が、アプリの中のゲームのデータや交易の価格を調べてから答えます。</p>
+    <figure>
+      <img src="img/chat-tab.png" alt="チャットタブの画面。上の行に AI バックエンド: のコンボボックス、スキル使用 (API/DB検索) のチェック、履歴クリア・全体コピー・記憶管理。その下に 📡 外部AI相談 (?): とほかの AI のチェックの並び、🔍 検証 (?): と「なし」のコンボボックス。会話の欄、下に入力欄と 送信。" loading="lazy" width="1367" height="847">
+      <figcaption><span class="tab">チャット</span> タブ</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ところ</th><th>すること</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">スキル使用 (API/DB検索)</span></td><td>入れると、船・装備・場所・価格などを AI が調べてから答えます（初めは入）。切ると、AI が知っている事だけで答えます</td></tr>
+        <tr><td><span class="btn">履歴クリア</span></td><td>会話を消して、初めからにします</td></tr>
+        <tr><td><span class="btn">全体コピー</span></td><td>会話の全部をコピーします</td></tr>
+        <tr><td><span class="btn">記憶管理</span></td><td>AI に覚えさせた事を見ます（→ <a href="#knowledge">覚えさせる</a>）</td></tr>
+        <tr><td><b>📡 外部AI相談 (?):</b></td><td>チェックを入れた AI にも、答えを見せて補足と直しを頼みます。返事は、答えの下に「📡 名前 の補足」と出ます</td></tr>
+        <tr><td><b>🔍 検証 (?):</b></td><td>選んだ AI に、答えが正しいか確かめさせます。結果は、答えの下に「🔍 検証」と出ます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>外部AI相談と検証の行は、AI を 2 つ以上登録してあるときだけ出ます。スマホやブラウザからも質問できます（→ <a href="webchat.html">スマホ・ブラウザのチャット</a>）。</p>
+
+    <h2 id="knowledge"><span class="num">4</span>AI に覚えさせる（記憶）</h2>
+    <p>AI が知らない事（最近の不具合、仲間うちの呼び方、自分のコツなど）を覚えさせると、次からの答えに使います。</p>
+    <ul>
+      <li><b>チャットで覚えさせる</b> — 「〜を覚えて」と書いて送ります。例「エレベーターに乗ると落ちることがあるので、乗る前に一度しゃがむと避けやすい。覚えて」</li>
+      <li><b>見る・消す</b> — <span class="tab">チャット</span> タブの <span class="btn">記憶管理</span> を押します。<b>フィルタ:</b> で <b>バグ / 用語 / Tips / 一般</b> に絞り、行を選んで <span class="btn">選択を削除</span> を押します。</li>
+    </ul>
+    <figure>
+      <img src="img/memory.png" alt="記憶管理ウィンドウ。カテゴリ別に保存された記憶の一覧。" loading="lazy" width="786" height="513">
+      <figcaption>記憶管理</figcaption>
+    </figure>
+
+    <h3 id="knowledge-discord">Discord で配る・取り込む</h3>
+    <ol class="steps">
+      <li>配るとき: 記憶を選んで <span class="btn">選択を Discord にコピー</span> を押し、Discord に貼り付けます。分類ごとにまとまった文になります。</li>
+      <li>取り込むとき: 窓の下の <b>Discord から取り込み (テキスト貼り付け)</b> を開き、コピーした文を貼って <span class="btn">取り込み</span> を押します。1 行が 1 件です。</li>
+    </ol>
+    <figure>
+      <img src="img/memory2.png" alt="記憶管理ウィンドウ下部の Discord から取り込みの欄。テキストを貼り付けて取り込むための入力欄。" loading="lazy" width="786" height="513">
+      <figcaption>Discord から取り込む所</figcaption>
+    </figure>
+
+    <h2 id="details"><span class="num">5</span>細かい決まり</h2>
+
+    <h3 id="details-ai">AI の設定</h3>
+    <ul>
+      <li><span class="btn">AI 設定</span> の窓は、<span class="tab">設定</span> タブの <span class="btn">AI 設定を開く</span> からも開けます。</li>
+      <li><b>Batch</b> は、1 回に AI へ送る行の数です。初めは 20 です。</li>
+      <li><b>E2B / E4B を翻訳に使う</b> は、初めは外れています。外れていて、ほかに翻訳に使う AI があれば、E2B / E4B を除いて訳します。</li>
+      <li>チェックを入れているときと、使える AI が E2B / E4B だけのときは、訳す前に「E2B / E4B を翻訳に使いますか？」と聞きます。<span class="btn">いいえ</span> なら、除いて訳します。ほかに使える AI が無ければ訳しません。</li>
+      <li>翻訳のログに「パース失敗 (0行)」と出るときは、Batch を 1〜5 に減らすか、Windows の環境変数 <code>OLLAMA_NUM_CTX</code> を <code>8192</code> にすると、直ることがあります。</li>
+    </ul>
+
+    <h3 id="details-chat">外部AI相談と検証</h3>
+    <ul>
+      <li>外部AI相談は、チェックした AI の全部に同時に聞き、60 秒まで待ちます。「補足はありません」という返事は出しません。</li>
+      <li>検証が動くのは、答えが足りないとき（30 文字未満、または「わかりません」「申し訳ありません」などが入っている）と、質問に「検証」と書いたときだけです。60 秒まで待ちます。</li>
+      <li>検証の結果が「検証OK」のほかなら、自動で記憶に入れて、答えの終わりに「💾 検証結果をナレッジに自動保存しました。」と出します。似た記憶がもうあれば入れません。要らなければ <span class="btn">記憶管理</span> で消します。</li>
+      <li>どちらも、ゲームのデータは調べません。</li>
+    </ul>
+
+    <h3 id="details-knowledge">記憶の取り込み</h3>
+    <ul>
+      <li>行の頭の「- 」「・」「* 」は自動で外します。<code>[bug]</code>・<code>[tip]</code> などが付いていれば、その分類に入れます。付いていない行は <b>既定カテゴリ:</b> の分類に入ります。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

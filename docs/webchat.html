@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマホ・ブラウザのチャット — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="同じ Wi-Fi のスマホやブラウザから StarCitizenMultiTool の AI チャットを使う手順。サーバーの起動、マイクの使い方、読み上げ、データ API。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#webchat">1. サーバーを起動して開く</a>
+      <a href="#mic">2. スマホでマイクを使う</a>
+      <a href="#voice">3. 声で読み上げる</a>
+      <a href="#details">4. 細かい決まり</a>
+      <a href="#dataapi">5. データ API（ほかのツールから読む）</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html" class="here" aria-current="page">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>スマホ・ブラウザのチャット</h1>
+      <p class="lead">PC で動いているアプリに、同じ Wi-Fi のスマホやブラウザからつないで、AI に質問します。ゲームを全画面で遊びながら、手元のスマホで聞けます。</p>
+      <div class="pills">
+        <span class="pill">スマホ・ブラウザ</span>
+        <span class="pill">声で入力</span>
+        <span class="pill">声で読み上げ</span>
+      </div>
+    </div>
+
+    <h2 id="webchat"><span class="num">1</span>サーバーを起動して開く</h2>
+    <p>先に <a href="chat.html#ai">AI を登録</a>しておきます。</p>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「Web チャットサーバー」の欄で <span class="btn">サーバー起動</span> を押します。</li>
+      <li>初めてのときは Windows の確認が出るので、<b>はい</b> を押します。続けて証明書の確認が 3 回出るので、全部 <b>はい</b> を押します。</li>
+      <li>スマホのブラウザで <code>http://192.168.x.x:8099/</code> を開きます。<code>192.168.x.x</code> は PC のアドレスで、同じ欄に「LAN:」として出ます。</li>
+      <li>上の欄で AI を選び、下の欄に質問を書いて送ります。</li>
+    </ol>
+    <p>PC のブラウザで開くときは <code>http://localhost:8099/</code> です。アプリを起動したときにサーバーも起動するには、<span class="btn">自動起動</span> にチェックを入れます。</p>
+    <figure>
+      <img src="img/web-chat.png" alt="ブラウザで開いた Web チャットの画面。上の帯に AI の選択、Skills のチェック、接続済み・VoiceVox の表示、記憶管理・設定・履歴クリアのボタン。その下に 📡 外部AI相談 のチェックの並び、🔍 検証エージェント の選択（なし）。下にマイクのボタン・メッセージを入力... の欄・スピーカーのボタン・送信のボタン。" loading="lazy" width="1373" height="815">
+      <figcaption>ブラウザから見た Web チャット</figcaption>
+    </figure>
+    <figure class="scroll-x">
+      <img class="diagram" src="img/flow-webchat.svg" alt="Web チャットの構成図。PC 上のアプリが HTTP 8099 と HTTPS 8100 で待ち受け、同じ Wi-Fi のスマホのブラウザから接続する。VoiceVox は PC 上の 50021 番。" loading="lazy" width="900" height="340">
+      <figcaption>スマホ・PC・VOICEVOX のつながり</figcaption>
+    </figure>
+    <p>スマホを計器やボタンのパネルとして使うには、同じサーバーで <a href="instruments.html#open-phone">計器のページ</a> を開きます。</p>
+
+    <h2 id="mic"><span class="num">2</span>スマホでマイクを使う</h2>
+    <p>声で質問するときだけ要ります。スマホのブラウザは、<code>https://</code> のページでないとマイクを使わせません。</p>
+    <ol class="steps">
+      <li>スマホのブラウザで <code>http://192.168.x.x:8099/cert</code> を開きます。</li>
+      <li><b>証明書をダウンロード</b> を押して、インストールします。
+        <ul>
+          <li><b>iPhone</b>: 設定 → 一般 → VPN とデバイス管理 → プロファイルをインストール。その後、設定 → 一般 → 情報 → 証明書信頼設定 → 有効化</li>
+          <li><b>Android</b>: 設定 → セキュリティ → 証明書のインストール → CA 証明書 → ダウンロードしたファイルを選ぶ</li>
+        </ul>
+      </li>
+      <li><code>https://192.168.x.x:8100/</code> を開きます。マイクのボタンが使えます。</li>
+    </ol>
+    <p>「この接続ではプライバシーが保護されません」と出たら、<b>詳細設定</b>（iPhone の Safari は <b>詳細を表示</b>）から続けます。この PC で作った証明書を使っているためで、異常ではありません。</p>
+
+    <h2 id="voice"><span class="num">3</span>声で読み上げる</h2>
+    <ol class="steps">
+      <li>PC で <a href="https://voicevox.hiroshiba.jp/" rel="noreferrer">VOICEVOX</a> を起動しておきます（無料）。</li>
+      <li>ページの下のスピーカーのボタンを押します。🔈 が<b>緑の 🔊</b> に変わると、読み上げます。</li>
+    </ol>
+    <ul>
+      <li>質問を送ると「おまちください」、答えが来ると「お待たせしました」と、答えの短いまとめを読みます。</li>
+      <li>声は、ページの右上の歯車か、<span class="tab">設定</span> タブの <b>VoiceVox 話者ID</b> で選びます。</li>
+      <li>速さは、<span class="tab">設定</span> タブの <b>VoiceVox 速度</b>（0.5〜2.0 倍、初めは 1.0 倍）で決めます。<span class="btn">設定を保存</span> を押し、ページを読み込み直すと効きます。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">4</span>細かい決まり</h2>
+    <ul>
+      <li>番号（ポート）は <span class="tab">設定</span> タブで変えられます。初めは <b>HTTP ポート:</b> が <code>8099</code>、<b>HTTPS:</b> が <code>8100</code> です。<span class="btn">サーバー起動</span> で両方が動きます。</li>
+      <li>VOICEVOX の場所は、<span class="tab">設定</span> タブの VoiceVox の URL です。初めは <code>http://localhost:50021</code> です。</li>
+      <li>初めての <span class="btn">サーバー起動</span> では、証明書の登録、HTTPS の番号の登録、ファイアウォールの許可を行います。ファイアウォールでの名前は「SC Japanese Assistant HTTP」「SC Japanese Assistant HTTPS」です。</li>
+      <li>証明書は、この PC だけの物です。要らなくなったら、スマホから消します。一度続けると、同じブラウザでは警告が出なくなります。通信は暗号化されています。</li>
+    </ul>
+
+    <h2 id="dataapi"><span class="num">5</span>データ API（ほかのツールから読む）</h2>
+    <p><b>ほかのツールやスクリプトを作る人のための機能です。</b> サーバーを起動している間、アプリのデータを JSON か HTML で読み出せます。読むだけで、書き換えはできません。</p>
+    <ul>
+      <li><b>場所</b>: <code>http://localhost:8099/api/…</code>、HTTPS なら <code>https://localhost:8100/api/…</code>。LAN のほかの機械からは <code>192.168.x.x</code> です。</li>
+      <li><b>形式</b>: <code>format=json</code>（初め）か <code>format=html</code>。JSON の一覧は <code>{ "total", "count", "items" }</code>、詳細は <code>{ "record", "name", "text" }</code> です。</li>
+      <li><b>件数</b>: 一覧には <code>limit</code>（1 以上）と <code>offset</code>（0 以上）を付けられます。付けなければ全部です。<code>/api/search</code> の <code>limit</code> だけは 1〜1000 です。</li>
+      <li><b>エラー</b>: <code>{ "error": "…" }</code> で返します。</li>
+    </ul>
+    <p>例:</p>
+    <pre><code>http://localhost:8099/api/search?q=Arrow
+http://localhost:8099/api/detail?record=EntityClassDefinition.xxx&amp;format=html
+http://localhost:8099/api/ship-weapons?size=S3&amp;limit=20
+http://localhost:8099/api/trade/routes?budget=1M&amp;scu=96&amp;buySystem=Stanton
+http://localhost:8099/api/missions?q=&amp;limit=10&amp;raw=1
+http://localhost:8099/api/my/hangar/ships</code></pre>
+
+    <h3 id="dataapi-list">一覧</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>パス</th><th>中身</th><th>応答の形</th><th>主な引数</th></tr></thead>
+      <tbody>
+        <tr><td><code>/api</code></td><td>API の一覧</td><td>一覧（<code>path</code>・<code>description</code>・<code>parameters</code>・<code>personal</code>）と <code>formats</code></td><td></td></tr>
+        <tr><td><code>/api/search</code></td><td>詳細タブの検索（星系・場所・お店・資源・品目）</td><td>一覧（<code>total</code> は見つかった候補の数）</td><td><code>q</code> 名前、<code>limit</code> 品目の候補の最大件数（1〜1000。初めは 40）</td></tr>
+        <tr><td><code>/api/detail</code></td><td>詳細タブの詳細（品目・資源・お店・場所・星系）</td><td>詳細</td><td><code>record</code>（必須）</td></tr>
+        <tr><td><code>/api/ships</code> <code>/api/ship-weapons</code> <code>/api/ship-gear</code></td><td>分類「船舶」「船舶武器」「船舶装備」</td><td>一覧</td><td><code>kind</code> 種類、<code>size</code> サイズ（<code>3</code> か <code>S3</code>）、<code>name</code> 名前の一部</td></tr>
+        <tr><td><code>/api/personal-weapons</code> <code>/api/personal-gear</code> <code>/api/ores</code></td><td>分類「個人武器」「個人装備」「鉱石」</td><td>一覧</td><td><code>kind</code>、<code>name</code></td></tr>
+        <tr><td><code>/api/shops</code> <code>/api/stations</code> <code>/api/systems</code></td><td>分類「お店」「ステーション」「星系」</td><td>一覧</td><td><code>kind</code>、<code>name</code></td></tr>
+        <tr><td><code>/api/trade/commodities</code> <code>/api/trade/terminals</code></td><td>交易のコモディティ・端末</td><td>一覧</td><td></td></tr>
+        <tr><td><code>/api/trade/prices</code></td><td>端末で買える物・売れる物</td><td><code>{ "terminal", "buy": 一覧, "sell": 一覧 }</code>（<code>limit</code>・<code>offset</code> はそれぞれに）</td><td><code>terminal</code> 端末名（必須）</td></tr>
+        <tr><td><code>/api/trade/routes</code></td><td>交易ルートの検索</td><td>一覧（<code>CommodityDisplayName</code> は「日本語 (英語)」）</td><td><code>budget</code> 予算（<code>1000000</code>・<code>1M</code>・<code>500k</code>・<code>3.5m</code>）・<code>scu</code> 積載量（必須）、<code>buySystem</code> <code>sellSystem</code>（初めは全て）、<code>excludeOutposts</code> <code>loadingDockOnly</code> <code>excludeLowStock</code>（true/false）、<code>commodities</code>（カンマ区切り）、<code>top</code>（初めは 20）</td></tr>
+        <tr><td><code>/api/missions/categories</code></td><td>契約の分類</td><td>一覧</td><td></td></tr>
+        <tr><td><code>/api/missions</code></td><td>契約の一覧</td><td>一覧（<code>RawJson</code> は <code>raw=1</code> のときだけ）</td><td><code>category</code> か <code>q</code> のどちらか一方（<code>q</code> が空なら全部）、<code>raw</code></td></tr>
+        <tr><td><code>/api/missions/detail</code></td><td>契約の詳細と納品物（Wikelo の契約）</td><td>詳細と <code>deliverables</code>（<code>item</code>・<code>sources</code> 入手場所の文）</td><td><code>record</code>（必須）</td></tr>
+        <tr><td><code>/api/blueprints</code></td><td>ブループリント</td><td><code>record</code> 無し: 一覧。<code>record</code> 付き: <code>{ "record", "total", "count", "items": [{ "item", "stockText", "haves" }], "text" }</code>。品目が無ければ 404</td><td><code>record</code> できる品の record 名（省略可）</td></tr>
+        <tr><td><code>/api/starmap</code></td><td>星図の星系・場所</td><td>一覧</td><td></td></tr>
+        <tr><td><code>/api/my/ships</code></td><td>所持船</td><td>一覧</td><td></td></tr>
+        <tr><td><code>/api/my/components</code> <code>/api/my/gear</code></td><td>所持コンポーネント・所持している個人装備</td><td>一覧（同じ品の行は 1 行にまとめた形）</td><td></td></tr>
+        <tr><td><code>/api/my/blueprints</code></td><td>所持している BP</td><td>一覧（<code>Uuid</code> と BP の名前 <code>Name</code>）</td><td></td></tr>
+        <tr><td><code>/api/my/hangar/pledges</code> <code>/api/my/hangar/ships</code> <code>/api/my/hangar/ccus</code></td><td>Hangar の pledge・保有船・CCU</td><td>一覧</td><td></td></tr>
+        <tr><td><code>/api/my/loadout</code></td><td>保有船の今の装備と付け替えの候補</td><td>一覧（行に <code>Candidates</code> 候補・<code>SelectedChoice</code> 今の選択）と <code>ship</code>・<code>name</code>・<code>record</code></td><td><code>ship</code> 保有船の InstanceKey（<code>/api/my/hangar/ships</code> の値）か <code>my|所持船の Id</code>（必須）</td></tr>
+        <tr><td><code>/api/my/gamelog</code></td><td>ゲームログの残してある行</td><td>一覧と <code>broken</code>（読めなかった行の数）</td><td></td></tr>
+        <tr><td><code>/api/my/mining</code> <code>/api/my/ore-stock</code> <code>/api/my/commodity-trades</code></td><td>採掘の記録・鉱石の在庫・商品売買の記録</td><td>一覧</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="dataapi-details">API の細かい決まり</h3>
+    <ul>
+      <li><code>total</code> は <code>limit</code>・<code>offset</code> を通す前の件数、<code>count</code> は返した件数です。詳細の項目の名前は、アプリの中のデータの名前のままです。</li>
+      <li>HTML の一覧は表、詳細は <span class="tab">詳細</span> タブと同じ見た目です。詳細の中のリンクは <code>/api/detail?record=…&amp;format=html</code> に移ります。</li>
+      <li>契約の <code>RawJson</code>（ゲームの元のデータ。とても大きい）は、<code>raw=1</code> を付けたときだけ出します。</li>
+      <li>交易の API は、<span class="tab">コモディティ</span> タブで価格を読み込んだ後に使えます。</li>
+      <li><code>kind</code> の値は、<span class="tab">詳細</span> タブの「種類」の欄と同じ文字です（個人装備のアーマー・服は「アーマー (ヘルメット)」のように部位まで）。<code>kind</code>・<code>name</code>・<code>size</code> は、前後の空白を除き、空なら絞り込みません。</li>
+    </ul>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>エラーの番号</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>400</td><td>引数の誤り</td></tr>
+        <tr><td>403</td><td>個人のデータを、この PC のほかから読もうとした</td></tr>
+        <tr><td>404</td><td>見つからない・知らないパス</td></tr>
+        <tr><td>405</td><td>GET のほか</td></tr>
+        <tr><td>503</td><td>データがまだ無い</td></tr>
+        <tr><td>500</td><td>アプリの中の失敗。中身は <code>app_log.txt</code> に残ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>個人のデータは、この PC からだけ読めます。</b></p>
+    <ul>
+      <li><code>/api/my/</code> で始まる物は、この PC から、<code>localhost</code>・<code>127.0.0.1</code>・<code>[::1]</code> で開いたときだけ返します。ほかは 403 です。CORS のヘッダーは付けません。</li>
+      <li><code>/api/blueprints</code> の所持・在庫・手持ちと、<code>/api/detail</code>・<code>/api/missions/detail</code> の【ブループリント】の中の在庫・所持・手持ちも、同じ条件のときだけ出します。条件に合わないときは、その部分を除いて返します。</li>
+      <li>ほかのゲームのデータには、いつも CORS のヘッダーを付けます。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船の 3D — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="船・車両・武器・装備を 3D で見る使い方。船の中を見る・歩く、塗装の切り替え、まとめて取り込む方法、置き場所と大きさ。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#detail-3d">1. 3D を出す</a>
+      <a href="#view">2. 見る向きを変える</a>
+      <a href="#ship-walk">3. 船の中を歩く</a>
+      <a href="#ship-paint">4. 塗装を替えて見る</a>
+      <a href="#import">5. 船をまとめて取り込む</a>
+      <a href="#details">6. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html" class="here" aria-current="page">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>船の 3D</h1>
+      <p class="lead">船・車両・武器・装備を、ゲームの形と色のまま 3D で見ます。船の中に入って歩いたり、塗装を替えて見たりできます。</p>
+      <div class="pills">
+        <span class="pill">［詳細］タブ</span>
+        <span class="pill">船内を歩ける</span>
+        <span class="pill">塗装の切り替え</span>
+      </div>
+    </div>
+
+    <h2 id="detail-3d"><span class="num">1</span>3D を出す</h2>
+    <ol class="steps">
+      <li><a href="detail.html">詳細</a>で、船か車両を開きます。</li>
+      <li>名前の一覧の下の <span class="btn">3D 表示</span> を押します。初めての船は、ゲームのデータから取り出すので、数秒から数十秒待ちます。</li>
+    </ol>
+    <figure>
+      <img src="img/ship-3d-exterior.png" alt="詳細タブで Drake Ironclad Assault の詳細を出し、3D を出しているところ。名前の一覧の下に「3D モデル表示」の 読み込み・3D 表示・別ウィンドウ・表に戻る。いちばん下に船外から見た船の 3D。左上に 船外・船内 のボタン、右上に赤い ✕、右に「船内の位置」と「塗装」の一覧、左下に操作の説明。" loading="lazy" width="1352" height="1226">
+      <figcaption>船の 3D（<span class="tab">詳細</span> タブの下に出した所）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">3D 表示</span></td><td>下に 3D を出します</td></tr>
+        <tr><td><span class="btn">別ウィンドウ</span></td><td>別の窓に出します。窓の上で、名前・メーカー・種類・サイズで絞って、ほかの船に替えられます</td></tr>
+        <tr><td><span class="btn">読み込み</span></td><td>先に取り出して、保存しておきます。予想の時間と大きさが出ます</td></tr>
+        <tr><td><span class="btn">表に戻る</span></td><td>3D を閉じて、詳細の表に戻ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>3D の高さは、詳細の文との間の線を上下にドラッグして変えられます。</p>
+
+    <h3 id="weapon-3d">武器・装備の 3D</h3>
+    <p>詳細の見出しの、名前の右にある小さな絵を押します。右上の赤い <b>✕</b> で閉じます。</p>
+    <figure>
+      <img src="img/detail-weapon.png" alt="詳細タブで C54 SMG の詳細を出したところ。見出し「C54 SMG（個人武器）」のすぐ右に、銃の斜めの小さな絵がある。" loading="lazy" width="1275" height="760">
+      <figcaption>名前の右の小さな絵を押します</figcaption>
+    </figure>
+    <figure>
+      <img src="img/detail-weapon-3d.png" alt="C54 SMG の 3D を詳細の下に出したところ。暗い地に銃の 3D、左上に名前、右上に赤い ✕、左下に操作の説明。" loading="lazy" width="1275" height="1144">
+      <figcaption>武器の 3D</figcaption>
+    </figure>
+
+    <h2 id="view"><span class="num">2</span>見る向きを変える</h2>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>操作</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td>左ドラッグ</td><td>回す（船内では見回す）</td></tr>
+        <tr><td>右ドラッグ</td><td>上下左右に動かす</td></tr>
+        <tr><td>ホイール</td><td>近づく・遠ざかる（船内では前後に動く）</td></tr>
+        <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / <kbd>↑</kbd> <kbd>↓</kbd></td><td>前後左右 / 上下に動く</td></tr>
+        <tr><td><kbd>Insert</kbd> / <kbd>Delete</kbd></td><td>大きくする / 小さくする</td></tr>
+        <tr><td><kbd>Home</kbd></td><td>初めの位置に戻る（船内では操縦席）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="view-inside">船の中を見る</h3>
+    <p><span class="btn">船内</span> を押します。右の <b>船内の位置</b> で、操縦席・エレベーター・貨物室・タレット・医療ベッド・部屋を押すと、その場所に移ります。<span class="btn">船外</span> で外に戻ります。</p>
+    <figure>
+      <img src="img/ship-3d-interior.png" alt="船内から見た Drake Ironclad Assault の 3D。左上の 船内 のボタンが青く、船の中が見えている。右に「船内の位置」と「塗装」の欄。" loading="lazy" width="1312" height="342">
+      <figcaption>船の中</figcaption>
+    </figure>
+
+    <h2 id="ship-walk"><span class="num">3</span>船の中を歩く</h2>
+    <ol class="steps">
+      <li><span class="btn">船内</span> を押します。</li>
+      <li>左上の <span class="btn">歩くモード: OFF</span> を押します。初めてのときは少し待ちます。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>キー</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>W</kbd> <kbd>S</kbd> / <kbd>A</kbd> <kbd>D</kbd></td><td>前後 / 左右</td></tr>
+        <tr><td><kbd>Q</kbd> <kbd>E</kbd>・ドラッグ</td><td>向きを変える</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>走る ON・OFF</td></tr>
+        <tr><td>スペース</td><td>ジャンプ。段があれば、よじ登ります</td></tr>
+        <tr><td><kbd>C</kbd> / <kbd>Ctrl</kbd></td><td>しゃがむ / 寝そべる</td></tr>
+        <tr><td><kbd>N</kbd></td><td>すり抜け ON・OFF（壁を通れます）</td></tr>
+        <tr><td>はしごのそばで <kbd>W</kbd> / <kbd>S</kbd></td><td>上る / 下りる。途中の階で降りるときはスペース</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>エレベーターやリフトに近づくと、行き先の窓が出ます。選ぶと、その階に移ります。<kbd>Esc</kbd> で閉じます。</li>
+      <li>船のまわりも歩けます。</li>
+    </ul>
+
+    <h2 id="ship-paint"><span class="num">4</span>塗装を替えて見る</h2>
+    <p>右端の <b>塗装</b> の一覧を押すと、その塗装に替わります。初めて選んだ塗装は、作るのに数秒かかります。</p>
+    <figure>
+      <img src="img/ship-3d-paint.png" alt="船の 3D の別ウィンドウ。上に 名前・メーカー・種類・サイズ の絞り込みと船の一覧。3D の右に「船内の位置」の欄、右端に「塗装」の欄。塗装の欄で Ironclad Aquamarine Livery を選び、船にその色が付いている。" loading="lazy" width="1186" height="853">
+      <figcaption>塗装を替えた所（Drake Ironclad Assault）</figcaption>
+    </figure>
+    <p>ここで替えただけでは保存しません。いつもその塗装で開くには、<a href="ships.html#owned-use">所持船の塗装の列</a>か、<a href="ships.html#loadout">装備</a>のいちばん下の塗装で選びます。</p>
+
+    <h2 id="import"><span class="num">5</span>船をまとめて取り込む</h2>
+    <p>先に取り込んでおくと、いつでもすぐに出せます。</p>
+    <ol class="steps">
+      <li><span class="tab">ゲーム内データ</span> タブの、そのチャンネルの欄の「船舶・車両の 3D」で <span class="btn">取り込む</span> を押します。</li>
+      <li>船の数・予想の時間・予想の大きさを見て、始めます。持っている船から先に取り込みます。</li>
+    </ol>
+    <p>全部の船（279 隻）で、合計 25.9 GB・約 9 分かかった例があります（PC で違います）。初めの最大容量は 2 GB までなので、全部取り込むときは <span class="tab">設定</span> タブの「3D モデル」の <b>最大容量 (MB)</b> を 30,000 ほどに上げてから始めます（→ <a href="settings.html#settings-3d">3D モデルの設定</a>）。</p>
+
+    <h2 id="details"><span class="num">6</span>細かい決まり</h2>
+
+    <h3 id="details-view">見る・歩く</h3>
+    <ul>
+      <li>船内の部屋は、データの区画の真ん中へ移るので、壁の外に出ることもあります。同じ種類が 2 つ以上あるときは「▼ タレット (13)」のようにまとまります。部屋の名前で日本語の表に無い物は、AI を登録してあれば AI が訳します。</li>
+      <li>歩くモードは、座席にいるときはその座席の降りる所から、ほかは真下の床から始まります。立てないときは、近くの立てる床から始まります。</li>
+      <li>歩く速さは 2.8 m/秒、走ると 10 m/秒です。上り下りできる段は 0.6 m、ジャンプは約 1 m です。体の高さは、立つ 1.8 m・しゃがむ 1.2 m・寝そべる 0.5 m です。</li>
+      <li>ドアは閉じた形のままですが、通り抜けられます。無重力はありません。</li>
+      <li>歩いている間は、船内の位置・<kbd>Home</kbd>・ホイール・<kbd>↑</kbd> <kbd>↓</kbd> は効きません。<span class="btn">船外</span> に替えると、歩くモードは切れます。</li>
+      <li>エレベーターの窓は、着いた所や閉じた所では、3 m 離れるまで出ません。かごは動かず、すぐに移ります。データの無い船では出ません。</li>
+    </ul>
+
+    <h3 id="details-paint">塗装</h3>
+    <ul>
+      <li>出るのは塗装の色です。エンブレムの絵・模様・デカールの色・形の違いは出ません。出せない塗装は「(出せない)」が付いて、押せなくなります。</li>
+      <li>どの塗装を付けられるかは、ゲームのデータからアプリが推定しています。付けられる塗装が無い船と、別の型の塗装の船（300 系・Hermes・Ballista など）には、一覧が出ません。</li>
+      <li><b>標準</b> は初めの姿です。初めから塗装のある船には、<b>塗装なし</b> も出ます。</li>
+      <li>初めの塗装は、所持船で選んだ塗装です。同じ船を 2 隻以上持っていれば、初めの 1 隻の塗装です。所持船の船名から開いたときは、その船の塗装です。</li>
+      <li><span class="tab">設定</span> タブの <b>船・装備・武器の 3D の色付け</b> を切ると、塗装の一覧も出ません。</li>
+    </ul>
+
+    <h3 id="details-import">取り込み</h3>
+    <ul>
+      <li>1 隻は、数秒から数十秒、数十 MB から数百 MB です。取り込みの間は、メモリを多く使います（大きい船で約 2.9 GB の例があります）。</li>
+      <li><span class="btn">読み込み</span> が押せないのは、もう新しいデータがある・取り込み中・照合中・CPU の使用率が 90% 以上のときです。</li>
+      <li>同時に取り込む数は、CPU と空きメモリから決めます。進み具合と残り時間は予想です。船ごとに <span class="btn">取り消し</span> で止められます。</li>
+      <li>パッチの後は、元のデータが変わった船だけを、裏で取り直します。取り直すまでは「自動の取り直しの順番待ち」と出ます。<span class="btn">読み込み</span> を押すと、その船を先にします。ランチャーがゲームを更新している間は、終わるまで待ちます。</li>
+      <li>データは、チャンネルごとに置きます。中身が同じ船は、ほかのチャンネルの物を使うので、置き場所は増えません。</li>
+      <li>最大容量を超えると、古い物から消します。<b>3D モデルを保存しない</b> を入れると、保存せずに毎回ゲームのデータから読みます。</li>
+    </ul>
+
+    <h3 id="ship-unity">Unity 版</h3>
+    <p><a href="station3d.html#station-unity">Unity 版</a>を使えるようにしてあると、船の 3D の左上に <span class="btn">HTML</span> <span class="btn">Unity</span> が出て、切り替えられます。Unity 版だけでできるのは、次の事です。武器・装備の 3D にはありません。</p>
+    <ul>
+      <li>録画と再生</li>
+      <li>装甲を着た人形と、後ろから追うカメラ（<kbd>V</kbd>）</li>
+      <li>銃を持つ（<kbd>1</kbd> で CQ7、<kbd>2</kbd> で A03、<kbd>R</kbd> でリロード、<kbd>R</kbd> の長押しでしまう）</li>
+      <li>コメント（<kbd>Enter</kbd>）と、近づくと開く扉</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

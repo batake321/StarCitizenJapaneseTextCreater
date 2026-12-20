@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船舶管理 — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="持っている船の登録、My Hangar 同期、アップグレード (CCU) と melt の試算、船の装備と部品、電力のピップの割り振りの使い方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#ships">1. 船を登録する</a>
+      <a href="#hangar">2. RSI のアカウントから読む（My Hangar 同期）</a>
+      <a href="#owned">3. 所持船</a>
+      <a href="#upgrade">4. アップグレード管理 — CCU と melt を試す</a>
+      <a href="#loadout">5. 装備 — 部品と船の装備</a>
+      <a href="#power">6. 電力管理 — ピップの割り振りを試す</a>
+      <a href="#details">7. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html" class="here" aria-current="page">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>船舶管理</h1>
+      <p class="lead">持っている船・アップグレードの権利・部品を登録して、装備や電力の割り振りを試します。RSI のアカウントから、まとめて読み込むこともできます。</p>
+      <div class="pills">
+        <span class="pill">［船舶管理］タブ</span>
+        <span class="pill">［所持船］</span>
+        <span class="pill">［アップグレード管理］</span>
+        <span class="pill">［装備］</span>
+        <span class="pill">［電力管理］</span>
+      </div>
+    </div>
+
+    <h2 id="ships"><span class="num">1</span>船を登録する</h2>
+    <p><span class="tab">船舶管理</span> タブの中に、<span class="tab">所持船</span>・<span class="tab">アップグレード管理</span>・<span class="tab">装備</span>・<span class="tab">電力管理</span> の 4 つのタブがあります。登録の仕方は 2 つです。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>登録の仕方</th><th>向いている船</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#hangar">RSI のアカウントから読む</a></td><td>pledge で買った船を、まとめて入れるとき</td></tr>
+        <tr><td><a href="#owned">手で入れる</a></td><td>ゲームの中で買った船、契約やレンタルの船</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>ゲームの中で買った船と、呼び出した船は、<a href="gamelog.html#gamelog-own">ゲームログ</a>から自動で入ります。</p>
+
+    <h2 id="hangar"><span class="num">2</span>RSI のアカウントから読む（My Hangar 同期）</h2>
+    <ol class="steps">
+      <li><span class="tab">所持船</span> の <span class="btn">My Hangar と同期</span> を押します。</li>
+      <li>開いた窓に RSI のページが出るので、<b>自分でログイン</b>します。</li>
+      <li><span class="btn">同期開始</span> を押します。pledge・船・保険・アップグレードの権利 (CCU) を読み取ります。</li>
+      <li><span class="tab">所持船</span> の <span class="btn">同期した船を所持船に反映</span> を押します。手で入れた船は、そのまま残ります。</li>
+    </ol>
+    <figure class="scroll-x">
+      <img class="diagram" src="img/flow-hangar.svg" alt="My Hangar 同期の流れ図。同期を開始すると内蔵ブラウザが開き、自分でログインすると、pledge・船・保険・CCU を読み取って所持船タブとアップグレード管理タブに反映される。" loading="lazy" width="900" height="380">
+      <figcaption>My Hangar 同期の流れ</figcaption>
+    </figure>
+    <p>次からのログインを省くには、<span class="btn">ログイン状態を保持する</span> にチェックを入れます。</p>
+    <div class="note">
+      <p><b>アプリは ID とパスワードを扱いません。</b> 出ているページを読むだけで、ページのボタンを押したり送ったりはしません。<span class="btn">ログイン状態を保持する</span> の情報は、この PC のあなたの Windows のアカウントだけが開ける形で暗号化して残します。</p>
+    </div>
+
+    <h2 id="owned"><span class="num">3</span>所持船</h2>
+    <figure>
+      <img src="img/ships-owned.png" alt="船舶管理の所持船タブ。所持している船の表（船名・メーカー・積載 (SCU)・メモ・ローナー・保有数・由来・Upgradable・販売 の列）。下に「船を追加」の欄と、My Hangar と同期・同期した船を所持船に反映・選択を更新・選択を削除・ワイプ のボタン。" loading="lazy" width="1275" height="1144">
+      <figcaption><span class="tab">所持船</span>（表は右に続きます）</figcaption>
+    </figure>
+
+    <h3 id="owned-add">手で入れる</h3>
+    <ol class="steps">
+      <li><b>船を追加</b> の <b>検索:</b> に船の名前を入れて <span class="btn">検索</span> を押します。</li>
+      <li><b>候補:</b> から選びます。船名・メーカー・SCU が入ります。</li>
+      <li>ゲームの中で aUEC で買った船は、<span class="btn">ゲーム内購入 (aUEC)</span> にチェックを入れます。</li>
+      <li>契約の報酬やレンタルなど、いつか無くなる船は <b>期限:</b> を入れます。<code>2026/10/18 22:24</code> か <code>10/18 22:24</code> の形です。</li>
+      <li><span class="btn">追加</span> を押します。</li>
+    </ol>
+
+    <h3 id="owned-use">見る・直す</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td><b>直す</b></td><td>船名のほかの列をダブルクリックすると、下の欄に入ります。直して <span class="btn">選択を更新</span> を押します</td></tr>
+        <tr><td><b>消す</b></td><td>行を選んで <span class="btn">選択を削除</span> を押します</td></tr>
+        <tr><td><b>船を詳しく見る</b></td><td><b>船名</b> をダブルクリックします。<span class="tab">詳細</span> タブに出ます</td></tr>
+        <tr><td><b>アップグレード・装備を見る</b></td><td>行の <span class="btn">アップグレード</span> / <span class="btn">装備</span> を押します</td></tr>
+        <tr><td><b>代わりに借りられる船を見る</b></td><td><b>ローナー</b> の列を見ます</td></tr>
+        <tr><td><b>3D の塗装を選ぶ</b></td><td><b>塗装</b> の列で選びます。すぐ保存し、次にその船の <a href="ship3d.html#ship-paint">3D</a> を開いたときの塗装になります。<b>★</b> は持っている塗装です</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure class="scroll-x">
+      <img class="diagram" src="img/v263-hangar-paint.svg" alt="上: 所持船の表の 塗装 の列で、Gladius の行の候補が開き、標準と、★ の付いた持っている塗装、ほかの塗装が並ぶ。下: 装備の 現在の装備 の表のいちばん下に 種別 塗装 の行。" loading="lazy" width="900" height="560">
+      <figcaption>① <span class="tab">所持船</span> の塗装の列、② 候補、③ <span class="tab">装備</span> の塗装の行、④ その候補（説明の図です）</figcaption>
+    </figure>
+
+    <h3 id="owned-wipe">ワイプの後に、まとめて消す</h3>
+    <ol class="steps">
+      <li><span class="btn">ワイプ</span> を押します。ゲームの中で買った船と、契約（Wikelo など）の船が並び、全部にチェックが入っています。</li>
+      <li>残る船のチェックを外します。pledge の船や手で入れた船も消したいときは、<span class="btn">すべての船を表示</span> にチェックを入れて選びます。</li>
+      <li><span class="btn">選択した船を削除</span> を押します。</li>
+    </ol>
+
+    <h2 id="upgrade"><span class="num">4</span>アップグレード管理 — CCU と melt を試す</h2>
+    <p>持っている船と、アップグレードの権利 (CCU) を並べて試します。<b>手元の試算だけで、RSI の側では何も起きません。</b> 先に <a href="#hangar">My Hangar 同期</a> をしておきます。</p>
+    <figure>
+      <img src="img/ships-upgrade.png" alt="船舶管理のアップグレード管理タブ。上に My Hangar と同期・再読み込み・シミュレーションをリセット・ストア情報を更新・装備データを再抽出 のボタン。「保有船のアップグレード」の表。その下に「販売中の船 (RSI ストア)」の表。いちばん下に、閉じた「プランナー / melt シミュレーション」。" loading="lazy" width="1275" height="1144">
+      <figcaption><span class="tab">アップグレード管理</span></figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td><b>権利を当ててみる</b></td><td>権利の <span class="btn">Upgrade</span> を押します。続けて当てられます。<span class="btn">Undo</span> で 1 つ戻り、<span class="btn">シミュレーションをリセット</span> で全部戻ります</td></tr>
+        <tr><td><b>pledge を売ったときを見る (melt)</b></td><td><span class="btn">Sell</span> を押します。入る Store Credit、無くなる船、<b>LTI 喪失警告</b>、Buy Back の残りが出ます</td></tr>
+        <tr><td><b>今売っている船を見る</b></td><td><b>販売中の船 (RSI ストア)</b> の表を見ます。<span class="btn">Warbond のみ</span> で絞れます。<b>船/商品</b> をダブルクリックすると <span class="tab">詳細</span> タブに出ます。古ければ <span class="btn">ストア情報を更新</span> を押します</td></tr>
+        <tr><td><b>どう組み合わせるか考える</b></td><td><b>プランナー / melt シミュレーション</b> を開き、船ごとに「要る / 要らない / 保留」を付けて <span class="btn">提案を計算</span> を押します。目標の価格から逆に出すこともできます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>権利の色</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>緑</td><td>今使える</td></tr>
+        <tr><td>紫</td><td>この試算で当てている</td></tr>
+        <tr><td>灰</td><td>使えない（元の船が無い、または売る予定にした）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="loadout"><span class="num">5</span>装備 — 部品と船の装備</h2>
+    <figure>
+      <img src="img/ships-loadout.png" alt="船舶管理の装備タブ。「所持コンポーネント」の表（種別・名称・Size・Class・性能・品質・数量・使用可・メモ・追加日 の列）。その下に 種別:・検索:・候補:・数量:・使用可・メモ:・追加、選択を削除・品質を入力。「現在の装備」に 船: の選択・全てデフォルトに戻す と、種別・搭載枠・デフォルト・現在・装備を設定 などの列の表。" loading="lazy" width="1275" height="1144">
+      <figcaption><span class="tab">装備</span>（船を選ぶ前）</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>持っている部品を入れる</b>: <b>所持コンポーネント</b> の下で、<b>種別:</b> と <b>検索:</b> から候補を選び、<b>数量:</b> を入れて <span class="btn">追加</span> を押します。</li>
+      <li><b>船の装備を決める</b>: <b>現在の装備</b> の <b>船:</b> で船を選び、枠ごとに <b>装備を設定</b> で部品を選びます。すぐ保存されます。</li>
+    </ol>
+    <ul>
+      <li>灰色の文字は初めの装備、青い太字は自分で決めた装備です。<span class="btn">全てデフォルトに戻す</span> で全部戻せます。</li>
+      <li><b>どこで買えるか</b>は、部品の名前にマウスを載せると出ます（<a href="https://uexcorp.space/" rel="noreferrer">UEX</a> の場所と価格）。</li>
+      <li>部品の名前をダブルクリックすると、<span class="tab">詳細</span> タブに出ます。</li>
+      <li>表のいちばん下の <b>塗装</b> は、3D で見るときの塗装です。<span class="tab">所持船</span> の塗装の列と同じ物です。</li>
+    </ul>
+    <p>初めて使うときと、初めの装備が古いと感じたときは、<span class="tab">アップグレード管理</span> の <span class="btn">装備データを再抽出</span> を押します。数分かかります。</p>
+
+    <h3 id="loadout-quality">自作した部品の品質を入れる</h3>
+    <p>自分で作った部品は、材料の品質で性能が変わります。入れた品質は <a href="#power">電力管理</a> の計算に使います。</p>
+    <ol class="steps">
+      <li><b>所持コンポーネント</b> で部品の行を選び、<span class="btn">品質を入力</span> を押します。</li>
+      <li>材料の枠ごとに、品質（0〜1000）を入れます。全部同じなら、<b>全部の枠に同じ品質:</b> に入れて <span class="btn">当てる</span> を押します。</li>
+      <li>数量が 2 以上なら、<b>品質を入れる数:</b> を決めます。一部だけなら、その数だけ別の行に分かれます。</li>
+      <li><span class="btn">OK</span> を押します。</li>
+    </ol>
+    <p><b>品質</b> の列には、全部同じなら <code>Q950</code>、枠ごとに違えば <code>Q 枠ごと</code> と出ます。消すときは <span class="btn">品質なしにする</span> を押します。</p>
+
+    <h2 id="power"><span class="num">6</span>電力管理 — ピップの割り振りを試す</h2>
+    <p>部品に電力のピップを割り振ったときの、出力の残り・冷却・シールド・武器の DPS を見ます。<b>ここで変えた物は保存しません。</b></p>
+    <figure>
+      <img src="img/ships-power.png" alt="船舶管理の電力管理タブ。上に 所持船・全船 の選択と船の選択、部品の候補、全部最小・全部最大・読み直す。要約に 出力・割り当て済み・残り、冷却剤生成量、シールド、武器の DPS。部品の表と武器の表。" loading="lazy" width="1275" height="1144">
+      <figcaption><span class="tab">電力管理</span>（Apollo Triage の例）</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="btn">所持船</span> か <span class="btn">全船</span> を選び、船を選びます。</li>
+      <li><b>割り当て</b> の欄の <span class="btn">−</span> <span class="btn">＋</span> で、部品ごとのピップを変えます。量子ドライブなどは <b>オン</b> のチェックで入り切りします。</li>
+      <li>上の要約と、下の表を見ます。ピップが足りないと、赤い字で <b>不足</b> と出ます。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>したい事</th><th>やり方</th></tr></thead>
+      <tbody>
+        <tr><td><b>部品を替えて試す</b></td><td><b>部品</b> の欄で選びます。<b>部品の候補:</b> を <span class="btn">全部品</span> にすると、持っていない部品も試せます</td></tr>
+        <tr><td><b>全部の割り振りを一度に変える</b></td><td><span class="btn">全部最小</span> / <span class="btn">全部最大</span> を押します</td></tr>
+        <tr><td><b>初めに戻す</b></td><td><span class="btn">読み直す</span> を押します</td></tr>
+        <tr><td><b>品質を試す</b></td><td><b>部品の候補:</b> が <span class="btn">全部品</span> のとき、品質で変わる部品に <span class="btn">入力</span> が出ます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>船の武器は、全部で 1 つの <b>武器のプール</b> のピップを分け合います。0 ピップでは撃てません。</p>
+
+    <h2 id="details"><span class="num">7</span>細かい決まり</h2>
+
+    <h3 id="details-owned">所持船</h3>
+    <ul>
+      <li>船名は 3 文字以上入れると候補が出ます。メーカーは船名から自動で入ります。</li>
+      <li>期限を過ぎた船は、薄い字になります。自動では消えません。</li>
+      <li>船名のほかの列をダブルクリックすると、<span class="tab">装備</span> の <b>現在の装備</b> もその船に替わります。</li>
+      <li>船のデータが 1 つに決まらないときは、<span class="tab">詳細</span> に船の名前を入れて検索した形で開きます。</li>
+      <li>ローナーは <a href="https://uexcorp.space/" rel="noreferrer">UEX</a> のデータです。</li>
+    </ul>
+
+    <h3 id="details-loadout">装備</h3>
+    <ul>
+      <li>部品の購入先は、アプリの起動後に取り込みます。取れるまでは <b>取得中…</b>、売っている所が無ければ <b>購入先の登録がありません</b> と出ます。</li>
+      <li>「読み込み中...」の間は、表を押せません。データベースが使用中なら、空くのを待って自動で読み直します。</li>
+      <li>別の所で行が変わっていて、数量・使用可・品質の変更が入らなかったときは、状態の欄に訳が出て、表を読み直します。</li>
+      <li>同じ部品・同じ使用可・同じ品質の行は 1 行にまとまります。数量は足し、メモは <code> / </code> でつなぎます。品質が違えば別の行です。</li>
+      <li><span class="btn">品質を入力</span> を押せるのは、品質で性能が変わる部品だけです。<a href="ore.html#blueprint">BP</a> のデータが要ります。</li>
+      <li>1 枠でも品質を入れると、空の枠は品質 500 で計算します。全部空なら、品質なしです。</li>
+      <li><b>性能</b> の列は部品の元の値です。品質では変わりません。</li>
+    </ul>
+
+    <h3 id="details-power">電力管理の表</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>要約</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>出力 (パワーピップ)</b></td><td>パワープラントの出力の合計</td></tr>
+        <tr><td><b>割り当て済み</b></td><td>部品と武器のプールに割り振ったピップの合計</td></tr>
+        <tr><td><b>残り</b> / <b>不足</b></td><td>出力 − 割り当て済み</td></tr>
+        <tr><td><b>冷却剤生成量</b></td><td>クーラーの合計（毎秒）</td></tr>
+        <tr><td><b>シールド</b></td><td>最大シールド強度・シールド再生量の合計と、再生が始まるまでの待ち（被弾後 / ダウン後）</td></tr>
+        <tr><td><b>武器</b></td><td>バースト DPS とサステイン DPS の合計</td></tr>
+        <tr><td><b>量子ドライブの電力使用量</b></td><td>単位が違うので、出力の計算には入れません</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>武器の表の列</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>種別</b></td><td>武器の種別と、計算のしかた（<b>(武器再生)</b> / <b>(弾薬)</b> / <b>(ビーム)</b>）</td></tr>
+        <tr><td><b>1発のダメージ</b> / <b>連射速度 (発/分)</b></td><td>1 発のダメージ（品質を含む）と連射の速さ</td></tr>
+        <tr><td><b>バースト DPS</b></td><td>撃ち続けている間の毎秒のダメージ</td></tr>
+        <tr><td><b>弾薬容量</b> / <b>武器再生 /秒</b></td><td>エネルギー武器の弾の数と回復の速さ。実弾は弾倉の数</td></tr>
+        <tr><td><b>待ち (秒)</b> / <b>1 周 (秒)</b></td><td>撃ち切って回復するまで、または過熱して冷えるまでの 1 周</td></tr>
+        <tr><td><b>サステイン DPS</b></td><td>1 周をならした毎秒のダメージ</td></tr>
+        <tr><td><b>撃ち切るまで (秒)</b></td><td>弾が無くなるまでの時間</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>部品の表の <b>段階</b> は、ピップの段（<code>L</code> = 低、<code>H</code> = 高）と、その段の倍率です。</li>
+      <li><span class="btn">所持船</span> の初めの部品は <span class="tab">装備</span> の現在の装備、<span class="btn">全船</span> は初めの装備です。</li>
+      <li>所持コンポーネントの部品は、<span class="tab">装備</span> で入れた品質で計算します。品質の違う同じ部品が 2 行以上あれば、品質なしで計算し、<b>注</b> に出します。</li>
+      <li><span class="tab">装備</span> を変えてこのタブに戻ると読み直します。選んでいた部品・割り振り・オンとオフは、できるだけ残ります。</li>
+    </ul>
+
+    <h3 id="details-power-estimate">(推定) の付いた値</h3>
+    <p>ゲームのデータから計算した値です。ゲームの画面とは確かめていません。</p>
+    <ul>
+      <li>ピップの段の倍率を掛けた、冷却剤生成量・シールド再生量・生命維持の生成量。</li>
+      <li>エネルギー武器の、プールのピップの割合に合わせて減らした弾薬容量・武器再生・サステイン DPS など。</li>
+      <li>実弾とビームの武器は、ピップが足りなくても 100% で計算します。割合で変わるかは、データに無いためです。</li>
+      <li>実弾の、過熱の待ちを入れたサステイン DPS・1 周・撃ち切るまでの時間。</li>
+      <li>品質で変わった、パワープラントの出力・クーラーの冷却剤生成量・シールドの最大強度・武器の 1 発のダメージ。</li>
+      <li>シールドが電力を受けられる数の上限。超えた分は「電力を受けられない」と出ます。</li>
+    </ul>
+    <p>スラスターの電力と冷却剤の使用量は、データが無いので出ません。</p>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>

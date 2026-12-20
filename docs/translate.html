@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲームを日本語にする — StarCitizenMultiTool マニュアル</title>
+<meta name="description" content="Star Citizen を日本語にする手順。日本語にする範囲、名前に付ける印、パッチの後の戻し方、AI 翻訳、翻訳エディタ、用語集の使い方。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">StarCitizen<br>MultiTool
+      <span>使い方マニュアル</span>
+    </a>
+    <input type="checkbox" id="navtoggle" class="side-toggle">
+    <label for="navtoggle" class="side-toggle-label">目次を開く</label>
+
+    <nav>
+      <div class="grp">このページ</div>
+      <a href="#translate">1. 日本語にする</a>
+      <a href="#translate-scope">2. 日本語にする範囲を選ぶ</a>
+      <a href="#marks">3. 名前に付ける印</a>
+      <a href="#translate-newdb">4. 新しい翻訳データベースが出たら</a>
+      <a href="#ai-translate">5. AI 翻訳</a>
+      <a href="#editor">6. 翻訳エディタ — 訳を探して直す</a>
+      <a href="#glossary">7. 用語集 — 訳し方をそろえる</a>
+      <a href="#loadingscreen">8. 読み込み画面の日本語</a>
+      <a href="#items">9. ［ゲーム内データ］タブの全部の項目</a>
+      <a href="#details">10. 細かい決まり</a>
+      <div class="grp">はじめに</div>
+      <a href="index.html">マニュアルの入口</a>
+      <div class="grp">日本語化</div>
+      <a href="translate.html" class="here" aria-current="page">ゲームを日本語にする</a>
+      <div class="grp">遊びながら使う</div>
+      <a href="instruments.html">計器とテレメトリ</a>
+      <a href="race.html">レースの共有</a>
+      <a href="voice.html">音と読み上げ</a>
+      <a href="gamelog.html">ゲームログ</a>
+      <a href="map.html">マップ</a>
+      <div class="grp">調べる・記録する</div>
+      <a href="trade.html">交易（コモディティ）</a>
+      <a href="mission.html">契約</a>
+      <a href="ore.html">鉱石と BP</a>
+      <a href="ships.html">船舶管理</a>
+      <a href="gear.html">武器・装備を比べる</a>
+      <a href="detail.html">詳細</a>
+      <a href="ship3d.html">船の 3D</a>
+      <a href="station3d.html">ステーションの 3D</a>
+      <div class="grp">AI</div>
+      <a href="chat.html">AI の設定とチャット</a>
+      <a href="webchat.html">スマホ・ブラウザのチャット</a>
+      <div class="grp">保存・設定</div>
+      <a href="keybind.html">プロファイルとキーバインド</a>
+      <a href="character.html">キャラクター</a>
+      <a href="settings.html">設定・更新・データの保存先</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <h1>ゲームを日本語にする</h1>
+      <p class="lead">翻訳済みのデータがアプリに入っています。ボタンを押して、ゲームに書き出すだけです。訳を自分で直したり、AI に訳させたりもできます。</p>
+      <div class="pills">
+        <span class="pill">［ゲーム内データ］タブ</span>
+        <span class="pill">［翻訳エディタ］タブ</span>
+        <span class="pill">［用語集］タブ</span>
+      </div>
+    </div>
+
+    <h2 id="translate"><span class="num">1</span>日本語にする</h2>
+    <ol class="steps">
+      <li><span class="tab">ゲーム内データ</span> タブを開きます。LIVE・PTU などのチャンネルごとに欄が並びます。</li>
+      <li>遊ぶチャンネルの欄の「ゲームへの反映」で <span class="btn">反映する</span> を押します。</li>
+      <li>「日本語化の適応範囲」の窓で、<b>全て翻訳</b> か <b>一部翻訳</b> を選んで <span class="btn">次へ</span> を押します（→ <a href="#translate-scope">範囲を選ぶ</a>）。</li>
+      <li>「日本語化」の窓で、名前に付ける印を選びます（→ <a href="#marks">名前に付ける印</a>）。</li>
+      <li><span class="btn">実行</span> を押すと、ゲームに書き出します。ゲームを起動すると日本語になっています。</li>
+    </ol>
+
+    <h3 id="when">こんなとき</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>こんなとき</th><th>押すボタン</th></tr></thead>
+      <tbody>
+        <tr><td>初めて日本語にする</td><td>「ゲームへの反映」の <span class="btn">反映する</span> だけ</td></tr>
+        <tr><td>アプリを新しい版に入れ替えた</td><td>「ゲームへの反映」の <span class="btn">反映する</span> だけ</td></tr>
+        <tr><td>ゲームにパッチが来て英語に戻った</td><td>「訳の読み取り」の <span class="btn">読み取る</span> → <span class="btn">反映する</span>。まとめて行うなら <span class="btn">全部一度にやる</span></td></tr>
+        <tr><td>パッチで増えた英語を自分で訳したい</td><td><span class="btn">読み取る</span> → 「AI 翻訳」の <span class="btn">翻訳する</span> → <span class="btn">反映する</span>（→ <a href="#ai-translate">AI 翻訳</a>）</td></tr>
+        <tr><td>訳の言い回しを変えたい</td><td><a href="#editor">翻訳エディタ</a>で直す → <span class="btn">反映する</span></td></tr>
+        <tr><td>新しい翻訳データベースが出た</td><td><a href="#translate-newdb">更新の知らせか、手で取り込む</a> → <span class="btn">反映する</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="translate-scope"><span class="num">2</span>日本語にする範囲を選ぶ</h2>
+    <p>品の名前と地名は英語のまま、説明や契約の文は日本語、のように選べます。</p>
+    <figure>
+      <img src="img/scope-dialog-num.png" alt="「日本語化の適応範囲」の窓。全て翻訳 と 一部翻訳（選んでいる）。下に、品の名前 から その他 までの 14 個のチェック。いちばん下に 次へ と キャンセル。番号 ①〜③ を重ねてある。" loading="lazy" width="381" height="542">
+      <figcaption>「日本語化の適応範囲」の窓（<b>一部翻訳</b> を選び、チェックをいくつか外した例）</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>番号</th><th>ところ</th><th>すること</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td><b>全て翻訳</b> / <b>一部翻訳</b></td><td><b>全て翻訳</b> は全部を日本語にします（初めはこちら）。<b>一部翻訳</b> にすると、下のチェックで種類を選べます</td></tr>
+        <tr><td>②</td><td>種類のチェック（14 個）</td><td>チェックを付けた種類を日本語にします。外した種類は英語のままです。初めは全部に付いています</td></tr>
+        <tr><td>③</td><td><span class="btn">次へ</span></td><td>名前に付ける印の窓へ進みます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>種類は、<b>品の名前</b>・<b>品の説明</b>・<b>コモディティの名前</b>・<b>コモディティの説明</b>・<b>船の説明</b>・<b>契約名</b>・<b>契約の説明</b>・<b>地名</b>・<b>契約の中の場所・品</b>・<b>人名・肩書き</b>・<b>台詞・字幕</b>・<b>画面の文字</b>・<b>派閥名</b>・<b>その他</b> です。</li>
+      <li>窓の下の <b>トラクタービームの状態の表示を英語のままにする</b> にチェックを入れると、トラクタービームで物を取ったときの状態と注意の表示（取り付け有効 など）だけを英語で残します。<b>全て翻訳</b> でも <b>一部翻訳</b> でも効きます。初めは外れています。</li>
+      <li>選んだ範囲は、次も同じ状態で開きます。</li>
+    </ul>
+
+    <h2 id="marks"><span class="num">3</span>名前に付ける印</h2>
+    <p>「日本語化」の窓で選びます。名前を英語のままにしても付きます。外して <span class="btn">実行</span> すると消えます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>オプション</th><th>ゲームでの見え方</th><th>初め</th></tr></thead>
+      <tbody>
+        <tr><td><b>装備名の後ろに分類を付ける</b></td><td>Bracer [軍1C]</td><td>入</td></tr>
+        <tr><td><b>契約名に派閥と貢献度を付ける</b></td><td>トラッカーライセンス認定資格 [バウンティーハンターズ・ギルド +50]</td><td>切</td></tr>
+        <tr><td><b>契約名に設計図を付ける</b></td><td>Orison救援：小規模製造依頼 [BP]</td><td>入</td></tr>
+        <tr><td><b>契約名に原文（英語）を付ける</b></td><td>サルベージ依頼：小型 Salvage Job: Small</td><td>付けない</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="marks-class">装備名の分類の読み方</h3>
+    <p><b>[軍1C]</b> は「Military のサイズ 1、グレード C」です。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>漢字</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><b>軍</b></td><td>Military</td></tr>
+        <tr><td><b>産</b></td><td>Industrial</td></tr>
+        <tr><td><b>市</b></td><td>Civilian</td></tr>
+        <tr><td><b>隠</b></td><td>Stealth</td></tr>
+        <tr><td><b>競</b></td><td>Competition</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>付くのは、パワープラント・シールド・クーラー・量子ドライブ・レーダーなど、ゲームの説明に分類がある装備です。船の武器と個人装備には付きません。</p>
+
+    <h3 id="marks-faction">契約名の派閥と貢献度</h3>
+    <p>その契約でどの派閥の評価がいくつ上がるか、受ける前に分かります。同じ名前の契約がいくつもあるときは <b>[+50/100/200]</b> のように値を並べます。派閥も分かれるときは、値だけを出します。</p>
+
+    <h3 id="marks-bp">契約名の設計図</h3>
+    <p>設計図（ブループリント）がもらえる契約の名前の後ろに <b>[BP]</b> が付きます。</p>
+
+    <h3 id="marks-original">契約名の原文（英語）</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>選び方</th><th>ゲームでの見え方</th></tr></thead>
+      <tbody>
+        <tr><td><b>付けない</b>（初め）</td><td>サルベージ依頼：小型</td></tr>
+        <tr><td><b>同じ行の後ろに</b></td><td>訳の後ろに、原文を色付きで付けます</td></tr>
+        <tr><td><b>下の行に（改行）</b></td><td>訳の下の行に、原文を色付きで付けます</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="translate-newdb"><span class="num">4</span>新しい翻訳データベースが出たら</h2>
+    <p>新しいパッチに合わせた翻訳データベースが公開されたら、それを入れるだけで日本語が新しくなります。自分で AI 翻訳をする必要はありません。</p>
+
+    <h3 id="newdb-auto">自動更新で受け取る</h3>
+    <ol class="steps">
+      <li>「データベースの更新があります」の窓が出たら、<span class="btn">終了して更新</span> を押します。アプリが閉じ、入れ替えて、起動し直します。</li>
+      <li><span class="tab">ゲーム内データ</span> タブの「ゲームへの反映」で <span class="btn">反映する</span> → <span class="btn">次へ</span> → <span class="btn">実行</span> を押します。</li>
+    </ol>
+
+    <h3 id="newdb-manual">手で取り込む</h3>
+    <ol class="steps">
+      <li>公開されている翻訳データベースの zip をダウンロードします。展開はしません。</li>
+      <li><span class="tab">設定</span> タブの「データベース」の <span class="btn">インポート (復元)</span> を押し、その zip を選びます。</li>
+      <li>「インポート選択」の窓で <b>翻訳データ</b> にチェックを入れ、<span class="btn">インポート</span> を押します。初めは、どれにもチェックが入っていません。</li>
+      <li><span class="tab">ゲーム内データ</span> タブの「ゲームへの反映」で <span class="btn">反映する</span> → <span class="btn">次へ</span> → <span class="btn">実行</span> を押します。</li>
+    </ol>
+    <div class="note">
+      <p>今公開している zip（<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip">sc_japanese_backup.zip</a>）は Patch 4.10.2 の物です。アプリに初めから入っているデータは 5.0 の物なので、今は取り込む必要はありません。</p>
+    </div>
+
+    <h3 id="newdb-keep">残る物と、替わる物</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>残る物</th><th>替わる物</th></tr></thead>
+      <tbody>
+        <tr><td>手で直した訳・CSV で入れた訳・用語集の一括置換で入った訳・用語集・チャットの記憶</td><td>自分で AI 翻訳した行、<span class="btn">全て原文</span> にした行、公式の日本語の行</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>手で取り込むときに <b>用語集</b> にもチェックを入れると、zip にだけある用語を足します。</p>
+
+    <h2 id="ai-translate"><span class="num">5</span>AI 翻訳</h2>
+    <p><b>ふだんは使いません。</b> パッチで増えた英語を、アプリの新しい翻訳データを待たずに自分で訳したいときに使います。</p>
+    <ol class="steps">
+      <li><span class="btn">AI 設定</span> で、使う AI を登録して、翻訳に使う物にチェックを入れます（→ <a href="chat.html#ai">AI の設定</a>）。</li>
+      <li><span class="tab">ゲーム内データ</span> タブの、そのチャンネルの欄で「訳の読み取り」の <span class="btn">読み取る</span> を押します。</li>
+      <li>「AI 翻訳」の <span class="btn">翻訳する</span> を押します。横の「未翻訳 N 件」が、AI に送る行の数です。</li>
+      <li>終わったら「ゲームへの反映」の <span class="btn">反映する</span> を押します。</li>
+    </ol>
+
+    <h2 id="editor"><span class="num">6</span>翻訳エディタ — 訳を探して直す</h2>
+    <figure>
+      <img src="img/TransEditor.png" alt="翻訳エディタの画面。検索欄と絞り込みのコンボボックス、Key / English / Japanese の一覧表。" loading="lazy" width="1086" height="743">
+      <figcaption><span class="tab">翻訳エディタ</span> タブ</figcaption>
+    </figure>
+
+    <h3 id="editor-fix">直す</h3>
+    <ol class="steps">
+      <li>検索欄に語を入れて <span class="btn">検索</span> を押します。</li>
+      <li>直したい行の <b>Japanese</b> の欄を書き換えて、<kbd>Enter</kbd> を押します。</li>
+      <li>ゲームに出すには、<span class="tab">ゲーム内データ</span> タブの「ゲームへの反映」で <span class="btn">反映する</span> を押します。</li>
+    </ol>
+    <p>直した訳は、後の AI 翻訳でも、翻訳データベースが新しくなっても残ります。</p>
+
+    <h3 id="editor-search">探す</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ところ</th><th>すること</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">部分一致</span></td><td>初めは入っています。外すと、全く同じ物だけを探します</td></tr>
+        <tr><td>1 つ目の欄</td><td>探す所を <b>全フィールド / Key / English / Japanese</b> から選びます</td></tr>
+        <tr><td>2 つ目の欄</td><td>訳の出どころで絞ります（下の表）</td></tr>
+        <tr><td>3 つ目の欄</td><td>どの AI が訳したかで絞ります</td></tr>
+        <tr><td><span class="btn">◀ 前</span> <span class="btn">次 ▶</span></td><td>ページを送ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>訳の出どころ</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><code>official</code></td><td>ゲームに入っている公式の日本語</td></tr>
+        <tr><td><code>ai</code></td><td>AI が訳した物</td></tr>
+        <tr><td><code>manual</code></td><td>手で直した物</td></tr>
+        <tr><td><code>csv</code></td><td>CSV から取り込んだ物</td></tr>
+        <tr><td><code>glossary</code></td><td>用語集の一括置換で入った物</td></tr>
+        <tr><td><code>original</code></td><td>英語のままにした物</td></tr>
+        <tr><td><code>untranslated</code></td><td>まだ訳していない物</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="editor-buttons">ほかのボタン</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btn">全て原文</span></td><td>選んだ行を、英語のまま出すようにします</td></tr>
+        <tr><td><span class="btn">選択した翻訳を削除 (再翻訳用)</span></td><td>選んだ行の訳を消して、未翻訳に戻します。次の AI 翻訳で訳し直します</td></tr>
+        <tr><td><span class="btn">全選択</span></td><td>表の行を全部選びます</td></tr>
+        <tr><td><span class="btn">CSV Export</span> / <span class="btn">CSV Import</span></td><td>表計算ソフトなどで、まとめて直すときに使います</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>計器のボタンの名前も、ここで変えられます（→ <a href="instruments.html#button-names">ボタンの名前を変える</a>）。</p>
+
+    <h2 id="glossary"><span class="num">7</span>用語集 — 訳し方をそろえる</h2>
+    <p>いつも同じ訳にしたい語を登録します。AI 翻訳は、登録した訳を使うようになります。</p>
+    <figure>
+      <img src="img/glossary-tab.png" alt="用語集タブの画面。チェックの列・English・Japanese の一覧。下に English: と Japanese: の入力欄、追加/更新・全選択・選択削除・一括置換 (翻訳済みテキストに適用)・CSV Export・CSV Import。" loading="lazy" width="1367" height="847">
+      <figcaption><span class="tab">用語集</span> タブ</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>English:</b> と <b>Japanese:</b> に語を入れて <span class="btn">追加/更新</span> を押します。</li>
+      <li>もう訳し終わっている文に残っている英語も置き換えるときは、<span class="btn">一括置換 (翻訳済みテキストに適用)</span> を押します。<b>手で直した行も置き換わり、元に戻せません。</b></li>
+      <li>ゲームに出すには、<span class="tab">ゲーム内データ</span> タブの「ゲームへの反映」で <span class="btn">反映する</span> を押します。</li>
+    </ol>
+    <ul>
+      <li>まとめて消すときは、<span class="btn">全選択</span> か行のチェックで選んで <span class="btn">選択削除</span> を押します。</li>
+      <li><span class="btn">CSV Export</span> / <span class="btn">CSV Import</span> で、用語集を持ち出し・持ち込みできます。</li>
+      <li>英語のままにしたい語は、用語集ではなく、翻訳エディタの <span class="btn">全て原文</span> を使います。</li>
+    </ul>
+
+    <h2 id="loadingscreen"><span class="num">8</span>読み込み画面の日本語</h2>
+    <p>読み込み画面が新聞（CROSSHAIR）の絵のとき、見出しと本文の日本語訳を、ゲームの画面の上に重ねて出します（タイトルは英語のままです）。押すボタンはありません。読み込みが終わると消えます。ゲームのファイルは変えません。</p>
+
+    <h2 id="items"><span class="num">9</span>［ゲーム内データ］タブの全部の項目</h2>
+    <p>チャンネルの欄には、8 つの項目が並びます。横に <b>取得済み</b>・<b>未取得</b>・<b>古い</b> などの状態が出ます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>項目</th><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td>訳の読み取り</td><td><span class="btn">読み取る</span></td><td>ゲームから英語と公式の日本語を読みます。パッチの後に押します</td></tr>
+        <tr><td>AI 翻訳</td><td><span class="btn">翻訳する</span></td><td>訳していない行を AI に訳させます</td></tr>
+        <tr><td>ゲームへの反映</td><td><span class="btn">反映する</span></td><td>日本語をゲームに書き出します</td></tr>
+        <tr><td>インデックス</td><td><span class="btn">構築する</span></td><td>船・武器・装備・契約・鉱石・BP などのデータをゲームから取り出します。ほかのタブと AI チャットが使います</td></tr>
+        <tr><td>ベクトル検索</td><td><span class="btn">構築する</span></td><td>AI チャットが、言葉の意味で探せるようにします。先に「インデックス」が要ります</td></tr>
+        <tr><td>Wiki 契約</td><td><span class="btn">取得する</span></td><td>Star Citizen Wiki から契約のデータを取ります。先に「インデックス」が要ります</td></tr>
+        <tr><td>船舶・車両の 3D</td><td><span class="btn">取り込む</span></td><td>船と車両の <a href="ship3d.html">3D</a> をまとめて取り込みます</td></tr>
+        <tr><td>マップ (区画の一覧)</td><td><span class="btn">取り込む</span></td><td><a href="station3d.html">ステーションの 3D</a> のデータを作り直します。ふだんは自動で作るので、押さなくても使えます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li><span class="btn">全部一度にやる</span> — その欄の、足りない物と古い物だけを、上から順に行います。反映は、前に選んだ範囲と印で行います。</li>
+      <li><span class="btn">全部のチャンネルを全部一度にやる</span> — 全部のチャンネルで、同じ事をします。</li>
+      <li>押した物は順番に動きます。待っている物は <span class="btn">取り消す</span>、作業中の読み取り・翻訳・反映は <span class="btn">中止</span> で止めます。</li>
+      <li>欄の下に、進み具合と処理の記録が出ます。全体の記録は <span class="tab">ログ</span> タブに出ます。</li>
+    </ul>
+
+    <h2 id="details"><span class="num">10</span>細かい決まり</h2>
+
+    <h3 id="channel-display">表示のチャンネル</h3>
+    <ul>
+      <li><span class="tab">詳細</span>・<span class="tab">マップ</span>・<span class="tab">契約</span>・3D などは、1 つのチャンネルのデータで出します。そのチャンネルの欄に「表示中」の印が付きます。</li>
+      <li>ゲームを起動すると、そのゲームのチャンネルに自動で切り替わります。ゲームが動いていない間は変わりません。アプリを起動したときは、起動中のゲーム → 最後に起動したチャンネル → LIVE の順に決めます。</li>
+      <li>欄のボタンは、その欄のチャンネルに効きます。押しても、表示のチャンネルは変わりません。</li>
+      <li>翻訳とゲームのデータは、チャンネルごとに持ちます。手で直した訳・用語集・記憶などは、どのチャンネルで変えても全部に入ります（→ <a href="settings.html#data">データの保存先</a>）。</li>
+      <li>チャンネルの名前の横の版の番号は、ゲームのフォルダの <code>build_manifest.id</code> と、RSI ランチャーのログ（<code>%APPDATA%\rsilauncher\logs</code>）から出します。</li>
+    </ul>
+
+    <h3 id="details-deploy">ゲームへの反映</h3>
+    <ul>
+      <li>書き出す所は、チャンネルのフォルダの <code>data\Localization\japanese_(japan)\global.ini</code> です。同じフォルダの <code>user.cfg</code> の <code>g_language</code> の行も書き換えます。フォルダの名前は、<span class="tab">設定</span> タブの <b>Output Language</b> で変えられます。</li>
+      <li>範囲と印は、<span class="btn">実行</span> を押したときに覚えます。2 つ目の窓で <span class="btn">キャンセル</span> したときは、範囲も変えません。</li>
+      <li>範囲で変わるのは、ゲームに書き出す文だけです。アプリの画面は変わりません。</li>
+      <li>契約名・契約の説明・地名・派閥名は「インデックス」のデータで見分けます。インデックスが無いときは <b>その他</b> に入り、契約名に原文も付きません。</li>
+      <li><code>/party</code>・<code>/addfriend</code> などのチャットのコマンドは、英語のまま書き出します。日本語にするとゲームで通らないためです。</li>
+      <li>分類の印 [軍1C] には色が付きません。契約名の印と原文には色が付きます。</li>
+      <li>契約名の原文は、英語のまま書き出す契約名と、原文にゲームが値を差し込む印（<code>~mission(…)</code> など）がある契約名には付けません。ほかの印と一緒のときは、訳・原文・印の順に並びます。</li>
+      <li>派閥と貢献度の印は、初めてのときにデータの取り込みで 30 秒ほどかかります。</li>
+    </ul>
+
+    <h3 id="glyphs">ゲームのフォントに無い字</h3>
+    <ul>
+      <li>ゲームの日本語フォントに無い字は、出せる字に置き換えて書き出します。µ→μ、·→・、ā→a、Ā→A、º→°、≥→≧、³→3、¦→|、繫→繋 です。</li>
+      <li>見えない空白と、訳に紛れ込んだアラビア文字・デーヴァナーガリー・ハングルは外します。文字化けの印（�）は「°C」「μSCU」に直し、ほかは外します。</li>
+      <li>パーティの名前は、英語の「Party」のままです。日本語にすると、チャットのチャンネル名などが文字化けするためです。</li>
+      <li>それでも □ になる漢字を出したいときは、<a href="settings.html#font-gfx">日本語フォント (gfx)</a> があります。</li>
+    </ul>
+
+    <h3 id="details-loading">読み込み画面の日本語</h3>
+    <ul>
+      <li>ゲームログで読み込み画面が出ている間だけ、1 秒ごとにゲームの窓の中を見て、新聞の絵かどうかを見分けます。</li>
+      <li>重ねる窓は、クリックを下のゲームへ通します。画面の撮影には写りません。</li>
+    </ul>
+
+    <h3 id="details-ai">AI 翻訳</h3>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>文の中の物</th><th>扱い</th></tr></thead>
+      <tbody>
+        <tr><td>地名・船名・武器・装備の名前</td><td>英語のままにします。名前だけの行は AI に送りません。手動・CSV・用語集・公式の訳は変えません</td></tr>
+        <tr><td>文の中の地名・船名・品名</td><td>記号に置き換えて AI に送り、返ってきた訳で英語の名前に戻します</td></tr>
+        <tr><td>人名・愛称</td><td>英語の綴りのままにします。見つけた人名は覚えておき、次からも同じに扱います</td></tr>
+        <tr><td>ゲームが値を差し込む印・改行・書式の記号・強調の印</td><td>欠けている訳や数の違う訳は保存しません。次の AI 翻訳で、また訳します</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="details-queue">順番待ち</h3>
+    <ul>
+      <li>同じチャンネルの処理と、同じ種類の処理は、1 つずつ動きます。ほかの処理と同時に始めるのは、CPU の使用率が 90% 未満で、空きメモリが 4 GB 以上のときだけです。待っている物には「待ち（理由）」と出ます。</li>
+      <li>「インデックス」は、英語の名前を「訳の読み取り」で取り出したファイルから引きます。先に <span class="btn">読み取る</span> を済ませます。</li>
+      <li>「インデックス」と「Wiki 契約」の間に出る <span class="btn">価格の取得を中止</span> で、価格の取得だけを止められます。</li>
+    </ul>
+
+    <footer>
+      <p>
+        <a href="index.html">マニュアルの入口</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater">GitHub リポジトリ</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases">ダウンロード</a> ・
+        <a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/issues">不具合の報告</a>
+      </p>
+      <p>Star Citizen® と Roberts Space Industries® は Cloud Imperium Rights LLC の登録商標です。本アプリは非公式のファンメイドツールであり、Cloud Imperium Games とは関係ありません。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { current = targets[i].id; break; }
+    }
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (map[current]) map[current].classList.add('on');
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+</body>
+</html>
