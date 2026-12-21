@@ -21,6 +21,7 @@
     <nav>
       <div class="grp">このページ</div>
       <a href="#settings">1. 設定タブの一覧</a>
+      <a href="#plugins" class="sub">プラグイン</a>
       <a href="#auto-update">2. アプリを更新する</a>
       <a href="#font-gfx">3. □ になる漢字を出す</a>
       <a href="#backup">4. バックアップと復元</a>
@@ -80,7 +81,8 @@
         <tr><td><b>基本設定</b></td><td><b>GamePath</b>（ゲームのフォルダ。LIVE・PTU の親）、<b>Working Directory</b>（データの保存先）、<b>Output Language</b>（書き出す言語のフォルダの名前。初めは <code>japanese_(japan)</code>）、<b>ダークモード</b></td></tr>
         <tr><td><b>Star Citizen API (チャット用)</b></td><td><b>SC API Key</b>（→ <a href="chat.html#chat">AI の設定とチャット</a>）</td></tr>
         <tr><td><b>UEX 価格送信 (Screen Capture)</b></td><td><b>UEX API Key</b>（→ <a href="trade.html#capture">価格キャプチャ</a>）</td></tr>
-        <tr><td><b>Web チャットサーバー</b></td><td>ポート、<span class="btn">サーバー起動</span>、<span class="btn">自動起動</span>、VOICEVOX の場所・話者・速度・読みの言いかえ（→ <a href="webchat.html">スマホ・ブラウザのチャット</a>）</td></tr>
+        <tr><td><b>Web チャットサーバー</b></td><td>ポート、<span class="btn">サーバー起動</span>、<span class="btn">自動起動</span>、VOICEVOX と AivisSpeech の場所、話者・速度・読みの言いかえ（→ <a href="webchat.html">スマホ・ブラウザのチャット</a>、<a href="voice.html#voice-aivis">AivisSpeech の声</a>）</td></tr>
+        <tr><td><b>プラグイン</b></td><td>入れたプラグインの一覧と、<span class="btn">起動</span> / <span class="btn">停止</span>（→ <a href="#plugins">プラグイン</a>）</td></tr>
         <tr><td><b>ゲームログの音</b></td><td>読み上げる場面・文・声、音のファイル、読み上げる先（→ <a href="voice.html">音と読み上げ</a>）</td></tr>
         <tr><td><b>AI バックエンド状態</b></td><td><span class="btn">AI 設定を開く</span>（→ <a href="chat.html#ai">AI の設定</a>）</td></tr>
         <tr><td><b>表示設定</b></td><td><b>契約詳細フォントサイズ</b>（初めは 14 pt）</td></tr>
@@ -91,6 +93,7 @@
         <tr><td><b>日本語フォント (gfx)</b></td><td><a href="#font-gfx">□ になる漢字を出す</a></td></tr>
         <tr><td><b>左右の反転 (Equalizer APO)</b></td><td><a href="#audio-swap">ヘッドセットの左右を入れ替える</a></td></tr>
         <tr><td><b>ゲームのテレメトリ (127.0.0.1:2942)</b></td><td><span class="btn">ON</span> / <span class="btn">OFF</span> と <span class="btn">カスタマイズ</span>（→ <a href="instruments.html#setup">計器とテレメトリ</a>）</td></tr>
+        <tr><td><b>乗船したときの共有</b></td><td><b>乗船したときの船舶データのやり取りを許可する</b>、今の様子、<span class="btn">申請する</span>（→ <a href="race.html#crew-boarding">乗船したときの共有</a>）</td></tr>
         <tr><td><b>コモディティのデータの共有</b></td><td>ゲームの売買の値段を持ち寄るかどうか（→ <a href="trade.html#commodity-share">売買の値段を持ち寄る</a>）。下の「共有のコード」には、コードが最初から入っています。<span class="btn">解除</span> で機能ごと止められます</td></tr>
         <tr><td><b>開放コード</b></td><td>コードを入れて <span class="btn">設定</span> を押すと、使える機能が増えます（→ <a href="station3d.html#station-unity">Unity 版</a>）</td></tr>
         <tr><td><b>自動更新</b></td><td><a href="#auto-update">自動更新</a>、<span class="btn">UnityViewer ダウンロード</span>、<span class="btn">FaceKit ダウンロード</span></td></tr>
@@ -100,6 +103,21 @@
 
     <h3 id="dark">画面を暗くする</h3>
     <p><b>基本設定</b> の <b>ダークモード</b> にチェックを入れます。すぐに変わり、保存されます。<span class="btn">設定を保存</span> は要りません。</p>
+
+    <h3 id="plugins">プラグイン</h3>
+    <p>アプリに機能を足す、別に配るプログラムです（v5.0.9）。プラグインは、アプリの Web チャットサーバーの口を使って動きます。この版には、プラグインそのものは入っていません。</p>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「プラグイン」の <span class="btn">フォルダを開く</span> を押します。プラグインの置き場所（<code>%LOCALAPPDATA%\StarCitizenJapaneseTextCreater\Plugins\</code>）が開きます（無ければ作ります）。</li>
+      <li>プラグインを、フォルダごとそこに入れます。</li>
+      <li><span class="btn">読み直す</span> を押すと、一覧に名前・版・作者・状態・説明が出ます。</li>
+      <li><span class="btn">起動</span> で動かし、<span class="btn">停止</span> で止めます。</li>
+    </ol>
+    <ul>
+      <li>状態は「動いています」「動いています (アプリの外で起動)」「止まっています」か、読めない訳です。</li>
+      <li><span class="btn">停止</span> で止められるのは、アプリが起動した物だけです。アプリを閉じると、アプリが起動したプラグインも止めます。</li>
+      <li>プラグインがアプリの機能を使うには、Web チャットサーバーを起動しておきます。</li>
+      <li>アプリでの動きは、まだ確かめていません（未試験）。</li>
+    </ul>
 
     <h2 id="auto-update"><span class="num">2</span>アプリを更新する</h2>
     <p>新しい版があると、起動して少し後か、毎日の決めた時刻に「アップデートがあります」の窓が出ます。</p>

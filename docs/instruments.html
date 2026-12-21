@@ -24,6 +24,7 @@
       <a href="#setup">2. 使えるようにする</a>
       <a href="#open">3. 計器を開く</a>
       <a href="#open-phone" class="sub">スマホで開く</a>
+      <a href="#share" class="sub">船舶データ共有</a>
       <a href="#panel">4. パネルを作る</a>
       <a href="#list">5. 計器の一覧</a>
       <a href="#lamps" class="sub">警告灯</a>
@@ -37,6 +38,7 @@
       <a href="#limits">11. 出せない物</a>
       <a href="#trouble">12. 困ったとき</a>
       <a href="#details">13. 細かい決まり</a>
+      <a href="#api" class="sub">計器の API</a>
       <div class="grp">はじめに</div>
       <a href="index.html">マニュアルの入口</a>
       <div class="grp">日本語化</div>
@@ -170,6 +172,25 @@
     <div class="note">
       <p><b>計器のページには合言葉がありません。</b>同じ Wi-Fi・LAN につないだ人は、誰でもページを開いて、操作のボタン（自爆などの危険な操作も）や AFK の <span class="btn">始める</span> を押せます。</p>
     </div>
+
+    <h3 id="share">船舶データ共有の窓</h3>
+    <p>計器の上の帯の <span class="btn">船舶データ共有</span> を押すと、窓が開きます（v5.0.9）。船の画面でも人物の画面でも出ます。<a href="race.html#crew">船の仲間との共有</a>と<a href="race.html#crew-boarding">乗船したときの共有</a>を、<span class="tab">レース</span> タブと同じように、パネルから使えます。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>窓の中の段</th><th>できる事</th></tr></thead>
+      <tbody>
+        <tr><td><b>乗船したときの共有</b></td><td>今の許可（設定で許可しています・一時的に許可しています・許可していません）を見る。<span class="btn">一時的に許可する</span> / <span class="btn">一時的な許可をやめる</span>（このアプリを起動している間だけ）。届いた申請に <span class="btn">許可する</span> / <span class="btn">断る</span></td></tr>
+        <tr><td><b>グループ</b></td><td>入っていないときは、<b>グループの名前</b> を入れて <span class="btn">グループを作る</span>（空なら名前の無いグループ）。入っているときは、メンバーの一覧と操縦中か、値の届く先。リーダーは、参加の要請に <span class="btn">許可</span> / <span class="btn">拒否</span>、<span class="btn">全員で共有</span> / <span class="btn">リーダーにだけ</span>、メンバーごとの <span class="btn">リーダーにする</span> / <span class="btn">外す</span>。リーダー以外は、<span class="btn">投票</span>・<span class="btn">自分に投票</span>・<span class="btn">投票を取り消す</span></td></tr>
+        <tr><td><b>グループの一覧</b></td><td>名前の付いたグループの名前と人数。<span class="btn">参加を要請</span>、待っている間は <span class="btn">取りやめ</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>答えていない申請・要請があると、ボタンに数が出ます（例「船舶データ共有 (1)」）。</li>
+      <li>パネルからは、<span class="tab">レース</span> タブで送ることを許可していなくても、グループを作ったり、参加を要請したりできます。作るときと要請するときの自分の名前は、<span class="tab">レース</span> タブの「名前」の欄です（空ならゲームのキャラ名）。</li>
+      <li><span class="tab">マップ</span> の計器盤には出ません。</li>
+      <li>アプリでの動きは、まだ確かめていません（未試験）。</li>
+    </ul>
 
     <!-- ============================================================ -->
     <h2 id="panel"><span class="num">4</span>パネルを作る</h2>
@@ -389,6 +410,7 @@
       <li>「<b>(長押し)</b>」の付いたボタンは、押していた長さの分だけ長押しになります。離したときに送ります。</li>
       <li>薄く出て押せないボタンは、今は送れない物です。ゲームにつながっていないときなどに薄くなります。</li>
       <li>キーは送りません。ゲームの窓も前に出しません。</li>
+      <li>ほかの人の船を操縦していて <span class="btn">ハンガー要請</span> を押すと、グループのほかの人に、ハンガーの所有者への知らせが出ます（v5.0.9。→ <a href="race.html#crew-hangar">ハンガー要請の知らせ</a>）。</li>
     </ul>
 
     <h3 id="danger">危険な操作は 3 秒押し続ける</h3>
@@ -747,6 +769,25 @@
       <li><b>所持金</b>: 変わったときに、<a href="trade.html#commodity">コモディティ</a> の <b>予算 (aUEC)</b> をその額にします。手で書き換えた額は、次に所持金が変わるまでそのままです。</li>
       <li><b>ログ</b>: <span class="tab">ログ</span> タブに「[テレメトリ] …」で出します。状態（つながり・操縦・船・ランディングギア・NAV と SCM・QT・ジャンプ・場所・管轄区域・休戦ゾーン・電源など）が変わったときに 1 行、操縦中は 5 秒ごとにまとめを 1 行です（例「速 123m/s 水95% 量67% G1.2 NAV QT残42s/5,100km Nyx Gateway(UEE)」）。「(推測)」の付いた行は、アプリの判定です。</li>
       <li><b>区域のログ</b>: 管轄区域・監視区域の通知がゲームログに出ると、駅などに近づいた・離れたとみなして「[区域] …」の 1 行を出します（30 秒以内の新しい通知だけ）。</li>
+    </ul>
+
+    <h3 id="api">計器の API（ESP32 などの機器から使う）</h3>
+    <p>Web チャットサーバーを起動している間は、同じ番号（<b>HTTP ポート:</b>。初めは <code>8099</code>）で、ESP32 などの機器から、計器の値を取ったり、操作を送ったりできます（v5.0.9）。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>口</th><th>できる事</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/instruments</code></td><td>今の値を、まとめて 1 つの JSON で返します</td></tr>
+        <tr><td><code>GET /api/instruments/actions</code></td><td>送れる操作の一覧を返します</td></tr>
+        <tr><td><code>POST /api/instruments/action</code></td><td>操作を 1 つ送ります（計器のページのボタンと同じ処理です）</td></tr>
+        <tr><td><code>/api/instruments/ws</code>（WebSocket）</td><td>値が変わったときに送ります。操作も送れます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>値は、パネルと同じ物です（仲間の船に乗っているときは、操縦している人の船の値）。無い値は <code>null</code> です。交戦ログは入りません。</li>
+      <li>計器のページと同じく、合言葉はありません。同じ LAN の誰でも使えます。</li>
+      <li>アプリでの動きと、機器からのつなぎは、まだ確かめていません（未試験）。</li>
     </ul>
 
     <h3 id="details-links">もっと詳しく知りたい人へ</h3>

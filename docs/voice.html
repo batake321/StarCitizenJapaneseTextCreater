@@ -21,6 +21,7 @@
     <nav>
       <div class="grp">このページ</div>
       <a href="#voice">1. 声を出す</a>
+      <a href="#voice-aivis" class="sub">AivisSpeech の声</a>
       <a href="#gamelog-voice">2. 場面の一覧</a>
       <a href="#refinery">3. 精錬の通知</a>
       <a href="#voice-external">4. 読み上げる文をほかのアプリに渡す</a>
@@ -77,6 +78,22 @@
     </ol>
     <p>ゲームを遊んでいる間に起きた事だけを読みます。アプリを閉じていると読みません。</p>
 
+    <h3 id="voice-aivis">AivisSpeech の声</h3>
+    <p>VOICEVOX のほかに、AivisSpeech（無料）の声も選べます（v5.0.9）。</p>
+    <ol class="steps">
+      <li>AivisSpeech を入れて、起動しておきます。</li>
+      <li><span class="tab">設定</span> タブの「Web チャットサーバー」の欄の <b>AivisSpeech URL:</b> を見ます。初めは <code>http://localhost:10101</code> です。</li>
+      <li>「ゲームログの音」の <span class="btn">一覧を取得</span> を押すと、VOICEVOX の声の後ろに、「AivisSpeech: 」の付いた声が並びます。既定の声・場面ごとの声に選べます。</li>
+      <li><span class="btn">設定を保存</span> を押します。</li>
+    </ol>
+    <ul>
+      <li>VOICEVOX と AivisSpeech は、声ごとに使い分けられます。どちらか一方に切り替える設定はありません。</li>
+      <li>速さ（VoiceVox 速度）と読みの言いかえ（VoiceVox 読みの言いかえ）は、AivisSpeech の声にも効きます。</li>
+      <li>AivisSpeech の一覧が取れなかったときは、欄の下に訳が出ます。</li>
+      <li>ブラウザのチャットの声にも選べます（→ <a href="webchat.html#voice">声で読み上げる</a>）。</li>
+      <li>実際の AivisSpeech では、まだ確かめていません（未試験）。</li>
+    </ul>
+
     <h3 id="voice-change">文と声を変える</h3>
     <ul>
       <li>場面の表の <b>読み上げる文</b> を書き換えると、読む文が変わります。下の言葉は、その時の名前や数に置き換わります。</li>
@@ -100,7 +117,7 @@
     <p>「Web チャットサーバー」の欄の、次の 2 つで決めます。ブラウザのチャットの読み上げにも効きます。変えたら <span class="btn">設定を保存</span> を押します。</p>
     <ul>
       <li><b>VoiceVox 速度</b> — 0.5〜2.0 倍です。初めは 1.0 倍です。</li>
-      <li><b>VoiceVox 読みの言いかえ</b> — 読みがおかしい語を、<code>言葉=読み</code> の形で 1 行に 1 つずつ書きます。初めは <code>MOLE=モール</code> が入っています。大文字と小文字は区別しません。Dragonfly・Pisces・Starfarer など、読み違えやすい船の名前 11 個は、書かなくても正しく読みます。</li>
+      <li><b>VoiceVox 読みの言いかえ</b> — 読みがおかしい語を、<code>言葉=読み</code> の形で 1 行に 1 つずつ書きます。初めは <code>MOLE=モール</code> が入っています。大文字と小文字は区別しません。Dragonfly・Pisces・Starfarer など、読み違えやすい船の名前 11 個は、書かなくても正しく読みます。v5.0.8 までは、ここで書き換えても <span class="btn">設定を保存</span> で保存されませんでした。v5.0.9 で直しました。</li>
     </ul>
 
     <h3 id="voice-sound">声の代わりに音を鳴らす</h3>
