@@ -105,6 +105,7 @@
       <li>RSI Launcher を起動し直し、ゲームを始めます。</li>
       <li>ゲームの世界に入ったら、アプリの同じ欄の <b>つながり:</b> を見ます。「<b>つながりました・データを受けています</b>」と出れば、使えます。</li>
     </ol>
+    <p><b>スマホ・ブラウザで計器を見るときは、Web チャットサーバーも起動しておきます</b>（→ <a href="#open-phone">スマホ・ブラウザで開く</a>）。<span class="tab">設定</span> タブの「Web チャットサーバー」の欄で、<span class="btn">サーバー起動</span> の横の <b>自動起動</b> にチェックを入れ、<span class="btn">設定を保存</span> を押しておきます。次からは、アプリを起動するとサーバーも自動で起動するので、いつでも使えます。チェックが無いと、アプリを起動し直すたびにサーバーが止まったままになり、スマホ・ブラウザの計器は使えません。<span class="tab">計器</span> タブと <span class="tab">マップ</span> の計器盤は、サーバーを起動しなくても使えます。</p>
 
     <h3 id="setup-state">「つながり:」の見分け方</h3>
     <div class="scroll-x">
@@ -156,7 +157,7 @@
     <h3 id="open-phone">スマホ・ブラウザで開く</h3>
     <ol class="steps">
       <li>スマホを、PC と同じ Wi-Fi につなぎます。</li>
-      <li>アプリの <span class="tab">設定</span> タブの「Web チャットサーバー」の欄で、<span class="btn">サーバー起動</span> を押します。初めてのときは Windows の確認が出るので、<b>はい</b> を押します。</li>
+      <li>アプリの <span class="tab">設定</span> タブの「Web チャットサーバー」の欄で、<span class="btn">サーバー起動</span> を押します。初めてのときは Windows の確認が出るので、<b>はい</b> を押します。<br>横の <b>自動起動</b> にチェックを入れて <span class="btn">設定を保存</span> を押しておくと、次からはアプリを起動したときに、サーバーも自動で起動します。</li>
       <li>スマホのブラウザで <code>http://192.168.x.x:8099/instruments</code> を開きます。<code>192.168.x.x</code> は PC のアドレスです。サーバーを起動すると、同じ欄に「LAN:」として出ます。</li>
     </ol>
     <p>PC のブラウザで開くときは <code>http://127.0.0.1:8099/instruments</code> です。<span class="tab">マップ</span> の地図の右上にも「計器:」のリンクがあり、押すとブラウザで開きます。<code>8099</code> は <b>HTTP ポート:</b> の番号です。サーバーの起動の詳しい手順は <a href="webchat.html#webchat">Web チャット</a> にあります。</p>
@@ -592,7 +593,7 @@
       <summary>スマホから開けない</summary>
       <ul>
         <li>スマホが、PC と同じ Wi-Fi につながっているか見ます。</li>
-        <li><span class="tab">設定</span> タブの「Web チャットサーバー」のボタンが <span class="btn">サーバー停止</span> になっているか見ます。<span class="btn">サーバー起動</span> のままなら、押して起動します。</li>
+        <li><span class="tab">設定</span> タブの「Web チャットサーバー」のボタンが <span class="btn">サーバー停止</span> になっているか見ます。<span class="btn">サーバー起動</span> のままなら、押して起動します。次から自動で起動させるには、横の <b>自動起動</b> にチェックを入れて <span class="btn">設定を保存</span> を押します。</li>
         <li>アドレスが <code>http://</code> で始まり、後ろに <code>:8099/instruments</code> が付いているか見ます。</li>
         <li>それでも開けないときは、マニュアルの <a href="index.html#faq">困ったときは</a> の「スマホからつながらない」を見ます。</li>
       </ul>
