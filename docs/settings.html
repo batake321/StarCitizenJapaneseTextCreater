@@ -83,7 +83,7 @@
         <tr><td><b>Star Citizen API (チャット用)</b></td><td><b>SC API Key</b>（→ <a href="chat.html#chat">AI の設定とチャット</a>）</td></tr>
         <tr><td><b>UEX 価格送信 (Screen Capture)</b></td><td><b>UEX API Key</b>（→ <a href="trade.html#capture">価格キャプチャ</a>）</td></tr>
         <tr><td><b>Web チャットサーバー</b></td><td>ポート、<span class="btn">サーバー起動</span>、<span class="btn">自動起動</span>、VOICEVOX と AivisSpeech の場所、話者・速度・読みの言いかえ（→ <a href="webchat.html">スマホ・ブラウザのチャット</a>、<a href="voice.html#voice-aivis">AivisSpeech の声</a>）</td></tr>
-        <tr><td><b>プラグイン</b></td><td>一覧からの <span class="btn">ダウンロード</span> / <span class="btn">削除</span>、<span class="btn">有効</span> / <span class="btn">無効</span>（→ <a href="#plugins">プラグイン</a>）</td></tr>
+        <tr><td><b>プラグイン</b></td><td>一覧からの <span class="btn">ダウンロード</span> / <span class="btn">削除</span>、<span class="btn">有効</span> / <span class="btn">無効</span>、音声認識 (Whisper) のモデル（→ <a href="#plugins">プラグイン</a>）</td></tr>
         <tr><td><b>ゲームログの音</b></td><td>読み上げる場面・文・声、音のファイル、読み上げる先（→ <a href="voice.html">音と読み上げ</a>）</td></tr>
         <tr><td><b>AI バックエンド状態</b></td><td><span class="btn">AI 設定を開く</span>（→ <a href="chat.html#ai">AI の設定</a>）</td></tr>
         <tr><td><b>表示設定</b></td><td><b>契約詳細フォントサイズ</b>（初めは 14 pt）</td></tr>
@@ -106,7 +106,7 @@
     <p><b>基本設定</b> の <b>ダークモード</b> にチェックを入れます。すぐに変わり、保存されます。<span class="btn">設定を保存</span> は要りません。</p>
 
     <h3 id="plugins">プラグイン</h3>
-    <p>アプリに機能を足すプログラムです。<span class="tab">設定</span> タブの「プラグイン」の一覧から入れて使います（v5.0.10）。</p>
+    <p>アプリに機能を足すプログラムです。<span class="tab">設定</span> タブの「プラグイン」の一覧から入れて使います（v5.0.10）。プラグインによっては、有効にするとアプリにタブが増えます（v5.0.11）。</p>
     <ol class="steps">
       <li><span class="tab">設定</span> タブの「プラグイン」の一覧で、使いたいプラグインの <span class="btn">ダウンロード</span> を押します。</li>
       <li><span class="btn">有効</span> を押します。すぐに動き、次からはアプリと一緒に起動します。</li>
@@ -121,6 +121,7 @@
       <li>ダウンロードした直後は無効です。</li>
       <li>「有効・止まっています」と出ているプラグインをもう 1 度動かすには、<span class="btn">無効</span>、<span class="btn">有効</span> の順に押します。</li>
       <li>アプリの外で起動したプラグインは、アプリからは止められません。終了してから、新しい版のダウンロードや削除をします。アプリを閉じると、アプリが起動したプラグインも止めます。</li>
+      <li>「音声認識 (Whisper) のモデル:」では、プラグインが PC の中で声を文字にするときのモデルを選びます（v5.0.11）。大きいモデルほど正確で、遅くなります。プラグインの側の設定と共通で、どちらで変えても両方に効きます。</li>
       <li>プラグインがアプリの機能を使うには、Web チャットサーバーを起動しておきます。</li>
       <li>手に入れたプラグインを自分で入れるときは、<span class="btn">フォルダを開く</span> で開いた所に、フォルダごと入れて、<span class="btn">読み直す</span> を押します。</li>
       <li>アプリの画面での動きは、まだ確かめていません（未試験）。</li>
