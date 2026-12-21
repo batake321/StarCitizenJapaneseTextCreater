@@ -6,6 +6,8 @@ StarCitizenMultiTool (Star Citizen の Windows 用の補助アプリ。以下「
 - 設定タブの「プラグイン」で［有効］にすると、アプリが exe を起動します。
 - アプリの機能とゲームの値は、アプリの Web サーバーの口 (HTTP と WebSocket。この PC の `localhost`) から使います。
 
+プラグインも解除コードを利用可能です。詳細は Discord でお問い合わせください。（連絡先を知ってる方限定）
+
 | 使える物 | アプリの版 |
 |---|---|
 | `plugin.json`・環境変数・下の「API」 | v5.0.9 から |
