@@ -218,9 +218,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v5.0.13 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.13/StarCitizenJapaneseTextCreater-v5.0.13-win-x64.zip)**
+> **[StarCitizenMultiTool v5.0.14 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.14/StarCitizenJapaneseTextCreater-v5.0.14-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.13-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.14-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1284,7 +1284,15 @@ MIT License
 
 参加する人が 5.0.5 以前のままだと、主催者が 5.0.6 でも、L の入ったコードには参加できません。参加する人も 5.0.6 に更新してください。
 
-### 🚀 v5.0.13 更新内容
+### 🚀 v5.0.14 更新内容
+
+- **地上車の運転席でも、計器のパネルが船の画面になるようにしました**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/instruments.html)）: MTC などの地上車は、ゲームが速度などの値を送らないので、船のタイルは空のままです
+- **地上車の「操縦」「操縦席を離れた」の読み上げを直しました**: テレメトリを受けている間、地上車ではこの 2 つが読まれていませんでした。ゲームのログから読むようにしました
+- 地上車の「〇〇から降りました」は、ゲームが乗り物のチャンネルを退出した通知を出した時に読みます。この通知は、降りてから 1 分半ほど遅れて出ることがあります（ゲームの側の時刻です）
+- ※ 直したのはゲームの記録に合わせた所までで、アプリの画面と読み上げでは、まだ確かめていません（未試験）
+
+<details>
+<summary>v5.0.13 更新内容</summary>
 
 - **プラグインの設定を、アプリのタブで開けるようにしました**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/settings.html#plugins)）: 設定の画面があるプラグインは、設定タブの「プラグイン」の一覧に［設定］が出ます（プラグインが動いている間だけ押せます）。押すと「<名前> の設定」のタブが出ます
 - **設定のタブに［開く］を置きました**: プラグインの画面（プラグインのタブ、またはプラグインの窓）を出します
@@ -1292,6 +1300,8 @@ MIT License
 - **プラグインから、本体の読み上げの設定を変えられるようにしました**: 対応したプラグインの画面で、本体の読み上げの入切と、場面ごとの入切・文を変えられます。変えると本体の設定に入り、設定タブの読み上げの表にもすぐ出ます
 - **作る人向けの仕様に、設定の画面の決まりを書きました**（[作る人向けの仕様](Plugins/README.md)）
 - ※ アプリの画面での［設定］・×・［開く］と、本体の読み上げの設定の反映は、まだ確かめていません（未試験）
+
+</details>
 
 <details>
 <summary>v5.0.12 更新内容</summary>

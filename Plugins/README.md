@@ -570,6 +570,7 @@ WebSocket に、ゲームのテレメトリの計器の値が変わるたびに 
   "receiving": true,
   "vehicle": true,
   "piloting": true,
+  "pilotSeat": true,
   "ship": {
     "name": "Cutlass Black", "className": "DRAK_Cutlass_Black",
     "speed": 123, "heading": 270, "altitude": 1235, "radarAltitude": 12.3, "verticalSpeed": -1.3,
@@ -622,7 +623,8 @@ WebSocket に、ゲームのテレメトリの計器の値が変わるたびに 
 | `v` | 数 | この形の版 (今は 1。欄の形を変えたら上げます) |
 | `receiving` | 真偽 | ゲームのテレメトリを受け取れている |
 | `vehicle` | 真偽 | 乗り物の値がある |
-| `piloting` | 真偽 | 操縦席 (砲座なども) にいる。計器のパネルはこれが `true` の時に「船」の画面、ほかは「人物」の画面にします |
+| `piloting` | 真偽 | 操縦席 (砲座なども) にいる。計器のパネルはこれか `pilotSeat` が `true` の時に「船」の画面、ほかは「人物」の画面にします |
+| `pilotSeat` | 真偽 | 自分の役割が操縦 (v5.0.14 から)。地上車 (MTC など) は、運転席でもゲームが乗り物の値を送らず `piloting` が `false` のままなので、こちらで見分けます。乗り物の値 (`ship`) は `null` のままです |
 
 仲間の船に乗っていて船の仲間と共有している時は、計器のパネルと同じく、操縦している人の船の値になります。
 
