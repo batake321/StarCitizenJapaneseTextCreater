@@ -13,6 +13,7 @@ StarCitizenMultiTool (Star Citizen の Windows 用の補助アプリ。以下「
 | `plugin.json`・環境変数・下の「API」 | v5.0.9 から |
 | ［有効］［無効］とアプリと一緒の起動、音声認識の口、読み上げの入切の口、契約・放射線の値 | v5.0.10 から |
 | アプリに足すタブ、Whisper の共通の設定 | v5.0.11 から |
+| MCP のサーバー (`/mcp`)、プラグインの会話の `mcp`・`operate`、ほかのプラグインの口への取り次ぎ (`/api/plugins/`) | v5.0.16 から |
 
 ## AI への頼み方
 
@@ -301,7 +302,7 @@ PC の中の音声認識 (Whisper) のモデルは、アプリの設定タブの
 
 ## API (アプリの Web サーバーの口)
 
-プラグイン用に足した口は、会話を分けたチャットの口 (下の「AI (プラグイン用のチャットの口。会話を分ける)」)・音声認識の口 (「音声認識 (プラグイン用)」)・本体の読み上げの入切の口 (「本体の読み上げの入切」) です。ほかは今ある口をそのまま使います。下の `{API}` は `SCMT_API_URL` です。
+プラグイン用に足した口は、会話を分けたチャットの口 (下の「AI (プラグイン用のチャットの口。会話を分ける)」)・音声認識の口 (「音声認識 (プラグイン用)」)・本体の読み上げの入切の口 (「本体の読み上げの入切」)・MCP のサーバー (「MCP のサーバー」)・ほかのプラグインの口への取り次ぎ (「ほかのプラグインの口へ取り次ぐ」) です。ほかは今ある口をそのまま使います。下の `{API}` は `SCMT_API_URL` です。
 
 ### AI
 
@@ -350,7 +351,9 @@ AI の口について知っておくこと:
   "backend": { "name": "...", "model": "..." },
   "consult": [ { "name": "...", "model": "..." } ],
   "verify": { "name": "...", "model": "..." },
-  "skills": true
+  "skills": true,
+  "mcp": true,
+  "operate": false
 }
 ```
 
@@ -362,6 +365,8 @@ AI の口について知っておくこと:
 | `consult` | 任意 | 答えのあとに相談する外部の AI (配列)。書いた物だけ使います (［チャット］タブのチェックは使いません) |
 | `verify` | 任意 | 検証の AI。書いたときだけ、Web チャットと同じ条件 (質問に「検証」がある・答えが足りない) で検証します |
 | `skills` | 任意 | ゲームのデータを調べる道具を使うか。省くと AI が対応していれば使います (`false` で使わない) |
+| `mcp` | 任意 (v5.0.16 から) | `true` の時、AI に渡す道具を、アプリの MCP のサーバー (下の「MCP のサーバー」) の `tools/list` から取り、AI が道具を使ったら `tools/call` で呼びます。道具を使うかは `skills` のとおりで、使わない時は取りません。省く・`false` の時は今までどおりです |
+| `operate` | 任意 (v5.0.16 から) | `mcp` が `true` の時だけ効きます。`true` の時、ゲームへ操作を送る道具 (`send_game_action`) も AI に渡します。省く・`false` の時は、ゲームの値と操作の一覧の道具 (`get_game_status`・`list_game_actions`) だけです |
 
 返り (200):
 
@@ -371,7 +376,10 @@ AI の口について知っておくこと:
 
 `backend` は答えた AI です。エラーは `{ "error": "..." }` と次の状態の番号で返ります:
 400 (本文の誤り・`backend`/`consult`/`verify` がアプリの AI の設定に無い)、403 (この PC の localhost からでない)、
-405 (POST でない)、413 (本文が 1 MB を超える)、502 (AI の呼び出しのエラー)、503 (AI が選ばれていない・アプリの準備ができていない)。
+405 (POST でない)、413 (本文が 1 MB を超える)、502 (AI の呼び出しのエラー。`mcp` が `true` で MCP のサーバーから道具を取れない時も)、503 (AI が選ばれていない・アプリの準備ができていない)。
+
+- **`operate` は、プレイヤー本人の発言 (本人が話した・書いた頼み) を `message` に入れた時だけ付けてください。** ほかの人の発言・プラグインが自分で作った文・ゲームの値を見て作った文には付けません。
+  ゲームのテレメトリの決まりで、操作はプレイヤーが自分で頼んだ時だけ送ります。値に反応して自動で送ること、ゲームの自動化・有利になる使い方は禁止です。
 
 - AI の答えには時間がかかります (相談・検証を付けるとさらに)。HTTP のクライアントの待ち時間は長め (数分) にしてください。
 - 同じ会話への問いは、来た順に 1 つずつ答えます (前の問いの答えが出てから、それを含めて次を AI へ送ります)。違う会話は同時に答えます。
@@ -385,6 +393,75 @@ AI の口について知っておくこと:
 
 `POST {API}/api/plugin/chat/clear`、本文 `{ "conversation": "discord:123456789" }` → `{ "conversation": "...", "cleared": true }`
 (その会話が無かったときは `false`)。答えている最中に消すと、その答えは返りますが、履歴には入りません。
+
+### MCP のサーバー (v5.0.16 から)
+
+アプリの道具を、MCP (Model Context Protocol) で使える口です。プラグインのほか、この PC の MCP のクライアント (AI のアプリ) からも使えます。
+
+- 口: `POST {API}/mcp` (`http://localhost:<HTTP ポート>/mcp`)。Streamable HTTP です。
+- MCP の版は `2026-07-28` と `2025-11-25` の両方に、同じ口で答えます。
+  - `2026-07-28`: 要求ごとに `_meta` (`io.modelcontextprotocol/protocolVersion`・`io.modelcontextprotocol/clientCapabilities`) とヘッダー (`MCP-Protocol-Version`・`Mcp-Method`、`tools/call` は `Mcp-Name`) を付けます。使える method は `server/discover`・`tools/list`・`tools/call` です。ほかの method は 404 (`-32601`) です。
+  - `2025-11-25`: `initialize` で始めます。`notifications/initialized` (202)・`ping`・`tools/list`・`tools/call` が使えます。`initialize` の後の要求には `MCP-Protocol-Version: 2025-11-25` を付けます。
+- セッション ID (`MCP-Session-Id`) は作りません。返りは、いつも 1 つの JSON (`application/json`) です。`GET`・`DELETE` は 405 です。
+- この PC からだけ使えます (要求元がこの PC で、Host が `localhost`・`127.0.0.1`・`[::1]` のときだけ。ほかは 403)。`Origin` が付いていて、`localhost`・`127.0.0.1`・`[::1]` のページでない時は 403 です。認証はありません。
+- `tools/list` は全部を 1 回で返します (`nextCursor` はありません)。`ttlMs` は 300000 (5 分)、`cacheScope` は `public` です。
+- 道具の中の失敗 (引数の誤り・データの取得の失敗・時間切れ) は、`isError: true` の結果で返ります。無い道具は JSON-RPC のエラー `-32602` です。
+- `tools/call` は、過ぎた 60 秒の間に 60 回までです (`/mcp` に来る全部の呼び出しで数えます。`/api/plugin/chat` の `mcp` の分も入ります)。
+  超えた時は、道具を実行せずに、`isError: true` の結果 (文は「道具の呼び出しが多すぎます (1 分に 60 回まで)。少し待ってから使ってください。」) を返します。`tools/list` などほかの method は数えません。
+
+道具 (`tools/list` の順):
+
+| 道具 | 中身 |
+|---|---|
+| `lookup` | 船・武器・装備・アイテムの名前から、詳細・買える場所・価格をまとめて返す |
+| `compare_items` | 種類全体の比較 (一番強い・おすすめ・一覧など) |
+| `search_commodity` | 商品・資源の買える場所・売れる場所と価格 |
+| `search_trade_routes` | 交易ルートの検索 (予算・積載量・星系で絞る) |
+| `search_mission` | ミッション・契約の検索 |
+| `search_wiki` | Wiki のページの中身 |
+| `search_keybind` | キーバインドの検索 |
+| `search_location` | ステーション・都市・拠点の施設 |
+| `get_game_status` | ゲームの今の値 (`GET {API}/api/instruments` と同じ JSON。下の「計器の API」) |
+| `list_game_actions` | 送れる操作の一覧 (`GET {API}/api/instruments/actions` と同じ JSON。引数 `category` で絞る) |
+| `send_game_action` | 操作を 1 つ送る (`POST {API}/api/instruments/action` と同じ処理。引数は同じ本文の `name`・`holdMs`・`action`。返りも同じ JSON で、`sent`・`message` を見ます)。AFK (`start`) は送れません |
+
+- 引数の形 (`inputSchema`) と説明は `tools/list` で見てください。
+- `lookup` から `search_location` までは、アプリの［チャット］タブの AI が使う道具と同じです (「覚えて」「忘れて」の道具は出しません)。
+- **`send_game_action` は、プレイヤー本人が頼んだ操作だけを送ってください。** AI が自分の判断で送ること、ゲームの値を見て自動で送ることは禁止です (ゲームのテレメトリの決まり)。
+  `/api/plugin/chat` では、`mcp` と `operate` が `true` の時だけ AI に渡します。
+
+例 (`2026-07-28` の `tools/call`):
+
+```http
+POST /mcp HTTP/1.1
+Host: localhost:8099
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tools/call
+Mcp-Name: lookup
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"lookup","arguments":{"query":"Arrow"},
+ "_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"MyPlugin","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+```
+
+返り:
+
+```json
+{"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","content":[{"type":"text","text":"…"}],"isError":false,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"StarCitizenMultiTool","version":"5.0.16"}}}}
+```
+
+### ほかのプラグインの口へ取り次ぐ (v5.0.16 から)
+
+ほかのプラグインの口を、`SCMT_API_URL` だけで使うための口です。
+
+- `{API}/api/plugins/<フォルダ名>/<残り>` に送ると、アプリが、そのプラグインの口 (`SCMT_TAB_PORT`) の `/api/<残り>` へ、ヘッダー `X-Key: <SCMT_TAB_KEY>` を付けて送り、返りをそのまま返します。
+  例: `GET {API}/api/plugins/MyPlugin/status?x=1` → そのプラグインの `GET http://localhost:<ポート>/api/status?x=1`。
+- メソッド・クエリ・`Content-Type`・本文をそのまま送り、返りの状態の番号・`Content-Type`・本文をそのまま返します。
+- 受ける条件は上のチャットの口と同じです (この PC の `localhost` からだけ・`Origin` 付きは 403)。
+- 送る本文は 1 MB までです (超えると 413)。答えは 10 分まで待ちます。
+- エラー (`{ "error": "..." }`): 400 (フォルダ名が無い・`<残り>` に `.`・`..` の段や `\` がある)、403、413、502 (プラグインが答えない)、503 (そのプラグインがアプリから起動されて動いていない・`tab`・`settings`・`open` が無く口が無い)。
+- 口を出す側のプラグインは、`/api/` で始まるパスで受け、上の「タブ」と同じく `X-Key` の合わない要求を断ってください。
 
 ### 音声認識 (プラグイン用)
 
