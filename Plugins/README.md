@@ -379,7 +379,7 @@ AI の口について知っておくこと:
 405 (POST でない)、413 (本文が 1 MB を超える)、502 (AI の呼び出しのエラー。`mcp` が `true` で MCP のサーバーから道具を取れない時も)、503 (AI が選ばれていない・アプリの準備ができていない)。
 
 - **`operate` は、プレイヤー本人の発言 (本人が話した・書いた頼み) を `message` に入れた時だけ付けてください。** ほかの人の発言・プラグインが自分で作った文・ゲームの値を見て作った文には付けません。
-  ゲームのテレメトリの決まりで、操作はプレイヤーが自分で頼んだ時だけ送ります。値に反応して自動で送ること、ゲームの自動化・有利になる使い方は禁止です。
+  ゲームのテレメトリの決まりで、プレイヤーに頼まれた操作は送り、頼まれていない操作を勝手に送りません。値に反応して自動で送ること、ゲームの自動化・有利になる使い方は禁止です。
 
 - AI の答えには時間がかかります (相談・検証を付けるとさらに)。HTTP のクライアントの待ち時間は長め (数分) にしてください。
 - 同じ会話への問いは、来た順に 1 つずつ答えます (前の問いの答えが出てから、それを含めて次を AI へ送ります)。違う会話は同時に答えます。
@@ -423,11 +423,11 @@ AI の口について知っておくこと:
 | `search_location` | ステーション・都市・拠点の施設 |
 | `get_game_status` | ゲームの今の値 (`GET {API}/api/instruments` と同じ JSON。下の「計器の API」) |
 | `list_game_actions` | 送れる操作の一覧 (`GET {API}/api/instruments/actions` と同じ JSON。引数 `category` で絞る) |
-| `send_game_action` | 操作を 1 つ送る (`POST {API}/api/instruments/action` と同じ処理。引数は同じ本文の `name`・`holdMs`・`action`。返りも同じ JSON で、`sent`・`message` を見ます)。AFK (`start`) は送れません |
+| `send_game_action` | 操作を 1 つ送る (`POST {API}/api/instruments/action` と同じ処理。引数は同じ本文の `name`・`holdMs`・`action`・`start`・`standUp`。`start` の `true`・`false` で AFK (アプリの放置対策) を始める・止める。`standUp` の `true` で席を立つ (ゲームの窓を前に出して Y を長押しし、元の窓に戻す。返りは `{"type":"standUpResult","sent":…,"message":…}`)。返りも同じ JSON で、`sent`・`message` (AFK は `accepted`) を見ます)。`start` の `true` だけを送った時、テレメトリで席に座っていれば、AFK を始めずに `accepted: false` と、プレイヤーへの問い (`message`。「座っているので実行しても動けません。一度立ってから実行しますか？」) を返します。`start` と `standUp` を両方 `true` にすると、席を立ってから AFK を始めます (返りは `standUpAndAfkResult`。`standUp` と `afk` にそれぞれの返り。立てなかった時は AFK を始めません)。送れなかった時 (`sent`・`accepted` が `false`、`error`、引数の誤り) は、返りに理由をプレイヤーに伝える文 (`note`) が入ります |
 
 - 引数の形 (`inputSchema`) と説明は `tools/list` で見てください。
 - `lookup` から `search_location` までは、アプリの［チャット］タブの AI が使う道具と同じです (「覚えて」「忘れて」の道具は出しません)。
-- **`send_game_action` は、プレイヤー本人が頼んだ操作だけを送ってください。** AI が自分の判断で送ること、ゲームの値を見て自動で送ることは禁止です (ゲームのテレメトリの決まり)。
+- **`send_game_action` では、プレイヤーに頼まれた操作は送り、頼まれていない操作を勝手に送らないでください。** AI が自分の判断で送ること、ゲームの値を見て自動で送ることは禁止です (ゲームのテレメトリの決まり)。
   `/api/plugin/chat` では、`mcp` と `operate` が `true` の時だけ AI に渡します。
 
 例 (`2026-07-28` の `tools/call`):
@@ -836,6 +836,7 @@ mobiGlas で追跡している契約です。追跡していなければ `null` 
 | ランディングギア | `{"action":"landingGear"}` | ランディングギアのタイルの［出し入れ］ |
 | VTOL | `{"action":"vtol"}` | VTOL のタイルの［VTOL 切替］ |
 | AFK を始める・止める | `{"start":true}`・`{"start":false}` | AFK のタイルのボタン |
+| 席を立つ | `{"standUp":true}` | (パネルにボタンはありません。v5.0.17) ゲームの窓を前に出して Y を長押しし、元の前面の窓に戻します |
 
 本文が空の時は URL の引数から読みます (同じ名前): `POST {API}/api/instruments/action?name=v_lights`、`?name=v_ifcs_toggle_esp&holdMs=800`、`?action=landingGear`、`?start=true`。
 ESP32 の HTTPClient なら `http.POST("")` で送れます。
@@ -846,6 +847,7 @@ ESP32 の HTTPClient なら `http.POST("")` で送れます。
 {"type":"triggerActionResult","name":"v_lights","sent":true,"message":"OK","messageEn":"OK"}
 {"type":"gameActionResult","action":"landingGear","sent":false,"message":"ランディングギア: 送れません (つながっていません)","messageEn":"Landing Gear: cannot send (not connected)"}
 {"type":"afkControlResult","start":true,"accepted":true}
+{"type":"standUpResult","sent":true,"message":"席を立つ: Y の長押し (1500 ms) を送りました","messageEn":"Stand up: sent Y hold (1500 ms)"}
 ```
 
 - `sent` が `true` ならゲームが受けました。`false` の時の訳は `message` (日本語)・`messageEn` (英語)。ゲームの返事を待つので、返りまで最大 5 秒ほどかかります。
