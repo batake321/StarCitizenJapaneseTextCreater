@@ -465,7 +465,7 @@ Mcp-Name: lookup
 
 ### 音声認識 (プラグイン用)
 
-wav を送ると、アプリの AI の設定 (API キーがある OpenAI・Gemini と、Ollama) で文字にして返します。OpenAI・Gemini の時は、音声は OpenAI か Google に送られ、キーの料金がかかります。Ollama の時は、その設定の Base URL (空なら `http://localhost:11434`) の Ollama に送り、その設定の Model で文字にします。
+wav を送ると、アプリの AI の設定 (API キーがある OpenAI・Gemini・Meta と、Ollama) で文字にして返します。OpenAI・Gemini・Meta の時は、音声は OpenAI か Google か Meta に送られ、キーの料金がかかります。Meta (v5.0.19) は `https://api.meta.ai/v1/asr/transcribe` に送り、`muse-voice-transcribe-1.0` で文字にします。Ollama の時は、その設定の Base URL (空なら `http://localhost:11434`) の Ollama に送り、その設定の Model で文字にします。
 受ける条件は上のチャットの口と同じです (この PC の `localhost` からだけ・`Origin` 付きは 403・エラーは `{ "error": "..." }`)。
 
 プラグイン側にもキーを持つときは、プラグインの機能にはプラグイン側のキーを使います。その時はこの口を通さず、プラグインから直接 AI の API へ送ってください (この口はアプリの側のキーだけを使います)。
@@ -477,12 +477,13 @@ wav を送ると、アプリの AI の設定 (API キーがある OpenAI・Gemin
 ```json
 { "backends": [ { "name": "OpenAI", "type": "OpenAI", "model": "gpt-transcribe" },
                 { "name": "Gemini", "type": "Gemini", "model": "gemini-transcribe-1" },
+                { "name": "Meta", "type": "Meta", "model": "muse-voice-transcribe-1.0" },
                 { "name": "Ollama", "type": "Ollama", "model": "gemma4:e2b" } ] }
 ```
 
-- アプリの AI の設定のうち、種類が OpenAI・Gemini で API キーがある物と、種類が Ollama の物です (チャットで選べる AI と同じ条件。キーは返しません)。無ければ空の配列です。
+- アプリの AI の設定のうち、種類が OpenAI・Gemini・Meta で API キーがある物と、種類が Ollama の物です (チャットで選べる AI と同じ条件。キーは返しません)。無ければ空の配列です。
 - `name` は設定の Name です。同じ Name が 2 つあるときは、先にある物だけです。
-- `model` は、`model` を省いたときに使う音声認識のモデルです。OpenAI・Gemini は、設定の Model (チャットと翻訳のモデル) とは別の物です。Ollama は、その設定の Model です。
+- `model` は、`model` を省いたときに使う音声認識のモデルです。OpenAI・Gemini・Meta は、設定の Model (チャットと翻訳のモデル) とは別の物です。Ollama は、その設定の Model です。
 
 #### 文字にする
 
@@ -502,8 +503,9 @@ wav を送ると、アプリの AI の設定 (API キーがある OpenAI・Gemin
 
 - `text` は前後の空白を除いた文字です。言葉が聞き取れなかったときは空の文字になることがあります。
 - エラー: 400 (`backend` が無い・使える設定に無い、本文が wav でない)、403、405 (POST でない)、413 (25 MB を超える)、502 (AI の呼び出しのエラー。相手の状態の番号と文が入ります)。
-- `language` は、OpenAI・Ollama へは書いた文字のまま送ります (`ja`・`en` など)。Gemini へは `ja` を `ja-JP`、`en` を `en-US` に直し、ほかは書いた文字のまま送ります (Gemini の表の形、例 `ko-KR` で書いてください)。
+- `language` は、OpenAI・Ollama へは書いた文字のまま送ります (`ja`・`en` など)。Gemini へは `ja` を `ja-JP`、`en` を `en-US` に直し、ほかは書いた文字のまま送ります (Gemini の表の形、例 `ko-KR` で書いてください)。Meta へは、頭の言語の符号 (`ja-JP` なら `ja`) を言語の名前に直して送ります (`ja` → `Japanese`、`en` → `English` など。Meta の資料の 25 の言語)。言語の名前 (`Japanese` など) で書いても送ります。表に無い言語の時は言語を送らず、Meta が自分で見分けます。
 - Ollama は、音声を受けられるモデルでないと、Ollama のエラー (400) が 502 で返ります。
+- Meta は、wav が 1 チャンネル・16 ビット PCM・16kHz か 24kHz であることを求めます (Meta の資料)。Meta の API は、dev.meta.ai で支払いの設定が要ります。Meta の文字起こしは未試験です。
 - OpenAI の前からのモデル (`whisper-1`・`gpt-4o-transcribe`・`gpt-4o-mini-transcribe`) は、OpenAI の文書では 2027-02-26 に終わります。
 
 ### 本体の読み上げの入切
