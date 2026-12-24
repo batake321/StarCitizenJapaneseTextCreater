@@ -573,6 +573,22 @@ AivisSpeech は `/api/voicevox/` を `/api/aivisspeech/` に替えます。ど�
 `audio_query` の `text` には、アプリの設定の「読みの言いかえ」が当たります。
 話者の一覧は `GET {API}/api/voicevox/speakers`・`GET {API}/api/aivisspeech/speakers` です。
 
+#### 本体の声を変える (v5.0.27 から)
+
+プラグインの画面から、本体の声 (`/api/backends` の `voicevoxSpeakerId`・`voicevoxSpeakerEngine`) を変えるための口です。変えた声は本体の設定に保存され、本体の設定タブの「VoiceVox 話者ID」の欄にもすぐ出ます。条件は上のチャットの口と同じです。
+
+`POST {API}/api/plugin/voice/speaker`、本文 (JSON。1 MB まで):
+
+```json
+{ "speakerId": 3, "engine": "" }
+```
+
+- `speakerId` は話者 ID (整数。要ります)。上の話者の一覧の `styles` の `id` です。一覧にある番号かは確かめません。
+- `engine` は `""` (VOICEVOX) か `"AivisSpeech"` です。省くか `null` のときは VOICEVOX です。
+- 返り (200) は、変えた後の声 `{ "speakerId": 3, "engine": "" }` です。
+- エラー: 400 (本文が JSON でない・`speakerId` が無い・`engine` が違う)、403、405 (POST でない)、413 (1 MB を超える)、409 (本体が受け付けない時。アプリを閉じている途中など)、503 (本体の画面の用意がまだの時)。
+- 速度 (`voicevoxSpeedScale`) と、［ゲームログ］の読み上げの声 (既定の声・場面ごとの声) は変えません。
+
 ### ゲームのデータ・個人のデータ (読み取りだけ)
 
 すべて GET です。DB には書き込みません。
