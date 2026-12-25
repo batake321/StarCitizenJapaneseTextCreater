@@ -231,9 +231,9 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v5.0.31 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.31/StarCitizenJapaneseTextCreater-v5.0.31-win-x64.zip)**
+> **[StarCitizenMultiTool v5.0.32 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.32/StarCitizenJapaneseTextCreater-v5.0.32-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.31-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.32-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -1304,10 +1304,19 @@ MIT License
 
 参加する人が 5.0.5 以前のままだと、主催者が 5.0.6 でも、L の入ったコードには参加できません。参加する人も 5.0.6 に更新してください。
 
-### 🚀 v5.0.31 更新内容
+### 🚀 v5.0.32 更新内容
+
+- **Android に Web チャットの HTTPS の証明書を入れられなかったのを直しました**（入れ直しが必要です）
+- **更新した後、Web チャットのサーバーが最初に起動する時に、管理者の確認が 1 回出ます**
+- ※ まだ試していません（未試験）
+
+<details>
+<summary>v5.0.31 更新内容</summary>
 
 - **スマホのブラウザで Web チャットの入力欄が画面の外に出て見えなかったのを直しました**
 - ※ まだ試していません（未試験）
+
+</details>
 
 <details>
 <summary>v5.0.30 更新内容</summary>
