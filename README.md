@@ -145,6 +145,35 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 - **計器の API**（v5.0.9。[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/instruments.html#api)） - Web チャットサーバーを起動している間、同じ HTTP ポートで、ESP32 などの機器から計器の値と操作を使えます。`GET /api/instruments`（今の値をまとめて JSON）、`GET /api/instruments/actions`（送れる操作の一覧）、`POST /api/instruments/action`（操作を 1 つ送る。計器のページのボタンと同じ処理）、WebSocket `/api/instruments/ws`（値が変わったときに送る・操作も送れる）。値はパネルと同じ物で、無い値は null です。追跡中の契約・周りの放射線・丸める前のサーバー FPS も取れます（v5.0.10）。合言葉はありません（同じ LAN の誰でも使えます）。アプリでの動き・機器からのつなぎは未試験です
 - **オーバーレイの絵と状態の API**（v5.0.34） - Web チャットサーバーを起動している間、同じ HTTP ポートで、アプリが出しているオーバーレイ（`minimap` ミニマップ・`heading` 方位の帯・`ore` 鉱石・`loading` 読み込み画面の日本語）の絵と状態を取れます。**この PC の中（`http://127.0.0.1:<ポート>`）からだけ**受け付けます（位置などが入るため。ほかからは 403、GET のほかは 405）。`GET /api/overlays`（一覧。名前・日本語の名前・出ているか・絵と状態の URL、出ているときは位置・大きさ（DIP）と透明度）、`GET /api/overlays/<名前>`（一覧の 1 つと同じ。ミニマップは `minimap_state.json` と同じ中身も付きます）、`GET /api/overlays/<名前>.png`（窓の中身の PNG。画面を撮るのではなく、アプリが描いている物を絵にします。大きさは窓の画面の画素、透明な所は透明のまま、窓の透明度は絵に入れません。出ていなければ 404 と「<名前>は出ていません」）。アプリが 5 秒のうちに答えられないときは 503 です。一覧・ミニマップと方位の帯の PNG・ミニマップの状態・出ていない鉱石の 404 は、試しのアプリで確かめました（503 は未確認）
 - **プラグイン**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/settings.html#plugins)・[作る人向けの仕様](Plugins/README.md)） - 設定タブの「プラグイン」の一覧（名前・機能・Version・状態）から、プラグインを［ダウンロード］［削除］し、［有効］［無効］を切り替えます（v5.0.10）。プラグインによっては、有効な間、アプリにタブが増えます（v5.0.11）。有効にするとすぐに動き、次からはアプリと一緒に起動します。入っているプラグインに新しい版が出ると、［更新］が出ます（v5.0.12）。［更新］では、アプリの外で起動して動いているプラグインも止めて入れ替え、入れ替えた後に（入れ替えに失敗したときも）起動し直します（v5.0.29。起動し直すときは、元の起動の引数は付きません。未試験）。設定の画面があるプラグインは、一覧の［設定］で設定のタブが出ます。設定のタブの［開く］で、プラグインの画面が出ます。プラグインのタブと設定のタブは、見出しの × で閉じられます（v5.0.13）。一覧は、アプリを起動したときと更新を確かめるときに新しくなります。プラグインも解除コードを利用可能です。詳細は Discord でお問い合わせください。（連絡先を知ってる方限定）プラグインは、アプリの Web チャットサーバーを起動して使います。プラグインが PC の中の音声認識 (Whisper) で使うモデルは、同じ欄の「音声認識 (Whisper) のモデル:」で選べます（v5.0.11。プラグインの側の設定と共通）。プラグインがアプリを通して声を文字にするときは、アプリの AI の設定の OpenAI・Gemini・Meta（API キーがある物。Meta は v5.0.19 で、muse-voice-transcribe-1.0 で文字にします）と Ollama（その設定のモデルで文字にします。音声を受けられるモデルが要ります）を使えます（v5.0.18。Ollama・Meta は未試験）。本体の読み上げを引き受けるプラグインが動いている間は、ゲームログの読み上げと精錬の通知を、そのプラグインの声で読みます（v5.0.12）。対応したプラグインの画面から、本体の読み上げの入切と文を変えられます（変えると本体の設定に入ります。v5.0.13）。アプリの Web チャットサーバーは、MCP のサーバーにもなります（この PC の中から `http://localhost:<ポート>/mcp`。v5.0.16）。MCP に対応した AI のクライアントやプラグインから、ゲームのデータを調べる道具・今のゲームの値・ゲームの操作を使えます。操作は、プレイヤーに頼まれた時に送ります。頼まれていない操作を勝手に送りません。AFK と、席を立つ操作も頼めます（v5.0.17）。プラグインは、アプリを通して、ほかのプラグインの口を使えます（v5.0.16）。アプリの画面での動きは未試験です
+- **操作の口**（v5.1.0。[作る人向けの仕様](Plugins/README.md)） - Stream Deck のプラグイン・小型端末のプラグインなど、ほかのアプリからこのアプリを操作するための口です。入り方は 2 つで、中身（頼みと返事の JSON）は同じです: この PC の中の名前付きパイプ（アプリの起動で開きます。Web チャットサーバーを起動していなくても使えます。この PC の同じ Windows のユーザーからだけつなげます）と、Web チャットサーバーの `POST /api/control`（計器の API と同じく、同じ LAN の機器からも受けます。合言葉はありません）。できること: テレメトリの操作の一覧を取る・押す（計器のパネルのボタンと同じ処理）、AFK・オーバーレイ（方位の帯・ミニマップ・鉱石）・配信の窓の入り切り、ミニマップの縮尺、現在位置を取る、船を止めた位置を覚える（覚える時が「A = キーを押した時」のときだけ）。パイプでは、計器の値と様子（オーバーレイ・配信の窓・AFK）の知らせと、ミニマップの絵（ミニマップの窓を出していなくても、頼まれた大きさで描きます）も受けられます。自爆などの危険な操作の押し続けは口では見ません（Stream Deck・小型端末のプラグインが、計器のパネルと同じ秒数を見てから送ります）。`/api/control` は未試験です
+- **Stream Deck のプラグイン**（v5.1.0） - Elgato の Stream Deck のボタンで、このアプリを操作します。アプリとは、この PC の中の名前付きパイプでつなぎます（HTTP は使いません）
+  - ボタンの種類: ゲームの操作（テレメトリの操作。分類 → 操作の 2 段の、機能ごとに分けた一覧から選びます。押し続けられる操作は、押す長さも選べます）、オーバーレイの入り切り、配信の窓の入り切り、AFK の入り切り、ミニマップを広く・狭く、現在位置を取る、船を止めた位置を覚える、計器の値
+  - ライト・ギアなど様子の分かる操作は、ボタンの上に様子を出します（計器のパネルの灯と同じ組）
+  - 自爆・緊急脱出・緊急離席・揮発性貨物の投棄は、計器のパネルと同じ秒数（［カスタマイズ］の秒数。既定 3 秒）押し続けたときだけ送ります
+  - ボタンは押されたときだけ送ります。テレメトリの値に応じて自動で操作を送ることはしません
+  - Stream Deck のソフトの言語が日本語なら日本語、ほかは英語で出ます
+  - 要る物: Stream Deck のソフト 7.1 以上。このアプリを起動しておきます
+  - 入れ方: 下の「ダウンロード」の `com.batake321.scmultitool.streamDeckPlugin` をダウンロードし、ダブルクリックします
+  - まずは GitHub のリリースにファイル（.streamDeckPlugin）を付けて配ります。リクエストが多ければ Elgato Marketplace にも出します
+  - 未試験です（Stream Deck で動かしていません）
+- **小型端末（ESP32）**（v5.1.0。プラグイン） - タッチパネル付きの ESP32 + LCD の端末に、計器パネルとミニマップを出します。設定タブの「プラグイン」から「小型端末」を［ダウンロード］→［有効］にすると、［小型端末］タブが出ます
+  - **書き込み**: タブの「USB で書き込む」で機種と COM ポートを選んで［書き込む］を押すと、ファームウェアと書き込みの道具（esptool）を書き込むたびにサーバーから落とし、USB で端末に書き込みます（落とした物は大きさと SHA-256 を確かめ、書き終えたら消します）。ESP32-P4 の端末は、書く前に石の版を読み、v1.x 向けと v3.x 向けの合う方を書きます
+  - **つなぐ**: ［端末を追加］で端末 1・端末 2… を足し、端末ごとに機種とつなぎ方（USB の COM か WiFi）を選んで［つなぐ］を押します。何台でも同時につなげます。端末が USB に出すデバッグの文は、端末の欄のログに出ます
+  - **WiFi**: 先にその端末を USB でつなぎ、タブの「WiFi」の欄に SSID・パスワード・PC の番地を入れて、端末の欄の［WiFi の設定を送る］を押します。端末は、この PC の待ち受けの番号（既定 48135。タブで変えられます）へつなぎに来ます。WiFi の端末は、一度 USB でつないで端末の番号（id）を覚えてから使えます。SSID・パスワード・PC の番地はタブが覚えます（パスワードは、この PC の今の Windows のユーザーだけが戻せる形（DPAPI）で暗号化して保存します）。初めは Windows のファイアウォールの許しを聞かれることがあります。待ち受けに合言葉はありません
+  - **計器パネル**: 機種ごとに「車両・船舶」と「歩行」の 2 つの配置と、字の大きさ（大・中・小）をタブで作ります。操縦席にいるときは「車両・船舶」、それ以外は「歩行」に自動で切り替わります。升には、値のほかにテレメトリの操作も置けます。押すとゲームへ送り、ライト・ギアなど様子の分かる操作は、計器のパネルの灯と同じ色と文で様子も出します。自爆・緊急脱出・緊急離席・揮発性貨物の投棄は、計器のパネルと同じ秒数押し続けたときだけ送り（升の縁は計器のパネルと同じ黄と黒の縞）、長押しの操作は押していた長さも送ります
+  - **ミニマップ**: 画面の左上のアイコンで、計器パネルとミニマップを切り替えます。ミニマップは、2 本の指のピンチで縮尺（ミニマップの窓と同じ縮尺が変わります）、1 本の指のフリックでずらせます
+  - **つなぎの様子**: 端末の画面の右上に、USB と WiFi のアイコンを色で出します（USB: 緑 = PC とつながっている・灰 = つながっていない。WiFi: 灰 = 未設定・赤 = アクセスポイントにつながっていない・橙 = PC へつなぎに行っている・青 = WiFi はつながっているが USB を使っている・緑 = PC と WiFi でつながっている）
+  - **対応機種**（タッチ付きのみ）:
+
+    | 機種 | 画面 | 注意 |
+    |---|---|---|
+    | Waveshare ESP32-P4-WiFi6-Touch-LCD-4B | 720x720 | |
+    | Waveshare ESP32-S3-Touch-LCD-7B | 1024x600 | UART 選択のスライドスイッチを **UART1** にして、UART の口（USB-C）でつなぎます |
+    | LILYGO T-Display-S3 Touch | 320x170 | ピンチは無し（タッチの CST816S が 1 本の指だけのため。フリックはできます） |
+    | M5Stack CoreS3 | 320x240 | |
+
+  - 書き込みの道具 esptool（v5.7.0。Espressif）は GNU General Public License Version 2 以上です。ライセンスの文とソースの入手先は、プラグインのフォルダの `licenses` にあります（ソース: <https://github.com/espressif/esptool/tree/v5.7.0>）
+  - 未試験: WiFi（設定を覚えることも）、ピンチ・フリック、車両・船舶と歩行の 2 つの配置、操作の升、長押し、危険な操作の縞の縁、P4 の v3.x 向けのファームウェア、LILYGO と M5Stack（実機が無いため）
 - **交戦ログ**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/instruments.html#combat)） - 計器のタイルの 1 つで、撃破（Game.log）・被弾とミサイルの警告（テレメトリ）・死亡を新しい順に出します
 - **コモディティのデータの共有**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/trade.html#commodity-share)） - ゲームの売買と店の品目の記録をサーバーに持ち寄り、UEX より新しい値段を［コモディティ］で使います。初めて送る前に 1 回だけ許可を求め、許可するまでは何も送りません。設定タブでいつでもオフにできます
 - **ゲームのテレメトリ**（[使い方](https://batake321.github.io/StarCitizenJapaneseTextCreater/instruments.html)） - ゲームが 127.0.0.1:2942 に出すテレメトリ（船・人物の状態など）を受け取り、［ゲームログ］の読み上げ、［コモディティ］の予算、計器、アプリのログに使います。**ゲーム 5.0 のテレメトリに対応**しています（v5.0.1 から 5.0 専用です。4.10 のゲームには対応しません）。設定タブの「ゲームのテレメトリ (127.0.0.1:2942)」の［ON］で、テレメトリを出す設定（環境変数と user.cfg）を書きます（［OFF］で消します。下の「テレメトリ対応の ON / OFF」）。ON / OFF を変えた後は、ゲームを終え、RSI Launcher をタスクトレイからも完全に終えてから起動し直し、そこからゲームを起動したときに反映されます。アプリは起動している間いつも（ON / OFF に関係なく）127.0.0.1:2942 につなごうとします（つながらない・切れたときは 5 秒後につなぎ直します）。人物や船の値は、人物がゲームの世界にいる間だけ来ます
@@ -247,9 +276,11 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
 
 ## ダウンロード
 
-> **[StarCitizenMultiTool v5.0.37 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.0.37/StarCitizenJapaneseTextCreater-v5.0.37-win-x64.zip)**
+> **[StarCitizenMultiTool v5.1.0 をダウンロード (最新 / 翻訳DB同梱)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.1.0/StarCitizenJapaneseTextCreater-v5.1.0-win-x64.zip)**
 >
-> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.0.37-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+> zip の中の exe を実行しても、zip の中の `SCJPTextCreator-v5.1.0-Setup.exe` でインストールしても動きます。インストーラーでは作業ディレクトリ (一時ファイルの場所) を選べて、無ければ作成します。exe を直接使う場合は、起動後に設定タブで設定してください。
+>
+> **[Stream Deck のプラグイン (com.batake321.scmultitool.streamDeckPlugin)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.1.0/com.batake321.scmultitool.streamDeckPlugin)** — Stream Deck のソフト (7.1 以上) を入れた PC で、ダブルクリックで入れます (上の「機能」の「Stream Deck のプラグイン」)。
 >
 > **[sc_japanese_backup.zip (翻訳データベース 4.10.2 対応 2026/10/21 更新)](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v2.2.0/sc_japanese_backup.zip)** — アプリの「インポート (復元)」から取り込めます。
 
@@ -303,6 +334,8 @@ AI チャットによるゲーム情報検索、音声読み上げ、スマホ�
   - [VoiceVox](https://voicevox.hiroshiba.jp/) — 無料の音声合成エンジン。Web チャットで AI の回答を音声で読み上げます
   - AivisSpeech — 無料の音声合成エンジン。ゲームログの読み上げと Web チャットの声に、VoiceVox と並べて選べます（v5.0.9）
 - WebView2 ランタイム (Evergreen) — Windows 10/11 には通常インストール済みです（My Hangar 同期・［詳細］タブの表・3D 表示などで使います）
+- Stream Deck のプラグインを利用する場合 (任意): Stream Deck のソフト 7.1 以上（v5.1.0）
+- 小型端末を利用する場合 (任意): 対応機種の ESP32 + タッチ LCD と、PC とつなぐ USB ケーブル（上の「機能」の「小型端末（ESP32）」。v5.1.0）
 
 ---
 
@@ -1303,6 +1336,8 @@ MIT License
 - **[ONNX Runtime](https://github.com/microsoft/onnxruntime)** — MIT License。写真から顔を作る追加物 FaceKit に入っています（アプリ本体には入れません）
 - **[MediaPipe](https://github.com/google-ai-edge/mediapipe)** (Google) — Apache License 2.0。Face Mesh のモデルと正面の顔の形が FaceKit に入っています
 - **[Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows)**（Vortice.Direct3D11・Vortice.Direct2D1・Vortice.DXGI・Vortice.DirectX 3.9.0、Vortice.Mathematics 2.1.0）と **[SharpGen.Runtime](https://github.com/SharpGenTools/SharpGenTools)**（SharpGen.Runtime・SharpGen.Runtime.COM 2.4.2-beta） — MIT License。配信用の窓（v5.0.34）で、ゲームの窓を撮った絵に QT 中の表示を重ねるのに使います（同梱。ライセンスの文は THIRD-PARTY-NOTICES.txt）
+- **[esptool](https://github.com/espressif/esptool)**（Espressif Systems。v5.7.0） — GNU General Public License Version 2 以上。小型端末のプラグイン（v5.1.0）が、ESP32 へファームウェアを書き込むときに、Windows 用の実行ファイル（esptool.exe。[v5.7.0 のリリース](https://github.com/espressif/esptool/releases/tag/v5.7.0) の esptool-v5.7.0-windows-amd64.zip の中の物を変えずにそのまま）をサーバーから落として使います。ソースは <https://github.com/espressif/esptool/tree/v5.7.0>。ライセンスの全文は、プラグインのフォルダの `licenses\esptool-LICENSE.txt` です
+- **[M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p)**（The M+ Project Authors） — SIL Open Font License 1.1。小型端末のファームウェア（v5.1.0）に、端末の画面の字として入れています
 
 ---
 
@@ -1310,7 +1345,26 @@ MIT License
 
 新しい版が上です。前の版の分は畳んであります（▶ を押すと開きます）。
 
-### 🚀 v5.0.37 更新内容
+### 🚀 v5.1.0 更新内容
+
+- **Stream Deck のプラグインを作りました**（[ダウンロード](https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.1.0/com.batake321.scmultitool.streamDeckPlugin)。上の「機能」の「Stream Deck のプラグイン」）
+  - ボタンで、テレメトリの操作（着陸脚・VTOL・ライトなど。機能ごとに分けた一覧から選びます）、AFK・オーバーレイ・配信の窓の入り切り、ミニマップの縮尺、現在位置、船を止めた位置を使えます。計器の値を出すボタンもあります
+  - 自爆・緊急脱出・緊急離席・揮発性貨物の投棄は、計器のパネルと同じ秒数（既定 3 秒）押し続けたときだけ送ります
+  - まずは GitHub のリリースにファイル（.streamDeckPlugin）を付けて配ります。リクエストが多ければ Elgato Marketplace にも出します
+  - Stream Deck のソフト 7.1 以上が要ります
+- **小型端末（ESP32）のプラグインを作りました**（上の「機能」の「小型端末（ESP32）」）
+  - 設定タブの「プラグイン」から「小型端末」を［ダウンロード］→［有効］で、［小型端末］タブが出ます
+  - タブから USB で ESP32 にファームウェアを書き込めます。ファームウェアと書き込みの道具（esptool）は、書き込むたびにサーバーから落とします
+  - 端末ごとに機種とつなぎ方（USB か WiFi）を選んで、何台でも同時につなげます。WiFi の設定（SSID・パスワード・PC の番地）はタブが覚えます
+  - 計器パネルは「車両・船舶」と「歩行」の 2 つの配置を機種ごとに作れて、操縦席かどうかで自動で切り替わります。字の大きさは大・中・小。升には値のほかにテレメトリの操作も置け、状態の分かる操作は色と文で状態も出します
+  - 画面の左上のアイコンで計器パネルとミニマップを切り替えます。ミニマップはピンチで縮尺、フリックでずらせます
+  - 端末の画面の右上に、USB と WiFi のつなぎの様子をアイコンと色で出します
+  - 対応機種（タッチ付きのみ）: Waveshare ESP32-P4-WiFi6-Touch-LCD-4B、Waveshare ESP32-S3-Touch-LCD-7B（UART 選択のスライドスイッチを UART1 にして、UART の口（USB-C）でつなぎます）、LILYGO T-Display-S3 Touch（ピンチは無し）、M5Stack CoreS3
+- **アプリに操作の口を足しました**（[作る人向けの仕様](Plugins/README.md)）: ほかのアプリから、この PC の中の名前付きパイプか `POST /api/control` で、テレメトリの操作・AFK・オーバーレイ・配信の窓・ミニマップの縮尺・現在位置・船を止めた位置を使えます。Stream Deck のプラグインと小型端末のプラグインが使います
+- ※ 小型端末は、Waveshare ESP32-P4-WiFi6-Touch-LCD-4B と ESP32-S3-Touch-LCD-7B で、書き込み・USB のつなぎ・計器パネル・ミニマップを試しました。未試験: 小型端末の WiFi（設定を覚えることも）・ピンチとフリック・2 つの配置・操作の升・長押し・危険な操作の縞の縁、LILYGO と M5Stack（実機が無いため）、Stream Deck のプラグイン、`/api/control`
+
+<details>
+<summary>v5.0.37 更新内容</summary>
 
 - **ミニマップ**
   - ［マップ］タブで外から見られるステーションの全部と、地上の施設・Levski・Seraphim Station の外側の形を、面を減らした形で描くようにしました。形はアプリの起動後に裏で CPU の空きを見ながら作ります（作り終えていない場所は描きません）。ギルドホールのある QT の点は旗の印にしました。Levski・Seraphim Station には赤い衝突防止灯の点を描きます
@@ -1323,6 +1377,8 @@ MIT License
 - **自動の現在位置の取得で、Enter の後にチャット欄が開いて見えなければ `/showlocation` の字を打たないようにしました**（艦隊マネージャーを見ているときに、歩行時のライトがついたため）。［現在位置］ボタン・キーは今までどおりです
 - **設定タブの各項目の「Top に戻る」の前に［設定を保存］のボタンを付けました**
 - ※ ビルドと、試しの版でステーション 556 / 556 か所の形と場所の準備ができるところまでは確かめました。ゲームの中での見え方・右 Ctrl・チャット欄の確かめ・［設定を保存］のボタンは、まだ試していません（未試験）
+
+</details>
 
 <details>
 <summary>v5.0.36 更新内容</summary>

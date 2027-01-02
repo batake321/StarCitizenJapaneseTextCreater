@@ -66,7 +66,8 @@
       <a href="#quickstart">3. 最短の始め方</a>
       <a href="#find">4. 目的から探す</a>
       <a href="#screen">5. 画面の見かた</a>
-      <a href="#faq">6. 困ったとき</a>
+      <a href="#devices">6. Stream Deck と小型端末</a>
+      <a href="#faq">7. 困ったとき</a>
       <div class="grp">はじめに</div>
       <a href="index.html" class="here" aria-current="page">マニュアルの入口</a>
       <div class="grp">日本語化</div>
@@ -118,6 +119,7 @@
       <div class="card"><h4><a href="trade.html">コモディティで利益を得る</a></h4><p>どこで何を買い、どこで売れば儲かるかを計算します。</p></div>
       <div class="card"><h4><a href="#find">調べる・記録する</a></h4><p>交易ルート、契約、船と装備、星系の地図、船やステーションの 3D を見られます。</p></div>
       <div class="card"><h4><a href="chat.html">AI に日本語で聞く</a></h4><p>ゲームのデータを AI に調べさせて、日本語で答えさせます。スマホからも使えます。</p></div>
+      <div class="card"><h4><a href="#devices">Stream Deck・小型端末で操作する</a></h4><p>Stream Deck のボタンや、タッチ付きの ESP32 の小さな画面で、ゲームの操作・計器・ミニマップを使います。</p></div>
       <div class="card"><h4><a href="keybind.html">設定とキャラクターを残す</a></h4><p>キーバインドとキャラクターを保存して、パッチの後に戻せます。</p></div>
     </div>
 
@@ -158,6 +160,8 @@
         <tr><td><a href="translate.html#ai-translate">AI 翻訳</a>・<a href="chat.html">AI チャット</a></td><td><a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_Claude.md">Claude</a>・<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_Gemini.md">Gemini</a>・<a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/blob/main/docs/API_Key_取得_OpenAI.md">OpenAI (ChatGPT)</a>・<a href="https://dev.meta.ai/" rel="noreferrer">Meta</a>（v5.0.19）のどれかの API キー、または無料の <a href="chat.html#ollama">Ollama と Gemma4</a></td></tr>
         <tr><td>計器・マップ・3D・<a href="ships.html#owned">My Hangar 同期</a></td><td>WebView2 ランタイム（Evergreen）。Windows 10 / 11 には、ふつうは初めから入っています</td></tr>
         <tr><td><a href="character.html#photo">キャラクターを写真から作る</a></td><td>FaceKit（アプリの中のボタンで入れます）</td></tr>
+        <tr><td><a href="#streamdeck">Stream Deck のプラグイン</a></td><td>Elgato の Stream Deck と、Stream Deck のソフト 7.1 以上</td></tr>
+        <tr><td><a href="#smallterm">小型端末</a></td><td>対応機種の ESP32 + タッチ LCD と、PC とつなぐ USB ケーブル</td></tr>
       </tbody>
     </table>
     </div>
@@ -201,6 +205,8 @@
         <tr><td>ほかのプレイヤーの位置を、ミニマップ・マップ・方位の帯で見たい・自分の位置を見せたい（v5.0.35）</td><td><a href="map.html#map-posshare">マップの位置の共有</a></td></tr>
         <tr><td>覚えた基地の名前を変えたい（v5.0.35）</td><td><a href="map.html#surface-rename">マップの［地表］</a></td></tr>
         <tr><td>ミニマップで、ステーション・地上の施設の形や外の設備の名札（Pad の番号など）を見たい（v5.0.37）</td><td><a href="map.html#minimap-shapes">マップの「ステーション・地上の施設の形」</a>・<a href="map.html#minimap-arrival">「QT の後・近くのステーションの見方」</a></td></tr>
+        <tr><td>Stream Deck のボタンで、ゲームの操作・オーバーレイ・AFK などを使いたい（v5.1.0）</td><td><a href="#streamdeck">Stream Deck のプラグイン</a></td></tr>
+        <tr><td>タッチ付きの ESP32 の画面に、計器パネルとミニマップを出したい（v5.1.0）</td><td><a href="#smallterm">小型端末</a></td></tr>
         <tr><td>オーバーレイや QT の着く時刻を、Discord の配信・スクリーンショットに出したい（v5.0.34）</td><td><a href="#faq-stream">困ったとき「配信・録画にオーバーレイを出したい」</a></td></tr>
         <tr><td>儲かる交易ルートを知りたい・価格を UEX へ送りたい</td><td><a href="trade.html">交易</a></td></tr>
         <tr><td>契約の報酬・評価・設計図を調べたい</td><td><a href="mission.html">契約</a></td></tr>
@@ -249,13 +255,74 @@
         <tr><td><span class="tab">鉱石</span></td><td>鉱石を調べる・在庫・売買と採掘の記録（→ <a href="ore.html">鉱石</a>）</td></tr>
         <tr><td><span class="tab">BP</span></td><td>ブループリントの材料と入手（→ <a href="ore.html#blueprint">BP</a>）</td></tr>
         <tr><td><span class="tab">キャラクター</span></td><td>キャラクターを 3D で見て変える（→ <a href="character.html">キャラクター</a>）</td></tr>
+        <tr><td><span class="tab">小型端末</span></td><td>プラグイン「小型端末」を有効にしている間だけ出ます。ESP32 の端末への書き込み・つなぐ・計器パネルの配置（→ <a href="#smallterm">小型端末</a>）</td></tr>
         <tr><td><span class="tab">ログ</span></td><td>アプリの処理の記録。<span class="btn">保存</span> でファイルに残し、<span class="btn">クリア</span> で消します</td></tr>
       </tbody>
     </table>
     </div>
     <p id="shard"><b>入ったシャード</b>: ゲームでシャードに入ると、ウィンドウのタイトルに地域が「StarCitizenMultiTool シャード AUS:apse2a」の形で出ます（ASIA・AUS・US・EU と、地域のコード）。ゲームのテレメトリでサーバー FPS が来ている間は、「シャード AUS:apse2a (28 FPS)」のように後ろに付きます（→ <a href="instruments.html#setup">設定</a>）。地域は、ゲームを終えても残り、ゲームを起動し直すと次に入るまで消えます。<span class="tab">ログ</span> タブには、シャードの名前の全部が出ます。</p>
 
-    <h2 id="faq"><span class="num">6</span>困ったとき</h2>
+    <h2 id="devices"><span class="num">6</span>Stream Deck と小型端末</h2>
+    <p>v5.1.0 から、Stream Deck のボタンと、タッチ付きの ESP32 の小さな画面（小型端末）で、このアプリを使えます。どちらも、この PC でアプリを起動しておきます。アプリとは、この PC の中の口（名前付きパイプ）でつなぎます。</p>
+
+    <h3 id="streamdeck">Stream Deck のプラグイン</h3>
+    <ol class="steps">
+      <li>Stream Deck のソフト（<b>7.1 以上</b>）を入れます。</li>
+      <li><a href="https://github.com/batake321/StarCitizenJapaneseTextCreater/releases/download/v5.1.0/com.batake321.scmultitool.streamDeckPlugin">Stream Deck のプラグイン</a>（<code>com.batake321.scmultitool.streamDeckPlugin</code>）をダウンロードし、ダブルクリックします。</li>
+      <li>Stream Deck のソフトで、分類 <b>StarCitizenMultiTool</b> のボタンをキーへ置きます。</li>
+    </ol>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>ボタン</th><th>動き</th></tr></thead>
+      <tbody>
+        <tr><td>ゲームの操作</td><td>テレメトリの操作（着陸脚・VTOL・ライトなど）を送ります。分類 → 操作の 2 段の、機能ごとに分けた一覧から選びます。押し続けられる操作は、押す長さも選べます。ライト・ギアなど様子の分かる操作は、ボタンの上に様子を出します</td></tr>
+        <tr><td>オーバーレイの入り切り</td><td>方位の帯・ミニマップ・鉱石のオーバーレイを出す・消す</td></tr>
+        <tr><td>配信の窓の入り切り</td><td>配信用の窓を開く・閉じる</td></tr>
+        <tr><td>AFK の入り切り</td><td>放置対策（AFK）を始める・止める</td></tr>
+        <tr><td>ミニマップを広く・ミニマップを狭く</td><td>ミニマップの縮尺を変えます</td></tr>
+        <tr><td>現在位置を取る</td><td>アプリの現在位置のキーと同じです</td></tr>
+        <tr><td>船を止めた位置を覚える</td><td>アプリの船を止めた位置のキーと同じです（覚える時が「A = キーを押した時」のときだけ）</td></tr>
+        <tr><td>計器の値</td><td>計器の値（QT の残り・燃料・速度など）を出します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>自爆・緊急脱出・緊急離席・揮発性貨物の投棄は、計器のパネルと同じ秒数（<a href="instruments.html#customize">［カスタマイズ］</a>の秒数。既定 3 秒）押し続けたときだけ送ります。</li>
+      <li>ボタンは押されたときだけ送ります。テレメトリの値に応じて自動で操作を送ることはしません。</li>
+      <li>まずは GitHub のリリースにファイル（.streamDeckPlugin）を付けて配ります。リクエストが多ければ Elgato Marketplace にも出します。</li>
+      <li>未試験です（Stream Deck で動かしていません）。</li>
+    </ul>
+
+    <h3 id="smallterm">小型端末（ESP32）</h3>
+    <p>タッチパネル付きの ESP32 + LCD の端末に、計器パネルとミニマップを出します。</p>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>対応機種（タッチ付きのみ）</th><th>画面</th><th>注意</th></tr></thead>
+      <tbody>
+        <tr><td>Waveshare ESP32-P4-WiFi6-Touch-LCD-4B</td><td>720x720</td><td></td></tr>
+        <tr><td>Waveshare ESP32-S3-Touch-LCD-7B</td><td>1024x600</td><td>UART 選択のスライドスイッチを <b>UART1</b> にして、UART の口（USB-C）でつなぎます</td></tr>
+        <tr><td>LILYGO T-Display-S3 Touch</td><td>320x170</td><td>ピンチは無し（タッチの CST816S が 1 本の指だけのため。フリックはできます）。未試験</td></tr>
+        <tr><td>M5Stack CoreS3</td><td>320x240</td><td>未試験</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ol class="steps">
+      <li><span class="tab">設定</span> タブの「<a href="settings.html#plugins">プラグイン</a>」の一覧で、「小型端末」の <span class="btn">ダウンロード</span> → <span class="btn">有効</span> を押します。<span class="tab">小型端末</span> タブが出ます。</li>
+      <li>端末を USB で PC につなぎます。<span class="tab">小型端末</span> タブの「USB で書き込む」で、機種と COM ポートを選んで <span class="btn">書き込む</span> を押します。ファームウェアと書き込みの道具（esptool）は、書き込むたびにサーバーから落とします。ESP32-P4 の端末は、書く前に石の版を読み、v1.x 向けと v3.x 向けの合う方を書きます。</li>
+      <li>「端末」の欄で <span class="btn">端末を追加</span> を押し、機種とつなぎ方（USB (COM) か WiFi）と COM ポートを選んで、<span class="btn">つなぐ</span> を押します。何台でも同時につなげます。端末が USB に出すデバッグの文は、端末の欄のログに出ます。</li>
+      <li>WiFi でつなぐときは、先にその端末を USB でつないだまま、「WiFi」の欄に SSID・パスワード・PC の番地を入れて、端末の欄の <span class="btn">WiFi の設定を送る</span> を押します。その後、つなぎ方を WiFi にして <span class="btn">つなぐ</span> を押します。WiFi の端末は、一度 USB でつないで端末の番号（id）を覚えてから使えます。SSID・パスワード・PC の番地はタブが覚えます（パスワードは、この PC の今の Windows のユーザーだけが戻せる形（DPAPI）で暗号化して保存します）。</li>
+      <li>「計器パネルの配置」で、機種ごとに <span class="btn">車両・船舶</span> と <span class="btn">歩行</span> の 2 つの配置と、字の大きさ（大・中・小）を作り、<span class="btn">保存して端末へ送る</span> を押します。升には値（<span class="btn">値を足す</span>）のほかに、テレメトリの操作（<span class="btn">操作を足す</span>）も置けます。</li>
+    </ol>
+    <ul>
+      <li><b>計器パネル</b>: 操縦席にいるときは「車両・船舶」、それ以外は「歩行」に自動で切り替わります。操作の升を押すとゲームへ送り、ライト・ギアなど様子の分かる操作は、計器のパネルの灯と同じ色と文で様子も出します。自爆・緊急脱出・緊急離席・揮発性貨物の投棄は、計器のパネルと同じ秒数押し続けたときだけ送ります（升の縁は計器のパネルと同じ黄と黒の縞）。長押しの操作は、押していた長さも送ります。</li>
+      <li><b>ミニマップ</b>: 画面の左上のアイコンで、計器パネルとミニマップを切り替えます。ミニマップは、2 本の指のピンチで縮尺（ミニマップの窓と同じ縮尺が変わります）、1 本の指のフリックでずらせます。</li>
+      <li><b>つなぎの様子</b>: 端末の画面の右上に、USB と WiFi のアイコンを色で出します。USB: 緑 = PC とつながっている・灰 = つながっていない。WiFi: 灰 = 未設定・赤 = アクセスポイントにつながっていない・橙 = PC へつなぎに行っている・青 = WiFi はつながっているが USB を使っている・緑 = PC と WiFi でつながっている。</li>
+      <li>WiFi の待ち受けの番号は、既定で 48135 です（「WiFi」の欄で変えられます）。初めは Windows のファイアウォールの許しを聞かれることがあります。待ち受けに合言葉はありません。</li>
+      <li>書き込みの道具 esptool（v5.7.0。Espressif）は GNU General Public License Version 2 以上です。ライセンスの文とソースの入手先は、プラグインのフォルダの <code>licenses</code> にあります（ソース: <a href="https://github.com/espressif/esptool/tree/v5.7.0" rel="noreferrer">github.com/espressif/esptool (v5.7.0)</a>）。</li>
+      <li>未試験: WiFi（設定を覚えることも）、ピンチ・フリック、車両・船舶と歩行の 2 つの配置、操作の升、長押し、危険な操作の縞の縁、P4 の v3.x 向けのファームウェア、LILYGO と M5Stack。</li>
+    </ul>
+
+    <h2 id="faq"><span class="num">7</span>困ったとき</h2>
 
     <details>
       <summary>ゲームが日本語にならない</summary>
@@ -317,6 +384,17 @@
         <li>Discord で<b>ゲームの窓だけ</b>を共有すると、オーバーレイは写りません。QT の着く時刻を見せたいときは、<span class="tab">設定</span> タブの「方位のオーバーレイと船を止めた位置」の欄の <b>配信用の窓を開く (ゲームの画面に QT 中の表示を重ねた窓)</b> を入れて <span class="btn">設定を保存</span> を押します（計器のパネルの上の帯の <span class="btn">配信</span> でも入り切りできます）。ゲームの画面に QT 中の表示（「QT 中」・残り時間・着く時刻・残り距離）を重ねた窓「<b>Star Citizen 配信用 (StarCitizenMultiTool)</b>」が、ゲームの窓のすぐ裏に開きます（手元の画面には見えません）。Discord の画面共有でこの窓を選びます。Discord の配信は手で始めます。重ねるのは QT 中の表示だけで、ゲームの音は流しません（v5.0.34。Discord の窓の一覧に出て配信されるかは未確認です）。</li>
         <li>録画の前にオーバーレイをすぐ消す・すぐ出すには、計器のパネルの上の帯の <span class="btn">方位</span> <span class="btn">地図</span> <span class="btn">鉱石</span> を押します（アプリの設定の欄と同じ設定です。鉱石は入にしても、出るのは次に現在位置を取ったときです。v5.0.34。未試験）。</li>
       </ul>
+    </details>
+
+    <details id="faq-smallterm">
+      <summary>小型端末に書き込めない・つながらない</summary>
+      <ul>
+        <li>Waveshare ESP32-S3-Touch-LCD-7B は、UART 選択のスライドスイッチを <b>UART1</b> にして、UART の口（USB-C）でつなぎます。スイッチがもう一方の位置のときは、書き込みの道具が端末から返事を受けられません（「No serial data received」）。</li>
+        <li>WiFi の端末で <span class="btn">つなぐ</span> を押して「この端末の番号 (id) をまだ覚えていないので…」と出たときは、先にその端末を USB でつなぎます。</li>
+        <li>同じ COM ポートを、ほかの端末の欄がつないでいるときはつなげません（「COMn は 端末 N がつないでいます」と出ます）。</li>
+        <li>端末の様子は、<span class="tab">小型端末</span> タブの端末の欄のログ（端末が USB に出すデバッグの文）で見られます。</li>
+      </ul>
+      <p>くわしくは <a href="#smallterm">小型端末</a> を見ます。</p>
     </details>
 
     <details>

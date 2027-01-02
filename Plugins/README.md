@@ -646,6 +646,101 @@ WebSocket に、ゲームのテレメトリの計器の値が変わるたびに 
 
 計器の値だけを使う時は、下の「計器の API」の方が小さくて簡単です。
 
+### 操作の口 (名前付きパイプ・POST /api/control) (v5.1.0 から)
+
+Stream Deck のプラグインなどから、アプリを操作し、計器の値・様子を受ける口です。入り方は 2 つあり、中身 (頼みと返事の JSON) は同じです。
+
+| 入り方 | 使える物 |
+|---|---|
+| 名前付きパイプ `\\.\pipe\SCMultiTool.Control.<Windows のユーザー名>` | 下の op の全部 |
+| `POST {API}/api/control` | `subscribe` と `minimap.render` のほかの全部 |
+
+- パイプの `<Windows のユーザー名>` は、アプリが .NET の `Environment.UserName` で作る名前です。
+- パイプは、この PC の同じ Windows のユーザーからだけつなげます。同時に複数つなげます。アプリの起動で開き、アプリを閉じると切れます (Web サーバーを起動していなくても使えます)。切れたら、数秒おいてつなぎ直してください。
+- `/api/control` は計器の API と同じく、同じ LAN の機器からも受けます。認証はありません。
+
+#### 頼みと返事の形
+
+パイプは 1 行に 1 つの JSON (UTF-8、改行 `\n` で区切る) です。`/api/control` は本文に JSON を 1 つ送ります。
+
+| 種類 | 形 |
+|---|---|
+| 頼み | `{"id":1,"op":"名前", ...}` |
+| 返事 (できた) | `{"id":1,"ok":true, ...}` |
+| 返事 (できなかった) | `{"id":1,"ok":false,"error":"訳"}` |
+| 知らせ (パイプだけ。`subscribe` の後) | `{"event":"名前", ...}` |
+
+- 返事の `id` は、頼みの `id` と同じ数です (`/api/control` では `id` を省けます)。
+- パイプの頼みは前の返事を待たずに処理するので、返事は頼んだ順とは限りません。`id` で見分けてください。返事には `id`、知らせには `event` があります。
+- JSON でない・`op` が無い・知らない `op`・引数の誤りは `ok: false` です。`/api/control` の HTTP の状態は、この時 400、処理できなかった時 500、ほかは 200 です (`ok` が `false` の時も 200。訳は `error`)。
+
+#### op の一覧
+
+| op | 頼み | 返事 (`ok` のほか) | 同じ処理 |
+|---|---|---|---|
+| `hello` | `{"client":"streamdeck","version":"1.0.0"}` | `{"app":"5.1.0","proto":1,"dangerHoldMs":3000}` | (アプリのログに、つないだ相手を出します) |
+| `actions.list` | | `{"telemetry":true,"actions":[{"name":"v_lights","label":"ライト","labelEn":"Lights","category":"lights_controller","categoryLabel":"ライト","categoryLabelEn":"Lights","holdable":false}]}` | 計器の API の `GET /api/instruments/actions` と同じ一覧 |
+| `action.trigger` | `{"name":"v_lights"}`・`{"name":"v_ifcs_toggle_esp","holdMs":800}` | `{"sent":true,"result":"OK"}` | 計器のパネルの操作のボタン |
+| `afk.set` | `{"on":true}` | | 計器のパネルの AFK のボタン |
+| `overlay.set` | `{"which":"heading","on":false}` | | 計器のパネルのオーバーレイの［方位］(`heading`)・［地図］(`surface`)・［鉱石］(`ore`) |
+| `stream.set` | `{"on":true}` | | 計器のパネルの［配信］ |
+| `minimap.zoom` | `{"dir":1}` | | 地図のオーバーレイの縮尺のキー (`1` = 広く、`-1` = 狭く) |
+| `location.capture` | | | 現在位置のキー (ゲームに `/showlocation` を送って座標を取る) |
+| `park.record` | | | 船を止めた位置のキー (設定タブの「船を止めた位置を覚える時」が「A: キーを押した時」の時だけ。ほかの時は `ok: false`) |
+| `subscribe` | `{"topics":["instruments","state"]}` | `{"topics":["instruments","state"]}` | (パイプだけ。下の「知らせ」) |
+| `minimap.render` | `{"w":320,"h":240,"format":"jpeg","quality":80,"panX":0,"panY":0}` | `{"format":"jpeg","data":"(base64)"}` | (パイプだけ。下の「ミニマップの絵」) |
+
+- `actions.list`: ゲームのテレメトリから操作の一覧が届いていない間は、`telemetry` が `false` で `actions` が空です。`label`・`labelEn` は計器のパネルのボタンの名前 (日本語・英語。英語の名前が無い操作は `name` のまま)、`categoryLabel`・`categoryLabelEn` は計器のパネルの分類の名前 (日本語・英語。知らない分類は `category` のまま) です。
+- `action.trigger`: `sent` が `true` ならゲームが受けました。受けなかった時も `ok` は `true` で、`sent` が `false`、訳が `result` に入ります (`ok` が `false` になるのは、頼みの形が悪い時だけです)。`result` はゲームの返事の訳 (計器の API の返りの `message` と同じ文) です。`holdMs` は長押しのできる操作 (`holdable` が `true`) だけに付けます。ゲームの返事を待つので、返事まで最大 5 秒ほどかかります。送った結果は、開いている計器のパネルにも、パネルのボタンを押した時と同じに出ます。
+- 計器の API と同じく、自爆などの危険な操作の押し続けは見ません (届いたらすぐ送ります)。押し続けを見るなら、プラグインの側で見てから送ってください。
+  計器のパネルは、自爆 (`v_self_destruct`)・緊急脱出 (`v_eject`)・緊急離席 (`v_emergency_exit`)・揮発性貨物の投棄 (`v_jettison_volatile_cargo`) を、`dangerHoldMs` (ミリ秒) 押し続けた時だけ送ります。`dangerHoldMs` は `hello` の返事と `state` の知らせに入ります (アプリの［カスタマイズ］の秒数。既定 3000)。
+- `afk.set`・`overlay.set`・`stream.set` は、受け付けたら `ok: true` を返します。変わったかは `state` の知らせで見ます。
+- `location.capture`・`park.record` は、キーと同じ処理が終わってから返事をします。座標が取れたかは返事に入りません。現在位置を取っている途中に頼んだ時は、キーと同じく何もしません。
+
+#### 知らせ (subscribe。パイプだけ)
+
+`subscribe` で選んだ物を、変わった時に送ります。アプリは 100 ms ごとに値を見ます。`subscribe` した時は、今の値を 1 回送ります。
+もう一度 `subscribe` すると選び直しになります (`"topics":[]` で止めます)。
+
+```json
+{"event":"instruments","data":{"v":1,"receiving":true, ...}}
+{"event":"state","overlays":{"heading":true,"surface":false,"ore":true},"stream":false,"afk":false,"telemetry":true,"dangerHoldMs":3000}
+```
+
+- `instruments` の `data` は、計器の API の `GET /api/instruments` と同じ JSON です。変わったかの見方は計器の API の WebSocket と同じです (`server.fpsExact`・`person.radiation` の細かい揺れだけでは送りません)。
+- `state` の `overlays` はオーバーレイの入り切り、`stream` は配信の窓、`afk` は放置対策が動いているか、`telemetry` はテレメトリの操作の一覧が届いているか (`actions.list` の `telemetry` と同じ) です。`telemetry` が `true` になったら `actions.list` を読み直してください。`dangerHoldMs` は危険な操作を送るまで押し続けるミリ秒で、アプリで秒数を変えた時も届きます。
+
+#### ミニマップの絵 (minimap.render。パイプだけ)
+
+地図のオーバーレイ (ミニマップ) と同じ物を、`w` × `h` px で描いて返します。ミニマップの窓を出していなくても描きます。
+
+- `format` は `jpeg` か `png` (省くと `jpeg`)。`quality` は JPEG の質 (1〜100。省くと .NET の JpegBitmapEncoder の既定のまま)。
+- 縮尺は、ミニマップと同じ設定の縮尺です (`minimap.zoom` で変わります)。ミニマップの窓でずらした・回した向きは絵に入りません (絵はいつも自分が真ん中)。
+- `panX`・`panY` (整数。省くと `0`) は、地図の中身を右・下へずらす量 (絵の px) です。ミニマップの窓をマウスで右・下へ引いた時と同じ動きです (星系図はずらし、地表の地図は球を回します)。ずらすのはその 1 枚の絵だけで、ミニマップの窓はずらしません。次の頼みでは、ずらし無しの地図から数えます (ずらし続けるなら、プラグインの側で足し込んだ量を毎回付けてください)。
+- 地の色はミニマップと同じですが、透けません (黒の上に描きます)。
+- 絵を描いても、ミニマップの窓の様子は変えません。そのため、近くのステーションの見方は、ミニマップの窓が始めた時だけ絵にも出ます (窓を出していない時は出ません)。
+- 字の大きさはミニマップの窓と同じです。小さな絵では字が大きく見えます。
+
+#### つなぎ方の例 (Node.js)
+
+```js
+const net = require('net');
+const sock = net.connect('\\\\.\\pipe\\SCMultiTool.Control.' + userName);   // userName: Windows のユーザー名
+let buf = '';
+sock.on('data', d => {
+  buf += d.toString('utf8');
+  let i;
+  while ((i = buf.indexOf('\n')) >= 0) {
+    const msg = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+    if (msg.event) { /* 知らせ */ } else { /* msg.id の返事 */ }
+  }
+});
+sock.write(JSON.stringify({ id: 1, op: 'hello', client: 'myplugin', version: '1.0.0' }) + '\n');
+sock.write(JSON.stringify({ id: 2, op: 'subscribe', topics: ['state'] }) + '\n');
+```
+
+`/api/control` の例: `POST {API}/api/control`、本文 `{"op":"action.trigger","name":"v_lights"}`。
+
 ## 計器の API
 
 計器のパネルの値を読み、パネルのボタンと同じ操作を送る口です。ESP32 などの、同じ LAN の機器からも使えます (その時は `localhost` を PC の IP アドレスに替えます)。
