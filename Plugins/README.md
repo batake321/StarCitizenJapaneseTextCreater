@@ -684,6 +684,7 @@ Stream Deck のプラグインなどから、アプリを操作し、計器の�
 | `afk.set` | `{"on":true}` | | 計器のパネルの AFK のボタン |
 | `overlay.set` | `{"which":"heading","on":false}` | | 計器のパネルのオーバーレイの［方位］(`heading`)・［地図］(`surface`)・［鉱石］(`ore`) |
 | `stream.set` | `{"on":true}` | | 計器のパネルの［配信］ |
+| `autocapture.set` | `{"on":false}` | | 計器のパネルの［自動位置］(［マップ］タブの「QT・着陸・ゲーム開始のときに自動で現在位置を取る」の入り切り。v5.1.2 から) |
 | `minimap.zoom` | `{"dir":1}` | | 地図のオーバーレイの縮尺のキー (`1` = 広く、`-1` = 狭く) |
 | `location.capture` | | | 現在位置のキー (ゲームに `/showlocation` を送って座標を取る) |
 | `park.record` | | | 船を止めた位置のキー (設定タブの「船を止めた位置を覚える時」が「A: キーを押した時」の時だけ。ほかの時は `ok: false`) |
@@ -694,7 +695,7 @@ Stream Deck のプラグインなどから、アプリを操作し、計器の�
 - `action.trigger`: `sent` が `true` ならゲームが受けました。受けなかった時も `ok` は `true` で、`sent` が `false`、訳が `result` に入ります (`ok` が `false` になるのは、頼みの形が悪い時だけです)。`result` はゲームの返事の訳 (計器の API の返りの `message` と同じ文) です。`holdMs` は長押しのできる操作 (`holdable` が `true`) だけに付けます。ゲームの返事を待つので、返事まで最大 5 秒ほどかかります。送った結果は、開いている計器のパネルにも、パネルのボタンを押した時と同じに出ます。
 - 計器の API と同じく、自爆などの危険な操作の押し続けは見ません (届いたらすぐ送ります)。押し続けを見るなら、プラグインの側で見てから送ってください。
   計器のパネルは、自爆 (`v_self_destruct`)・緊急脱出 (`v_eject`)・緊急離席 (`v_emergency_exit`)・揮発性貨物の投棄 (`v_jettison_volatile_cargo`) を、`dangerHoldMs` (ミリ秒) 押し続けた時だけ送ります。`dangerHoldMs` は `hello` の返事と `state` の知らせに入ります (アプリの［カスタマイズ］の秒数。既定 3000)。
-- `afk.set`・`overlay.set`・`stream.set` は、受け付けたら `ok: true` を返します。変わったかは `state` の知らせで見ます。
+- `afk.set`・`overlay.set`・`stream.set`・`autocapture.set` は、受け付けたら `ok: true` を返します。変わったかは `state` の知らせで見ます。
 - `location.capture`・`park.record` は、キーと同じ処理が終わってから返事をします。座標が取れたかは返事に入りません。現在位置を取っている途中に頼んだ時は、キーと同じく何もしません。
 
 #### 知らせ (subscribe。パイプだけ)
@@ -704,11 +705,11 @@ Stream Deck のプラグインなどから、アプリを操作し、計器の�
 
 ```json
 {"event":"instruments","data":{"v":1,"receiving":true, ...}}
-{"event":"state","overlays":{"heading":true,"surface":false,"ore":true},"stream":false,"afk":false,"telemetry":true,"dangerHoldMs":3000}
+{"event":"state","overlays":{"heading":true,"surface":false,"ore":true},"stream":false,"afk":false,"telemetry":true,"dangerHoldMs":3000,"autoCapture":true}
 ```
 
 - `instruments` の `data` は、計器の API の `GET /api/instruments` と同じ JSON です。変わったかの見方は計器の API の WebSocket と同じです (`server.fpsExact`・`person.radiation` の細かい揺れだけでは送りません)。
-- `state` の `overlays` はオーバーレイの入り切り、`stream` は配信の窓、`afk` は放置対策が動いているか、`telemetry` はテレメトリの操作の一覧が届いているか (`actions.list` の `telemetry` と同じ) です。`telemetry` が `true` になったら `actions.list` を読み直してください。`dangerHoldMs` は危険な操作を送るまで押し続けるミリ秒で、アプリで秒数を変えた時も届きます。
+- `state` の `overlays` はオーバーレイの入り切り、`stream` は配信の窓、`afk` は放置対策が動いているか、`telemetry` はテレメトリの操作の一覧が届いているか (`actions.list` の `telemetry` と同じ) です。`telemetry` が `true` になったら `actions.list` を読み直してください。`dangerHoldMs` は危険な操作を送るまで押し続けるミリ秒で、アプリで秒数を変えた時も届きます。`autoCapture` は［マップ］タブの「QT・着陸・ゲーム開始のときに自動で現在位置を取る」の入り切りで、アプリのチェックで変えた時も届きます (v5.1.2 から)。
 
 #### ミニマップの絵 (minimap.render。パイプだけ)
 
